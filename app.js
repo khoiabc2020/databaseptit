@@ -747,9 +747,10 @@
       if (mysqlSelfReview) {
         root.innerHTML = `<div class="q-card">
           <h2>${title} · Kết quả lý thuyết ${theory}/30</h2>
-          <p>MySQL · Mở từng bài để đối chiếu bài làm với lời giải mẫu.</p>
+          <p>MySQL · Kiểm tra theo lời giải mẫu. Mở từng bài để đối chiếu câu lệnh.</p>
           <ol>${sql.map(q => `<li><details>
             <summary>${esc(q.title)}</summary>
+            <p>${esc(attempt.sqlDrafts[q.id]?.trim() ? checkSqlSample(attempt.sqlDrafts[q.id], q.pack.key).message : 'Chưa làm')}</p>
             <h3>Bài làm của bạn</h3>
             <pre>${esc(attempt.sqlDrafts[q.id]?.trim() || 'Chưa làm')}</pre>
             <h3>Lời giải mẫu</h3>

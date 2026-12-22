@@ -37,6 +37,16 @@ function renderJudgeResult(target,result,title,ddl){
 
 
 const mysqlSelfReview = document.documentElement.dataset.mysql === 'self-review';
+
+function checkSqlSample(draft, key) {
+ if (!key?.trim()) return { message: 'Chưa có lời giải mẫu.' };
+ if (!draft?.trim()) return { message: 'Nhập SQL để kiểm tra với mẫu.' };
+ const normalize = text => formatStudySql(text.trim().replace(/;$/, '').trimEnd());
+ const matches = normalize(draft) === normalize(key);
+ return matches
+  ? { matches, message: 'Khớp với lời giải mẫu.' }
+  : { matches, message: 'Khác lời giải mẫu. Cách viết khác vẫn có thể đúng.' };
+}
 let disposeJudge = null;
 function unmountJudge() {
  disposeJudge?.();
@@ -46,8 +56,33 @@ function mountJudge(editor,p){
  unmountJudge();
  const node=document.createElement('div');node.className='judge';(editor.closest('.editArea')||editor).after(node);
  if (mysqlSelfReview) {
-  node.textContent = 'MySQL 8.4 · Tự đối chiếu với lời giải.';
-  disposeJudge = () => node.remove();
+  node.innerHTML = '<div></div><small>MySQL 8.4 · So câu lệnh với mẫu</small><section aria-live="polite"></section>';
+  const result = node.querySelector('section');
+  if (!p?.key?.trim()) {
+   result.textContent = 'Chưa có lời giải mẫu.';
+   disposeJudge = () => node.remove();
+   return;
+  }
+  const button = document.createElement('button');
+  button.className = 'btn primary';
+  button.type = 'button';
+  button.textContent = 'Kiểm tra với mẫu';
+  node.firstElementChild.append(button);
+  const controller = new AbortController();
+  button.onclick = () => {
+   const check = checkSqlSample(editor.value, p.key);
+   result.textContent = check.message;
+   result.dataset.state = check.matches ? 'ok' : '';
+  };
+  editor.addEventListener('input', () => {
+   result.textContent = '';
+   delete result.dataset.state;
+  }, { signal: controller.signal });
+  disposeJudge = () => {
+   controller.abort();
+   button.remove();
+   node.remove();
+  };
   return;
  }
  if(!p){
