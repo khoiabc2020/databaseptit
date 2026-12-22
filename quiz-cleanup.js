@@ -983,9 +983,12 @@
     'BCNF trong mọi trường hợp','Ít nhất 2NF','3NF trong mọi trường hợp','Có thể vi phạm 2NF chỉ vì có ba thuộc tính'
   ],'Mọi thuộc tính ngoài khóa phụ thuộc đầy đủ vào khóa MaNV gồm một thuộc tính. Chưa đủ dữ kiện để loại trừ phụ thuộc gây vi phạm 3NF.');
   CSDL_DATA.ptit250.find(q=>q.id===191).answer=0;
-  reviseById('ptit250',191,'Nếu R được phân rã nối không mất mát thành R₁,…,Rₙ, kết quả nối tự nhiên của các hình chiếu của một thể hiện r hợp lệ là gì?',[
-    'Đúng tập bộ của r ban đầu','Một quan hệ bất kỳ miễn có cùng số bộ','Luôn có nhiều bộ hơn r','Luôn có ít bộ hơn r'
-  ],'Nối không mất mát yêu cầu khôi phục chính xác dữ liệu, không sinh bộ giả và không bỏ bộ gốc.');
+  reviseById('ptit250',191,'Cho phân rã nối không mất mát của lược đồ R thành R₁, …, Rₙ. Với mọi thể hiện r thỏa các ràng buộc của R, phép nối tự nhiên các hình chiếu của r lên R₁, …, Rₙ cho kết quả gì?',[
+    'Khôi phục đúng các bộ của r ban đầu',
+    'Chỉ bảo đảm số bộ bằng số bộ của r',
+    'Giữ mọi bộ của r và luôn sinh thêm ít nhất một bộ giả',
+    'Có thể làm mất các bộ gốc khi nối nhiều hơn hai hình chiếu'
+  ],'Theo định nghĩa, π_{R₁}(r) ⋈ π_{R₂}(r) ⋈ … ⋈ π_{Rₙ}(r) = r với mọi r hợp lệ. Hai quan hệ có cùng số bộ vẫn có thể chứa các bộ khác nhau, nên phải kiểm tra sự bằng nhau của tập bộ.');
   reviseById('hutech356',261,'Cho R(A,B,C), F = {A→C, A→B}. Ràng buộc của R được suy ra từ F. Những thuộc tính nào không thuộc khóa ứng viên nào?',[
     'A và B','Chỉ A','Chỉ B','B và C'
   ],'A là khóa ứng viên duy nhất. Không có quy tắc nào suy ra A từ các tập chỉ gồm B và C.');

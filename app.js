@@ -538,6 +538,9 @@
     ['chuanhoa:20','ptit250:188'],
     ['chuanhoa:55','ptit250:188'],
     ['hutech356:58','hutech356:340'],
+    ['hutech356:253','ptit250:191'],
+    ['hutech356:317','ptit250:191'],
+    ['hutech356:324','ptit250:191'],
     ['hutech356:44','ptit250:170'],
     ['hutech356:60','hutech356:211'],
     ['erd143:1e863c0e-3a89-47e7-8cfa-f5cb2085354d','anhxa:6'],
@@ -595,7 +598,7 @@
   }
 
   function migrateMergedProgress() {
-    const key = 'csdl-quiz-alias-audit-v12';
+    const key = 'csdl-quiz-alias-audit-v13';
     if (state[key]) return;
     getUnifiedPool('all'); // Resolve exact duplicates before migrating their saved state.
     const byBank = new Map();
