@@ -3382,4 +3382,15 @@
     ],
     'A lưu mỗi cặp trong một dòng. CID là khóa chính nên luôn có giá trị và không lặp. SID vừa bắt buộc vừa duy nhất, nên mỗi đề cương đi cùng đúng một môn. B buộc mỗi đề cương có một môn và giới hạn tối đa một đề cương mỗi môn, nhưng vẫn cho phép một môn chưa có đề cương. C cho phép môn chưa có đề cương và đề cương chưa được dùng. D chỉ cấm trùng cặp, nên vẫn cho một môn ghép nhiều đề cương hoặc ngược lại.');
 
+  const productPrice = CSDL_DATA.ptit250.find(q => q.id === 1);
+  reviseById('ptit250', 1,
+    productPrice.question.split('Dựa vào')[0] + 'Truy vấn nào lấy tất cả sản phẩm có giá gốc từ 50.000 đến 100.000, tính cả hai đầu mút?',
+    [
+      'SELECT * FROM SanPham WHERE GiaGoc >= 50000;',
+      'SELECT * FROM SanPham WHERE GiaGoc <= 100000;',
+      'SELECT * FROM SanPham WHERE GiaGoc BETWEEN 50000 AND 100000;',
+      'SELECT * FROM SanPham WHERE GiaGoc IN (50000, 100000);',
+    ],
+    'BETWEEN lấy mọi giá trong khoảng và bao gồm cả hai đầu mút. A chỉ có cận dưới, B chỉ có cận trên. D chỉ lấy sản phẩm có đúng một trong hai mức giá.');
+
 })();

@@ -249,6 +249,32 @@
     return html + esc(source.slice(offset));
   }
 
+  function splitQuizSchema(question) {
+    const lines = question.trim().split(/\r?\n/);
+    const heading = /^(?:(Dùng (?:MySQL|SQL Server)\.)\s*)?Cho(?:\s+(?:các|một|quan hệ|bảng|lược đồ|CSDL|cơ sở dữ liệu|sau|gồm))+\s*:\s*$/iu.exec(lines[0]);
+    if (!heading) return null;
+    const relation = /^\s*([\p{L}_][\p{L}\p{N}_]*)\s*\(\s*([\p{L}_][\p{L}\p{N}_]*(?:\s*,\s*[\p{L}_][\p{L}\p{N}_]*)*)\s*\)\s*\.?\s*$/u;
+    const tables = [];
+    let index = 1;
+    while (index < lines.length) {
+      const row = relation.exec(lines[index]);
+      if (!row) break;
+      tables.push({ name: row[1], columns: row[2].split(/\s*,\s*/) });
+      index++;
+    }
+    const body = lines.slice(index).join('\n').trim();
+    if (!tables.length || !body) return null;
+    return { tables, text: heading[1] ? heading[1] + ' ' + body : body };
+  }
+
+  function renderQuizSchema(schema, open) {
+    if (!schema) return '';
+    return '<details class="quizSchema"' + (open ? ' open' : '') +
+      '><summary>Lược đồ · ' + schema.tables.length + ' bảng</summary><dl>' +
+      schema.tables.map(table => '<div><dt><code>' + esc(table.name) + '</code></dt><dd><code>' +
+        table.columns.map(esc).join(', ') + '</code></dd></div>').join('') + '</dl></details>';
+  }
+
   function formatQuizFdText(text, isPrompt = false) {
     const source = String(text ?? '');
     const attributes = value => value.trim().split(/[\s,]+/).join(', ');
@@ -384,6 +410,7 @@
   let quizShuffledOrder = null;
   let quizOrder = 'topic';
   let quizTools = '';
+  let quizSchemaOpen = '';
   let autoNextTimer = null;
   let answeredInFilter=null;
   let mockData = null;
@@ -931,6 +958,8 @@
       const canSelfCheck = !isMock && !hasAns && st.picked !== undefined;
       const topicRank = studyRank(cur);
       const usesFdNotation = !isErd && [2, 3].includes(topicRank);
+      const schema = !isErd && topicRank >= 5 && cur.question ? splitQuizSchema(cur.question) : null;
+      const prompt = schema?.text || cur.question;
 
       return `
         <article class="q-card">
@@ -941,7 +970,6 @@
               ${cur.corrected ? '<span class="tag medium">Đã đính chính</span>' : ''}
               ${cur.examGroup ? `<span class="tag blue">${esc(cur.examGroup)}</span>` : ''}
               ${localImgList.length ? '<span class="tag easy">Ảnh gốc offline</span>' : ''}
-              <span style="font-size:12px;color:var(--muted)">${quizIdx + 1} / ${quizList.length}</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
               ${isMock && !mockData.submitted ? `<span class="timer-badge" id="mockTimer">${fmtTime(mockData.remaining)}</span>` : ''}
@@ -949,7 +977,8 @@
             </div>
           </div>
 
-          <div class="q-text ${isErd ? 'html-mode' : ''}" tabindex="-1">${isErd ? erdCleanContent : usesFdNotation ? formatQuizFdText(cur.question, true) : formatQuizAlgebra(cur.question)}</div>
+          <div class="q-text ${isErd ? 'html-mode' : ''}" tabindex="-1">${isErd ? erdCleanContent : usesFdNotation ? formatQuizFdText(prompt, true) : formatQuizAlgebra(prompt)}</div>
+          ${renderQuizSchema(schema, quizSchemaOpen === qid(cur))}
           ${cur.rebuilt ? '<div class="tag medium">Sơ đồ dựng lại' + (cur.variant ? ' · Biến thể câu ' + cur.variant : '') + '</div>' : ''}
           ${svgBlock}
           ${localImgBlock}
@@ -1118,6 +1147,10 @@
       if(delta)localStorage.setItem('quizSize',quizSize);
     }
     resizeQuiz(0);
+    const layout = $('.quizSchema');
+    layout?.addEventListener('toggle', () => {
+      if (layout.isConnected) quizSchemaOpen = layout.open ? qid(cur) : '';
+    });
     $('#smallerQ').onclick=()=>resizeQuiz(-2);
     $('#largerQ').onclick=()=>resizeQuiz(2);
     if (!isMock) {

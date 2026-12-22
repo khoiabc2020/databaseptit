@@ -498,3 +498,33 @@ html:has(#view-sql.active)::-webkit-scrollbar-thumb:hover { background: var(--mu
 #view-sql .labGrid > .exercise > .pane-body { padding: clamp(12px, 1.4vw, 23px); }
 #view-sql .exercise .sqlStatementSection { font-size: 15px; line-height: 1.4; margin: 14px 0 6px; }
 #view-sql .exercise .sqlStatementSection + :is(.ct-table, .sql-table-wrap) { margin-top: 0; }
+
+#view-quiz .quizSchema {
+  margin: 0 0 13px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+#view-quiz .quizSchema summary {
+  padding: 8px 12px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#view-quiz .quizSchema dl { margin: 0; }
+#view-quiz .quizSchema dl > div {
+  display: grid;
+  grid-template-columns: minmax(7.8rem, 20%) minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+#view-quiz .quizSchema dt { color: var(--accent); font-weight: 650; }
+#view-quiz .quizSchema dd { margin: 0; }
+#view-quiz .quizSchema code { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  #view-quiz .quizSchema dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
