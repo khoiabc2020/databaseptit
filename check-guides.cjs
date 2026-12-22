@@ -44,6 +44,16 @@ for(const [duplicate, retained] of aliases){
  }
  assert.ok(visibleIds.has(target),target);
 }
+require('./data/course-theory-v1');
+assert.equal(courseTheory.length,10);
+assert.equal(new Set(courseTheory.flat()).size,300,'repeated or missing exam question');
+for(const exam of courseTheory){
+ assert.equal(exam.length,30);
+ for(const id of exam)assert.ok(visibleIds.has(id),'exam points to retired question '+id);
+}
+for(const q of items){
+ assert.doesNotMatch(q.question||q.content,/\(biến thể \d+\)/i,q._bank+':'+q._key);
+}
 require('./fd_solver');
 const solver=FDSolver;
 const schema=solver.parseAttrs('STT,Lop,HoTen,MaSV,Khoa');

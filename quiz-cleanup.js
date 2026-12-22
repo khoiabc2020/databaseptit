@@ -3431,4 +3431,64 @@
     ],
     'BETWEEN lấy mọi giá trong khoảng và bao gồm cả hai đầu mút. A chỉ có cận dưới, B chỉ có cận trên. D chỉ lấy sản phẩm có đúng một trong hai mức giá.');
 
+
+  reviseById('ptit250', 13,
+    'Trong mô hình ER, SINHVIÊN và MÔN_HỌC được nối qua ĐĂNG_KÝ. Mã sinh viên mô tả từng sinh viên. Theo thứ tự, SINHVIÊN, mã sinh viên và ĐĂNG_KÝ là gì?',
+    ['Thuộc tính, thực thể, mối kết hợp', 'Thực thể, mối kết hợp, thuộc tính', 'Mối kết hợp, thuộc tính, thực thể', 'Thực thể, thuộc tính, mối kết hợp'],
+    'SINHVIÊN là kiểu thực thể. Mã sinh viên là thuộc tính định danh. ĐĂNG_KÝ biểu diễn sự liên kết giữa sinh viên và môn học.');
+
+  reviseById('ptit250', 14,
+    'Điểm thi được lưu ở cột Diem kiểu DECIMAL(4,2) và chỉ nhận giá trị từ 0 đến 10. Phần nào mô tả miền giá trị hợp lệ?',
+    ['Tên cột Diem', 'Toàn bộ số mà DECIMAL(4,2) biểu diễn được', 'Các điểm đã xuất hiện trong bảng', 'Các số từ 0 đến 10 có tối đa hai chữ số sau dấu thập phân'],
+    'Kiểu DECIMAL(4,2) biểu diễn được cả 12,50 nhưng quy định điểm thi loại giá trị đó. Một điểm hợp lệ vẫn thuộc miền dù chưa xuất hiện trong bảng.');
+
+  reviseById('ptit250', 24,
+    'Trong MySQL, lệnh nào xóa cả định nghĩa bảng KhachHang và dữ liệu trong bảng? Giả sử không có khóa ngoại tham chiếu đến bảng này.',
+    ['DELETE FROM KhachHang;', 'DROP TABLE KhachHang;', 'TRUNCATE TABLE KhachHang;', 'DROP VIEW KhachHang;'],
+    'DROP TABLE xóa cả bảng. DELETE và TRUNCATE vẫn giữ cấu trúc bảng. DROP VIEW dùng cho khung nhìn.');
+
+  reviseById('ptit250', 131,
+    'Phụ thuộc hàm X → Y yêu cầu điều gì với mọi cặp bộ trong một quan hệ hợp lệ?',
+    ['Trùng giá trị Y thì phải trùng giá trị X', 'Trùng giá trị X thì phải khác giá trị Y', 'Trùng giá trị X thì phải trùng giá trị Y', 'Mỗi giá trị X chỉ được xuất hiện trong một bộ'],
+    'X xác định Y. Hai sinh viên có cùng mã khoa phải có cùng tên khoa nếu MaKhoa → TenKhoa. Mã khoa vẫn có thể lặp, và chiều ngược lại cần được chứng minh riêng.');
+
+  reviseById('ptit250', 193,
+    'Bảng phân công lặp lại tên phòng ở từng dòng nhân viên. Khi một phòng đổi tên, chỉ một số dòng được sửa. Đây là hiện tượng gì?',
+    ['Bất thường khi thêm', 'Bất thường khi xóa', 'Vi phạm tính nguyên tử của từng ô', 'Bất thường khi cập nhật'],
+    'Cùng một mã phòng nay có hai tên khác nhau vì thông tin được lưu lặp. Tách tên phòng sang bảng PHONG và tham chiếu bằng mã phòng giúp chỉ cần sửa một dòng.');
+
+  reviseById('ptit250', 204,
+    'Trong MySQL 8.4, có thể khai báo CHECK (price >= 0) khi tạo bảng và bổ sung ràng buộc này cho bảng đã tồn tại bằng cặp lệnh nào, theo thứ tự?',
+    ['CREATE TABLE và UPDATE', 'INSERT và ALTER TABLE', 'CREATE TABLE và ALTER TABLE', 'CREATE TABLE và DELETE'],
+    'Có thể đặt CHECK ngay trong CREATE TABLE. Với bảng đã có, dùng ALTER TABLE Products ADD CHECK (price >= 0). Các dòng hiện có phải thỏa ràng buộc khi bật kiểm tra.');
+
+  reviseById('hutech356', 12,
+    'Cần xem hai cột MaSV và HoTen của mọi sinh viên mà vẫn giữ nguyên cấu trúc bảng SINHVIEN. Thao tác nào phù hợp?',
+    ['Xóa các cột còn lại bằng ALTER TABLE', 'Lọc các dòng bằng WHERE', 'Gom các dòng theo HoTen', 'Chỉ liệt kê MaSV và HoTen trong danh sách SELECT'],
+    'SELECT MaSV, HoTen FROM SINHVIEN trả về đúng hai cột. WHERE lọc dòng, còn ALTER TABLE thay đổi cấu trúc bảng.');
+
+  reviseById('hutech356', 169,
+    'Cho R ở 1NF. Để R đạt 3NF, mỗi phụ thuộc không tầm thường X → A trong F⁺ (A là một thuộc tính) phải thỏa điều kiện nào theo định nghĩa 3NF?',
+    ['X luôn là khóa ứng viên', 'X là siêu khóa hoặc A thuộc ít nhất một khóa ứng viên', 'X luôn là khóa chính đã chọn', 'A không thuộc bất kỳ khóa ứng viên nào'],
+    '3NF cho phép X không phải siêu khóa nếu A là thuộc tính khóa. BCNF đòi hỏi X là siêu khóa trong mọi phụ thuộc không tầm thường.');
+
+  reviseById('sqlMcq143', 13,
+    'Bảng SinhVien có nhiều sinh viên cùng khoa. Truy vấn MySQL nào trả về mỗi giá trị MaKhoa đúng một lần?',
+    ['SELECT MaKhoa FROM SinhVien;', 'SELECT ALL MaKhoa FROM SinhVien;', 'SELECT MaKhoa FROM SinhVien ORDER BY MaKhoa;', 'SELECT DISTINCT MaKhoa FROM SinhVien;'],
+    'DISTINCT loại các dòng trùng nhau trên toàn bộ danh sách cột được chọn. ORDER BY chỉ sắp xếp. SELECT ALL giữ cả các dòng trùng.');
+
+  reviseById('sqlMcq143', 132,
+    'Trong MySQL, lệnh nào tạo cơ sở dữ liệu students nếu chưa có và tránh lỗi do cơ sở dữ liệu đã tồn tại?',
+    ['CREATE DATABASE students;', 'CREATE DATABASE IF EXISTS students;', 'IF NOT EXISTS CREATE DATABASE students;', 'CREATE DATABASE IF NOT EXISTS students;'],
+    'IF NOT EXISTS đứng sau CREATE DATABASE và trước tên cơ sở dữ liệu. Khi students đã tồn tại, MySQL giữ nguyên cơ sở dữ liệu đó và đưa ra cảnh báo thay vì báo lỗi.');
+
+  reviseById('hutech356', 234,
+    'Phụ thuộc hàm nào luôn đúng theo luật phản xạ, không cần giả thiết về dữ liệu?',
+    ['SoDienThoai → MaVung', 'SoDienThoai → HoTen', '{STT, MaLop} → MaLop', 'SoGiayTo → HoTen'],
+    'Luật phản xạ cho X → Y khi Y là tập con của X. MaLop đã nằm trong {STT, MaLop}. Các phương án còn lại cần thêm quy tắc nghiệp vụ.');
+
+  reviseById('hutech356', 257,
+    'Bảng DANGKY(MaSV, MaMon, TenMon) có khóa chính (MaSV, MaMon). Mỗi mã môn xác định một tên môn. Cách nào cho phép lưu một môn mới khi chưa có sinh viên đăng ký mà vẫn giữ đúng ý nghĩa của dữ liệu?',
+    ['Tách MONHOC(MaMon, TenMon) và DANGKY(MaSV, MaMon), với DANGKY.MaMon tham chiếu MONHOC', 'Nhập NULL vào MaSV trong khóa chính hiện tại', 'Tạo một sinh viên giả để đăng ký môn mới', 'Thêm UNIQUE cho TenMon và giữ nguyên khóa chính hiện tại'],
+    'Khóa chính ghép buộc mỗi lượt đăng ký có cả mã sinh viên và mã môn. Khi tách bảng, có thể thêm môn vào MONHOC độc lập với lượt đăng ký. Cách này loại bỏ bất thường khi thêm.');
 })();

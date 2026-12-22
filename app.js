@@ -488,6 +488,21 @@
     ['sqlMcq143:209','sqlMcq143:103'],
     ['sqlMcq143:225','sqlMcq143:234'],
     ['sqlMcq143:233','sqlMcq143:202'],
+    ['hutech356:216','hutech356:11'],
+    ['hutech356:227','ptit250:185'],
+    ['sqlMcq143:3','ptit250:185'],
+    ['hutech356:231','hutech356:162'],
+    ['hutech356:308','hutech356:40'],
+    ['hutech356:325','hutech356:169'],
+    ['bangocQA:12','ptit250:24'],
+    ['sqlMcq143:207','ptit250:24'],
+    ['ptit250:102','sqlMcq143:13'],
+    ['sqlMcq143:112','sqlMcq143:7'],
+    ['phuthuocham:78','phuthuocham:20'],
+    ['phuthuocham:15','phuthuocham:20'],
+    ['phuthuocham:45','phuthuocham:20'],
+    ['phuthuocham:38','phuthuocham:50'],
+    ['phuthuocham:51','phuthuocham:7'],
     ['phuthuocham:79','phuthuocham:16'],
     ['erd143:77a42df4-8874-4151-b5b0-896fe6ce13c8','anhxa:19'],
     ['hutech356:9','hutech356:6'],
@@ -598,7 +613,7 @@
   }
 
   function migrateMergedProgress() {
-    const key = 'csdl-quiz-alias-audit-v13';
+    const key = 'csdl-quiz-alias-audit-v14';
     if (state[key]) return;
     getUnifiedPool('all'); // Resolve exact duplicates before migrating their saved state.
     const byBank = new Map();
@@ -2265,7 +2280,8 @@
     answeredInFilter=t.quiz?.answeredInFilter||null;
     quizShuffledOrder=t.quiz?.quizShuffledOrder||null;pendingQuiz=view==='quiz'?id:t.quiz?.id;
     if(view==='quiz'&&pendingQuiz&&quizBank==='all'&&quizFilter.cat!=='all'&&quizFilter.mode==='all'&&!quizFilter.q){
-      const retained=quizAliases.get(pendingQuiz)||pendingQuiz;
+      let retained=pendingQuiz;
+      while(quizAliases.has(retained))retained=quizAliases.get(retained);
       const question=getUnifiedPool('all').find(item=>qid(item)===retained);
       if(question)quizFilter={...quizFilter,cat:studyTopic(question)};
     }
