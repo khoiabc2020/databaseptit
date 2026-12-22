@@ -65,3 +65,85 @@ const fullyDetermines=(lhs,rhs)=>{
 const alternatives=[[['STT','Lop'],'HoTen'],[['STT','Lop'],'Khoa'],[['MaSV','Lop'],'HoTen'],[['MaSV','Lop'],'Khoa']];
 assert.deepEqual(alternatives.map(([lhs,rhs])=>fullyDetermines(lhs,rhs)),[true,false,false,false]);
 console.log(items.length,stats);
+
+function auditKeys(items) {
+  let checked = 0;
+  for (const q of items) {
+    const plain = (s) =>
+      s
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s/g, '')
+        .replace(/-+>/g, '→')
+        .replace(/([A-Z])↔([A-Z])(\([A-Z→,]+\))?/g, '$1→$2,$2→$1');
+    const p = plain(q.question || q.content);
+    const f = p.match(/F=\{([A-Z,;→]+)\}/)?.[1];
+    if (!f) continue;
+    const seed =
+      p.match(/(?:Tính|[Bb]aođóng(?:của)?(?:tậpthuộctính)?|^.*\}\.)(?:\()?([A-Z]+)\)?\^?[⁺+]/)?.[1] ||
+      p.match(/[Bb]aođóng[^{}]*\{([A-Z,]+)\}/)?.[1]?.replaceAll(',', '');
+    const attrs = p.match(/(?:[QRB]|Ω)=?[({]([A-Z,]+)[)}]/)?.[1]?.replaceAll(',', '');
+    const universe = [...new Set((f + (seed || '')).replace(/[^A-Z]/g, ''))].join('');
+    const schema = attrs || universe;
+    if (!schema || schema.length > 10 || /Táchthành|phânrã|táchthành/.test(p)) continue;
+    if ([...universe].some((a) => !schema.includes(a))) continue;
+    // Each bit represents one attribute in the schema.
+    const bits = (s) => [...s].reduce((n, a) => n | (1 << schema.indexOf(a)), 0);
+    const rules = f
+      .split(f.includes(';') ? ';' : ',')
+      .filter(Boolean)
+      .map((x) => x.replaceAll(',', '').split('→').map(bits));
+    const all = (1 << schema.length) - 1;
+    function close(n) {
+      let old;
+      do {
+        old = n;
+        for (const [x, y] of rules) if ((x & n) === x) n |= y;
+      } while (old !== n);
+      return n;
+    }
+    const sets = Array.from({ length: all + 1 }, (_, i) => i);
+    const keys = sets.filter(
+      (x) => close(x) === all && ![...schema].some((a) => x & bits(a) && close(x ^ bits(a)) === all),
+    );
+    const prime = keys.reduce((x, y) => x | y, 0);
+    // Enumerate all determinants, including dependencies implied by F.
+    let nf = 4;
+    for (const x of sets) {
+      const z = close(x);
+      if (z === all || z === x) continue;
+      nf = Math.min(nf, 3);
+      if (z & ~(x | prime)) nf = Math.min(nf, keys.some((k) => (k & x) === x) ? 1 : 2);
+    }
+    const options = (q.options || q.answers).map(plain);
+    let valid;
+    if (seed && options.every((s) => /^[A-Z{},]+$/.test(s))) {
+      valid = options.map((s) => {
+        const a = s.replace(/[{},]/g, '');
+        return [...a].every((x) => schema.includes(x)) && bits(a) === close(bits(seed));
+      });
+    } else if (/chuẩn/i.test(p) && options.every((s) => /BCNF|[123]NF/.test(s))) {
+      const target = p.includes('đầutiên') ? nf + 1 : nf;
+      valid = options.map((s) => s.match(/BCNF|[123]NF/)[0] === (target === 4 ? 'BCNF' : target + 'NF'));
+    } else if (/đầyđủ|tậpkhóa/i.test(p) && options.every((s) => /^[A-Z{},]+$/.test(s))) {
+      valid = options.map((s) => {
+        const choices = s.replace(/[{}]/g, '').split(',').map(bits);
+        return choices.length === keys.length && keys.every((k) => choices.includes(k));
+      });
+    } else if (/khóa|khoá/i.test(p) && options.every((s) => /^[A-Z{}]+$/.test(s))) {
+      valid = options.map((s) => {
+        const n = bits(s.replace(/[{}]/g, ''));
+        return p.includes('siêukhóa')
+          ? close(n) === all && (!p.includes('khôngphải') || !keys.includes(n))
+          : keys.includes(n) !== p.includes('khôngphải');
+      });
+    } else continue;
+    checked++;
+    assert.deepEqual(
+      valid.flatMap((v, i) => (v ? [i] : [])),
+      [q.answer],
+      q._bank + ':' + q._key + ' must have exactly one mathematically correct option',
+    );
+  }
+  console.log('Verified closures, keys and normal forms:', checked);
+}
+auditKeys(items);

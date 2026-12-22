@@ -444,7 +444,7 @@
     hutech356: [[37,25],[46,29],[39,174],[86,41],[87,42],[199,58],[208,59],[61,216],[254,64],[72,307],[329,269],[303,306],[155,253],[154,253],[355,265],[156,253],[70,297]],
     sqlMcq143: [[139,122]],
     phuthuocham: [[55,1],[56,2],[54,14],[58,3],[10,60],[48,12],[75,12],[61,18],[63,45],[62,40]],
-    chuanhoa: [[39,27],[41,6],[42,7],[44,9],[45,20],[10,20],[24,19],[25,20],[22,18],[43,8],[18,8]],
+    chuanhoa: [[47,7],[51,6],[52,7],[53,8],[39,27],[41,6],[42,7],[44,9],[45,20],[10,20],[24,19],[25,20],[22,18],[43,8],[18,8]],
     daisoquanhe: [[1,26],[2,27],[28,3],[29,4],[31,6],[25,20],[19,24],[32,7],[23,18]],
     anhxa: [[38,34],[54,3],[22,6],[16,6]],
   })) {
@@ -549,6 +549,13 @@
     ['phuthuocham:52','phuthuocham:13'],
     ['phuthuocham:57','phuthuocham:5'],
     ['phuthuocham:60','phuthuocham:73'],
+    ['ptit250:225','ptit250:55'],
+    ['chuanhoa:2','chuanhoa:7'],
+    ['chuanhoa:31','chuanhoa:7'],
+    ['chuanhoa:21','chuanhoa:7'],
+    ['chuanhoa:14','chuanhoa:6'],
+    ['chuanhoa:35','chuanhoa:19'],
+    ['chuanhoa:8','ptit250:98'],
     ['chuanhoa:36','chuanhoa:30'],
     ['chuanhoa:20','ptit250:188'],
     ['chuanhoa:55','ptit250:188'],
@@ -613,7 +620,7 @@
   }
 
   function migrateMergedProgress() {
-    const key = 'csdl-quiz-alias-audit-v14';
+    const key = 'csdl-quiz-alias-audit-v15';
     if (state[key]) return;
     getUnifiedPool('all'); // Resolve exact duplicates before migrating their saved state.
     const byBank = new Map();

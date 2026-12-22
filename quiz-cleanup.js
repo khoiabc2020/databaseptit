@@ -3491,4 +3491,42 @@
     'Bảng DANGKY(MaSV, MaMon, TenMon) có khóa chính (MaSV, MaMon). Mỗi mã môn xác định một tên môn. Cách nào cho phép lưu một môn mới khi chưa có sinh viên đăng ký mà vẫn giữ đúng ý nghĩa của dữ liệu?',
     ['Tách MONHOC(MaMon, TenMon) và DANGKY(MaSV, MaMon), với DANGKY.MaMon tham chiếu MONHOC', 'Nhập NULL vào MaSV trong khóa chính hiện tại', 'Tạo một sinh viên giả để đăng ký môn mới', 'Thêm UNIQUE cho TenMon và giữ nguyên khóa chính hiện tại'],
     'Khóa chính ghép buộc mỗi lượt đăng ký có cả mã sinh viên và mã môn. Khi tách bảng, có thể thêm môn vào MONHOC độc lập với lượt đăng ký. Cách này loại bỏ bất thường khi thêm.');
+
+  reviseById('hutech356', 249,
+    'Cho R(A, B, C, D, E, G) với F = {AB → C, D → EG, C → A, BE → C, BC → D, CG → BD, ACD → B, CE → AG}. Tập nào không phải là khóa ứng viên của R?',
+    ['CG', 'CD', 'AG', 'CE'],
+    'AG⁺ = {A, G} vì không áp dụng được phụ thuộc nào. CG suy ra B và D, sau đó D cho E và C cho A. CD và CE đều suy ra G nên cũng có đủ C và G. Không thuộc tính đơn nào trong các cặp này xác định được cả R, nên CG, CD và CE đều là khóa ứng viên.');
+
+  reviseById('chuanhoa', 7,
+    'Cho R(A, B, C) với F = {AB → C, C → B}. Phương án nào liệt kê đầy đủ các khóa ứng viên?',
+    ['AB, AC', 'AB', 'AC', 'AB, BC'],
+    'A không xuất hiện ở vế phải nên mọi khóa phải chứa A. Thêm B thì suy ra C, thêm C thì suy ra B. A riêng lẻ không đủ. Vì vậy có đúng hai khóa là AB và AC. Từ B riêng lẻ không thể suy ra C.');
+
+  reviseById('chuanhoa', 6,
+    'Cho R(A, B, C, D) với F = {A → B, B → A, C → D}. Phương án nào liệt kê đầy đủ các khóa ứng viên?',
+    ['AC, BC', 'AC', 'BC', 'AB, CD'],
+    'C bắt buộc có vì không xuất hiện ở vế phải. C chỉ sinh thêm D. Cần ghép C với A hoặc B để suy ra thuộc tính còn lại, nên hai khóa là AC và BC.');
+
+  reviseById('chuanhoa', 32,
+    'Cho R(A, B, C, D) ở 1NF với F = {A → B, B → A, C → D}. Dạng chuẩn cao nhất của R là gì?', null,
+    'AC và BC là hai khóa ứng viên. D nằm ngoài mọi khóa nhưng phụ thuộc vào C, một phần thực sự của cả hai khóa. Vì vậy R vi phạm 2NF và chỉ đạt 1NF.');
+
+  reviseById('chuanhoa', 13,
+    'Cho R(A, B, C, D) ở 1NF với F = {A → B, B → C, A → D}. Dạng chuẩn cao nhất của R là gì?',
+    ['3NF', 'BCNF', '1NF', '2NF'],
+    'A là khóa duy nhất và chỉ có một thuộc tính nên R đạt 2NF. B → C vi phạm 3NF vì B⁺ = {B, C} không phủ R và C nằm ngoài khóa.');
+
+  reviseById('ptit250', 227,
+    'Cho R(A, B, C, D) ở 1NF với F = {A → BCD}. Trong các mức 1NF, 2NF, 3NF và BCNF, R đạt mức cao nhất nào?', null,
+    'A xác định toàn bộ R. Tập không chứa A không thể suy ra thêm thuộc tính nào. Vì thế mọi phụ thuộc không tầm thường đều có vế trái là siêu khóa và R đạt BCNF.');
+
+  reviseById('ptit250', 91,
+    'Cho Q(N, W, R, B, C) với F = {N → W, W → R, N → B, C → N, B → C}. Tập nào không phải là khóa ứng viên?',
+    ['B', 'WR', 'N', 'C'],
+    'B, C và N xác định lẫn nhau theo chu trình B → C → N → B. Từ N suy ra W rồi R. Trong khi đó (WR)⁺ = {W, R} nên WR không phải siêu khóa.');
+
+  reviseById('chuanhoa', 37,
+    'Cho R(A, B, C, D) với F = {AB → C, C → D}. Tập nào là siêu khóa nhưng không phải khóa ứng viên?',
+    ['AC', 'A', 'ABC', 'C'],
+    'AB suy ra C rồi D. ABC cũng xác định toàn bộ R nhưng bỏ C vẫn còn siêu khóa AB. Các lựa chọn khác đều thiếu B và không thể sinh B.');
 })();
