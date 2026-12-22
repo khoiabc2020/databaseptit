@@ -3544,4 +3544,106 @@
     'Cho R(A, B, C) với F = {B → C}. Tách R thành R₁(A, B) và R₂(B, C). Vì sao phép tách này nối không mất mát?',
     ['Thuộc tính chung B xác định toàn bộ R₂ vì B → C.', 'Chỉ cần R₁ và R₂ có một thuộc tính chung.', 'B xác định A theo F nên B là khóa của R₁.', 'Mỗi lược đồ con có đúng hai thuộc tính.'],
     'Với phép tách đôi, phần giao phải xác định toàn bộ ít nhất một lược đồ con theo F⁺. Ở đây phần giao là B và B⁺ = {B, C}, đủ để xác định R₂. Mỗi giá trị B chỉ ghép với một giá trị C nên phép nối không sinh bộ giả.');
+  // Keep the correct option index stable for saved attempts.
+  const reviewedTheory = [
+    [34, 'Trong mô hình ER của thư viện, SÁCH là một kiểu thực thể. Ví dụ nào là một thực thể cụ thể thuộc kiểu này?',
+      ['Cuốn sách mang mã S017', 'Thuộc tính tên sách', 'Mối kết hợp MƯỢN giữa độc giả và sách', 'Miền giá trị của mã sách'],
+      'Một thực thể là một đối tượng có thể phân biệt với các đối tượng khác. Mã S017 định danh một cuốn sách cụ thể.'],
+    [14, 'Khi chuyển từ một CSDL tập trung sang CSDL phân tán có sao chép dữ liệu, nhận định nào không đúng?',
+      ['Có thể tăng tính sẵn sàng nhờ bản sao.', 'Các chi nhánh có thể quản lý dữ liệu tại chỗ.', 'Việc đồng bộ các bản sao luôn làm hệ thống đơn giản hơn.', 'Một số truy vấn có thể đọc dữ liệu ngay tại chi nhánh.'],
+      'Hệ thống phải xử lý các bản cập nhật đồng thời và tình huống mất kết nối. Việc duy trì tính nhất quán giữa các bản sao làm tăng độ phức tạp.'],
+    [51, 'Trong biểu thức R ∪ S, hai toán hạng R và S phải thỏa điều kiện nào?',
+      ['Chỉ cần có cùng số bộ.', 'Có cùng số thuộc tính và các miền tương ứng tương thích theo vị trí.', 'Phải có cùng khóa chính.', 'Không được chứa bộ nào giống nhau.'],
+      'Phép hợp yêu cầu hai quan hệ khả hợp. Có thể đổi tên thuộc tính để thống nhất lược đồ. Số bộ và việc hai quan hệ có bộ chung không quyết định tính khả hợp.'],
+    [74, 'Quan hệ R(A, B) có hai bộ (3, 6) và (4, 4). Phép chọn σ_{A < B}(R) giữ lại những bộ nào?',
+      ['Cả hai bộ', 'Chỉ (4, 4)', 'Không có bộ nào', 'Chỉ (3, 6)'],
+      'Điều kiện 3 < 6 đúng. Điều kiện 4 < 4 sai vì phép so sánh là nhỏ hơn nghiêm ngặt.'],
+    [75, 'Cho biểu thức π_{MaSV}(σ_{Diem ≥ 5}(KETQUA)). Nếu giữ nguyên thứ tự phép toán, cây biểu thức có cấu trúc nào khi đọc từ gốc xuống lá?',
+      ['Chọn → chiếu → KETQUA', 'KETQUA → chọn → chiếu', 'Chiếu → KETQUA → chọn', 'Chiếu → chọn → KETQUA'],
+      'Phép chiếu ở ngoài cùng nên nằm ở gốc. Khi tính từ lá lên, ta lọc các dòng đạt điểm trước rồi lấy mã sinh viên.'],
+    [135, 'Cho E = (R − S) ∪ T với R, S, T khả hợp. Hai toán hạng trực tiếp của phép hợp trong E là gì?',
+      ['R và S', 'S và T', 'R và (S ∪ T)', '(R − S) và T'],
+      'Phép trừ trong ngoặc tạo một quan hệ trung gian. Phép hợp nhận chính kết quả đó và T.'],
+    [163, 'R(A, B, C, D) ở 1NF có đúng hai khóa ứng viên A và BC. Biết B → D. Có thể kết luận gì về 2NF?',
+      ['R đạt 2NF vì A là khóa đơn.', 'R đạt 2NF vì B là thuộc tính khóa.', 'R vi phạm 2NF vì D phụ thuộc vào một phần của khóa BC.', 'Chỉ kiểm tra được sau khi chọn khóa chính.'],
+      'D nằm ngoài cả hai khóa. B là tập con thực sự của BC và xác định D. Chỉ một vi phạm này đã đủ loại 2NF dù A cũng là một khóa.'],
+    [201, 'Xét hai biểu thức σ_{A > 5}(σ_{B = 1}(R)) và σ_{B = 1}(σ_{A > 5}(R)). Chúng tương đương vì sao?',
+      ['Hai phép chọn luôn trả về toàn bộ R.', 'Mỗi biểu thức chỉ cần thỏa một trong hai điều kiện.', 'Cả hai giữ đúng các bộ đồng thời thỏa A > 5 và B = 1.', 'Đổi thứ tự hai phép chọn làm đổi tên thuộc tính.'],
+      'Hai phép chọn liên tiếp tương ứng với phép AND giữa hai điều kiện. Đổi thứ tự lọc không thay đổi tập bộ cuối cùng.'],
+    [294, 'Một mô hình dữ liệu mô tả ba thành phần cơ bản nào?',
+      ['Tệp, thư mục và thiết bị lưu trữ', 'Người dùng, mật khẩu và quyền truy cập', 'Cấu trúc dữ liệu, phép thao tác và ràng buộc toàn vẹn', 'Bảng, chỉ mục và bộ nhớ đệm'],
+      'Ví dụ trong mô hình quan hệ, bảng mô tả cấu trúc, phép chọn thao tác trên quan hệ và khóa ngoại thể hiện một ràng buộc toàn vẹn.'],
+    [310, 'Cho tập phụ thuộc hàm F trên R. Bao đóng F⁺ gồm những gì?',
+      ['Chỉ các phụ thuộc được viết trong F', 'Chỉ các phụ thuộc không tầm thường', 'Mọi phụ thuộc hàm suy ra được từ F, kể cả phụ thuộc tầm thường', 'Các thuộc tính xuất hiện ở vế phải của F'],
+      'F⁺ là tập phụ thuộc hàm. Nếu F chứa A → B và B → C thì F⁺ có cả A → C và A → A. Còn A⁺ là tập thuộc tính do A xác định.'],
+    [311, 'Cho F = {AB → C, A → D}. Vì sao C phụ thuộc hàm đầy đủ vào AB?',
+      ['Vì A xác định D.', 'Vì AB xác định mọi thuộc tính nên mọi phụ thuộc từ AB đều đầy đủ.', 'Vì C không xuất hiện ở vế trái.', 'Vì AB xác định C nhưng cả A và B riêng lẻ đều không xác định C.'],
+      'A⁺ = {A, D} và B⁺ = {B} đều thiếu C. Bỏ A hoặc B khỏi AB đều làm mất khả năng xác định C. Ngược lại, AB → D không đầy đủ vì A → D.'],
+    [327, 'Trong đại số quan hệ theo ngữ nghĩa tập hợp, R(A, B) gồm (1, x), (1, y) và (2, y). Kết quả π_{A}(R) có bao nhiêu bộ và bao nhiêu thuộc tính?',
+      ['3 bộ, 1 thuộc tính', '2 bộ, 2 thuộc tính', '2 bộ, 1 thuộc tính', '1 bộ, 2 thuộc tính'],
+      'Chỉ giữ cột A, ta được các giá trị 1, 1, 2. Phép chiếu theo ngữ nghĩa tập hợp loại giá trị lặp nên còn hai bộ (1) và (2).'],
+    [332, 'Trong SQL nhúng (embedded SQL), câu lệnh SQL được đặt ở đâu?',
+      ['Trong mã nguồn của ngôn ngữ chủ như C', 'Trong định nghĩa khóa chính', 'Trong tên của bảng', 'Trong tệp chỉ mục của hệ quản trị'],
+      'Chương trình chủ chứa câu lệnh SQL, chẳng hạn EXEC SQL SELECT trong mã C. Bộ tiền xử lý chuyển lệnh nhúng thành lời gọi thư viện.'],
+    [337, 'Hai kế hoạch thực thi cho cùng một truy vấn luôn cho cùng kết quả. Theo mô hình chi phí, kế hoạch P cần đọc 800 trang, Q cần đọc 300 trang. Nếu chỉ xét số trang đọc, bộ tối ưu nên chọn gì?',
+      ['P vì đọc nhiều trang hơn.', 'Q vì đọc ít hơn 500 trang.', 'Cả hai như nhau vì cùng kết quả.', 'Không thể so sánh nếu chưa biết số cột.'],
+      'Tiêu chí đã cho là số trang đọc. Q cần 300 thay vì 800 trang. Trong thực tế, bộ tối ưu còn có thể xét CPU, bộ nhớ và chi phí truyền dữ liệu.'],
+  ];
+  for (const args of reviewedTheory) reviseById('hutech356', ...args);
+  reviseById('ptit250', 23,
+    'Hai phòng ban lưu địa chỉ của cùng một khách hàng trong hai tệp riêng. Khi khách chuyển nhà, chỉ một tệp được cập nhật. Hệ quả trực tiếp là gì?',
+    ['Hai phòng ban có thể tra được hai địa chỉ khác nhau cho cùng một khách hàng.', 'Cả hai tệp tự động mất bản ghi của khách hàng.', 'Khách hàng bắt buộc có hai mã định danh khác nhau.', 'Một phòng ban mất quyền đọc tệp của mình.'],
+    'Hai bản sao của cùng một dữ kiện đã không còn nhất quán. Cần cơ chế cập nhật đồng bộ hoặc một nguồn dữ liệu chung.');
+
+  reviseById('ptit250', 114,
+    'Một khoa có nhiều sinh viên, mỗi sinh viên thuộc đúng một khoa. Khi ánh xạ hai thực thể mạnh KHOA và SINHVIEN bằng cách đặt khóa ngoại ở phía nhiều, cần bao nhiêu bảng?',
+    ['2', '3', '1', '4'],
+    'Tạo KHOA và SINHVIEN. Đặt MaKhoa trong SINHVIEN làm khóa ngoại bắt buộc tham chiếu KHOA. Liên kết này không cần bảng riêng.');
+
+  reviseById('ptit250', 115,
+    'Mỗi sinh viên có thể học nhiều môn và mỗi môn có nhiều sinh viên. Cần lưu điểm riêng cho từng cặp sinh viên và môn học. Khi ánh xạ mỗi thực thể và liên kết nhiều–nhiều thành các bảng riêng, cần bao nhiêu bảng?',
+    ['2', '3', '1', '4'],
+    'Hai bảng SINHVIEN và MONHOC lưu thông tin từng thực thể. Bảng thứ ba KETQUA(MaSV, MaMon, Diem) lưu điểm của từng cặp.');
+
+  reviseById('ptit250', 175,
+    'Biết R đạt 2NF. Theo thứ bậc các dạng chuẩn, khẳng định nào luôn đúng?',
+    ['R đã đạt 1NF.', 'R đã đạt 3NF.', 'R đã đạt BCNF.', 'R chỉ có một khóa ứng viên.'],
+    '2NF bao gồm các điều kiện của 1NF. R vẫn có thể có phụ thuộc bắc cầu làm vi phạm 3NF.');
+
+  reviseById('ptit250', 187,
+    'R ở 1NF. Mọi thuộc tính không khóa phụ thuộc hàm đầy đủ vào từng khóa ứng viên. Dạng chuẩn cao nhất có thể bảo đảm chỉ từ các giả thiết này là gì?',
+    ['1NF', '2NF', '3NF', 'BCNF'],
+    'Giả thiết loại trừ phụ thuộc bộ phận nên đủ cho 2NF. Chẳng hạn R(A, B, C) với A → B và B → C thỏa giả thiết nhưng vi phạm 3NF do B → C.');
+
+  reviseById('ptit250', 173,
+    'Trong câu lệnh SELECT * FROM SanPham WHERE Gia > (SELECT AVG(Gia) FROM SanPham), phần SELECT nằm trong ngoặc được gọi là gì?',
+    ['Truy vấn ngoài', 'Truy vấn con (subquery)', 'Phép nối tự nhiên', 'Mệnh đề sắp xếp'],
+    'Truy vấn con tính giá trung bình. Truy vấn ngoài so sánh giá từng sản phẩm với giá trị đó.');
+
+  reviseById('ptit250', 208,
+    'Bảng SinhVien có hai cột văn bản ThanhPho và MaVung. Lệnh nào chỉ cập nhật MaVung thành \'08\' cho những dòng có ThanhPho = \'Tp.HCM\'?',
+    ["UPDATE SinhVien SET MaVung = '08' WHERE ThanhPho = 'Tp.HCM';", "UPDATE SinhVien SET MaVung = '08';", "UPDATE SinhVien SET ThanhPho = 'Tp.HCM' WHERE MaVung = '08';", "UPDATE SinhVien SET MaVung = '08' WHERE ThanhPho <> 'Tp.HCM';"],
+    'SET chỉ định cột và giá trị mới. WHERE giới hạn những dòng cần sửa. Chuỗi 08 giữ được số 0 ở đầu vì MaVung là cột văn bản.');
+
+  reviseById('bangocQA', 29,
+    'Khẳng định nào đúng với mọi lược đồ quan hệ đạt BCNF?',
+    ['Mọi thuộc tính đều là thuộc tính khóa.', 'Mọi khóa ứng viên đều chỉ có một thuộc tính.', 'Lược đồ cũng đạt 3NF.', 'Lược đồ không thể có nhiều khóa ứng viên.'],
+    'BCNF yêu cầu mỗi phụ thuộc không tầm thường có vế trái là siêu khóa. Điều kiện này luôn thỏa tiêu chuẩn của 3NF.');
+
+  reviseById('sqlMcq143', 105,
+    'Giả sử cả hai lệnh đều thực hiện thành công trong MySQL. TRUNCATE TABLE T và DELETE FROM T có điểm chung nào?',
+    ['Cả hai đều hỗ trợ WHERE để chọn dòng.', 'Cả hai xóa toàn bộ dòng và vẫn giữ bảng T.', 'Cả hai đều xóa định nghĩa bảng T.'],
+    'DELETE ở đây không có WHERE nên xóa toàn bộ dòng. TRUNCATE cũng làm rỗng bảng. Muốn xóa cả định nghĩa bảng thì dùng DROP TABLE.');
+
+  const cleanText = text => text.replaceAll('cuả', 'của').replaceAll('chưá', 'chứa').replaceAll('lựơc', 'lược');
+  for (const q of CSDL_DATA.ptit250) {
+    q.question = cleanText(q.question);
+    q.options = q.options.map(cleanText);
+  }
+  for (const id of [238, 243, 246, 248]) {
+    const q = CSDL_DATA.ptit250.find(item => item.id === id);
+    q.question = q.question.replace(/-\s*>/g, ' → ').replace('T={', 'F={')
+      .replace('Xác định dạng chuẩn cao nhất của lược đồ quan hệ R.', 'Giả sử R ở 1NF. Dạng chuẩn cao nhất của R là gì?');
+  }
+  CSDL_DATA.onthiSets.anhxa.find(q => q.id === 58).question = 'Chọn lược đồ quan hệ phù hợp với sơ đồ ER bên dưới.';
 })();

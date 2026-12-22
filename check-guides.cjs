@@ -45,11 +45,18 @@ for(const [duplicate, retained] of aliases){
  assert.ok(visibleIds.has(target),target);
 }
 require('./data/course-theory-v1');
+require('./study');
+require('./course-exam');
+const questionsById=new Map(items.map(q=>[q._bank+':'+q._key,q]));
+const expectedGroups=courseExam.parts.flatMap(([,n],i)=>Array(n).fill(i));
 assert.equal(courseTheory.length,10);
 assert.equal(new Set(courseTheory.flat()).size,300,'repeated or missing exam question');
 for(const exam of courseTheory){
  assert.equal(exam.length,30);
- for(const id of exam)assert.ok(visibleIds.has(id),'exam points to retired question '+id);
+ exam.forEach((id,i)=>{
+   assert.ok(visibleIds.has(id),'exam points to retired question '+id);
+   assert.equal(courseExam.group(questionsById.get(id)),expectedGroups[i],'wrong exam section '+id);
+ });
 }
 for(const q of items){
  assert.doesNotMatch(q.question||q.content,/\(biến thể \d+\)/i,q._bank+':'+q._key);

@@ -68,7 +68,7 @@
   window.mountTheoryPractice=(prose, esc)=>{
     const groups=[
       [[147],[245],[249],[250],[256],[266,356]],
-      [[4],[10],[14],[56,190],[82],[131],[149],[180],[184],[191],[261,351],[323]]
+      [[4],[10],[14],[56,190],[82],[131],[149],[180],[184],[191],[261,351],[166]]
     ];
     const headings=[...prose.querySelectorAll('h3')].filter(h=>/^([23])\. Luyện câu/.test(h.textContent));
     headings.forEach((heading,index)=>{

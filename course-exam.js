@@ -8,6 +8,7 @@
   ];
 
   function group(q) {
+    if (q._bank === 'hutech356' && q.id === 245) return 1;
     const prompt = (q.question || q.content || '').replace(/<[^>]+>/g, ' ');
     if (q._bank === 'anhxa') return 4;
     if (studyRank(q) === 1) {
@@ -135,6 +136,6 @@
       worker.postMessage({ ...pack, sql, grade });
     });
   }
-  window.courseExam = { build, check, parts, random };
+  window.courseExam = { group, build, check, parts, random };
 })();
 
