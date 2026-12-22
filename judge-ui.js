@@ -38,8 +38,8 @@ function renderJudgeResult(target,result,title,ddl){
 
 function mountJudge(editor,p){
  const node=document.createElement('div');node.className='judge';(editor.closest('.editArea')||editor).after(node);
- if(!p){node.textContent='Đề thiếu yêu cầu để đối chiếu.';return}
- node.innerHTML='<div><button class="btn primary">Chạy SQL</button> <button class="btn">Chấm bài</button></div><small></small><details><summary>Xem dữ liệu kiểm thử</summary><pre></pre></details><section aria-live="polite"></section>';
+ if(!p){node.textContent='Bài này chưa có đủ đề hoặc đáp án để chạy và chấm.';return}
+ node.innerHTML='<div><button class="btn primary">Chạy SQL</button> <button class="btn">Chấm bài</button></div><small></small><details><summary>Xem dữ liệu kiểm thử</summary><pre></pre></details><section aria-live="polite"><strong>Kết quả</strong><p>Chạy truy vấn để xem dữ liệu hoặc chấm bài để đối chiếu với mẫu.</p></section>';
  node.querySelector('small').textContent='MySQL 8.4 · ngoại tuyến · '+p.origin+(p.ddl?' · Đối chiếu cột, khóa và biểu thức CHECK':'');
  if(editor.id==='ghDraft'&&!p.simulated)node.querySelector('details').hidden=true;
  node.querySelector('pre').textContent=p.seed||JSON.stringify(p.tables,null,2)||'Tạo bảng trong CSDL trống';

@@ -31,9 +31,11 @@
         <section class="sql-pane" id="ct-work">
           <div class="pane-head"><strong>Thực hành SQL</strong><span id="ct-saved"></span></div>
           <textarea id="ct-editor" maxlength="60000" aria-label="Thực hành SQL" spellcheck="false" placeholder="-- Viết truy vấn của bạn ở đây"></textarea>
-          <div class="pane-body"><div class="seg-bar"><button class="btn" id="ct-mark"></button><button class="btn" id="ct-done"></button></div>
-          <p>Ctrl + Enter để chạy · Ctrl + Shift + Enter để chấm. Nháp tự lưu theo bài.</p>
-          <button class="btn primary" id="ct-key">Xem đáp án</button> <button class="btn" id="ct-copy">Chép nháp</button></div>
+          <div class="ctReviewActions" role="group" aria-label="Nháp và trạng thái ôn tập">
+            <button class="btn" type="button" id="ct-copy">Chép nháp</button>
+            <button class="btn" type="button" id="ct-mark"></button>
+            <button class="btn" type="button" id="ct-done"></button>
+          </div>
         </section>
       </div>`);
     const el = id => root.querySelector('#ct-' + id);
@@ -53,17 +55,18 @@
       el('work').style.display=q?'flex':'none';
       if (!q) { body.textContent = 'Không có bài phù hợp. Thử đổi từ khóa hoặc mức độ.'; return; }
       selected = q.n;
-      el('key').onclick=()=>showKey(q);
       localStorage.setItem('ct-current',q.n);
       const note=ctTools.get(q), editor=el('editor'), status=el('saved');
       el('work').querySelector('.judge')?.remove();mountJudge(editor,ctPack(q));
       editor.value=note.draft;initStudio('ct01');editor.dispatchEvent(new Event('studio-refresh'));unifySQL('ct01',keyFor(q).sql); status.textContent='';
-      el('copy').textContent='Sao chép SQL';
+      el('copy').textContent='Chép nháp';
       el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);el('copy').textContent='Đã sao chép'}catch{editor.select()}};
       editor.oninput=()=>{note.draft=editor.value;ctTools.save(note,status)};
       function refresh(){
         el('mark').textContent=note.marked?'★ Cần ôn lại':'☆ Đánh dấu';
         el('done').textContent=note.done?'✓ Đã ôn':'Đánh dấu đã ôn';
+        el('mark').setAttribute('aria-pressed', String(Boolean(note.marked)));
+        el('done').setAttribute('aria-pressed', String(Boolean(note.done)));
         el('done').classList.toggle('success',!!note.done);
         const badge=document.getElementById('ct-progress');
         if(badge)badge.textContent=rows.filter(r=>ctTools.get(r).done).length+'/'+rows.length+' đã ôn';
@@ -86,7 +89,14 @@
         const selected=lines.filter(l=>/^(Table:|[+|]|Example 1:|Input:|Output:|\w+ table:)/.test(l))
           .map(l=>l.replace(/^Table:/,'Bảng').replace(/^(\w+) table:/,'Bảng $1').replace(/^Example 1:/,'Ví dụ 1').replace(/^Input:/,'Dữ liệu vào').replace(/^Output:/,'Kết quả').replace('Column Name','Tên cột').replace(' Type ',' Kiểu '));
         body.insertAdjacentHTML('beforeend','<pre>'+selected.join('<br>')+'</pre><details><summary>Đề gốc và giải thích tiếng Anh</summary>'+q.html+'</details>');
-      }else body.insertAdjacentHTML('beforeend', q.html);
+      }else{
+        const problem = q.html
+          .replace(/(^|<br\s*\/?>)\s*Input:\s*/gi, '$1Dữ liệu mẫu ')
+          .replace(/(^|<br\s*\/?>)\s*Output:\s*/gi, '$1Kết quả mong đợi ')
+          .replace(/(^|<br\s*\/?>)\s*([\p{L}\w]+) table:\s*/giu, '$1Bảng $2 ')
+          .replace(/(^|<br\s*\/?>)\s*Follow up:\s*/gi, '$1Câu hỏi mở rộng ');
+        body.insertAdjacentHTML('beforeend', problem);
+      }
       ctTools.tables(body);
       body.scrollTop = 0;
       list.querySelector('.active')?.classList.remove('active');
@@ -101,6 +111,12 @@
       const st=ctTools.get(q);
       b.textContent=(st.done?'✓ ':'')+(st.marked?'★ ':'')+q.n+'. '+(ctVi[q.n]?.[0]||q.title);
       const chip=document.createElement('small');chip.textContent=q.level;chip.className='tag '+({'Dễ':'easy','TB':'medium','Khó':'hard'}[q.level]);b.append(chip);
+      if (!keyFor(q).sql) {
+        const missing = document.createElement('small');
+        missing.className = 'tag medium';
+        missing.textContent = 'Thiếu đề';
+        b.append(missing);
+      }
     }
     function update() {statusFilter=el('status').value;
       query = search.value; level = filter.value;

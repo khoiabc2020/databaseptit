@@ -189,11 +189,7 @@ function initStudio(mode='ptitgh'){
  code.textContent=formatStudySql(code.textContent,'sqlite');
  detail.append(code);studio.append(detail);sol.hidden=true;
  }else{
- const actions=document.querySelector('#ct-work>.pane-body');
- const sol=document.querySelector('#ct-key');
- sol.textContent='Xem lời giải';sol.className='btn';
  header.querySelector('strong').textContent='Trình soạn thảo';
- actions.prepend(sol,document.querySelector('#ct-copy'));
  }
  const chip=document.createElement('span');chip.className='labMeta';chip.textContent=sqlite?'SQLite':'MySQL 8.4';header.append(chip);
  const toggle=document.createElement('button');toggle.className='btn sm';toggle.textContent='Ẩn danh sách';
@@ -231,8 +227,7 @@ function initStudio(mode='ptitgh'){
  it.dataset.topic=topic;
  }
  active?.scrollIntoView({block:'nearest'});
- const area=document.querySelector('.studio .judge section');
- if(area)area.innerHTML='<strong>Kết quả</strong><p>Chạy truy vấn để xem dữ liệu hoặc chấm bài để đối chiếu với mẫu.</p>';
+
 }
 
 function mountSqlSplit(grid,problem,studio){
@@ -313,12 +308,15 @@ function mountSqlWorkspace(studio) {
  }
  const judge = studio.querySelector(':scope > .judge');
  if (judge) {
+  const review = studio.querySelector('.ctReviewActions');
   studio.querySelector(':scope > .sqlActions')?.remove();
-  const actions = judge.firstElementChild;
-  if (actions?.querySelector('button')) {
+  let actions = judge.firstElementChild;
+  if (!actions?.querySelector('button')) actions = review ? document.createElement('div') : null;
+  if (actions) {
    actions.classList.add('sqlActions');
    actions.setAttribute('role', 'group');
-   actions.setAttribute('aria-label', 'Chạy và chấm SQL');
+   actions.setAttribute('aria-label', 'Thao tác SQL');
+   if (review) actions.append(review);
    editor.after(actions);
   }
   feedback.prepend(judge);
@@ -375,7 +373,6 @@ function unifySQL(mode,solution){
  }
  if(mode==='ct01'){
   studio.querySelector('.gh-key')?.remove();
-  const btn=document.getElementById('ct-key');btn.hidden=true;
   if(solution){
    const info=document.createElement('details');info.className='gh-key';info.innerHTML='<summary>Xem lời giải</summary><pre></pre>';
    info.querySelector('pre').textContent=formatStudySql(solution);studio.querySelector('.judge').after(info);

@@ -393,3 +393,22 @@ html:has(#view-sql.active)::-webkit-scrollbar-thumb:hover { background: var(--mu
   #view-sql .studio > .sqlActions { gap: 6px; padding-inline: 10px; }
   #view-sql .sqlFeedback { max-height: 48dvh; }
 }
+
+#view-sql .ctReviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-inline-start: auto;
+}
+#view-sql .ctReviewActions .btn {
+  font-size: 13px;
+  min-height: 34px;
+  padding-inline: 9px;
+}
+#view-sql .ctReviewActions #ct-mark[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+@media (max-width: 740px) {
+  #view-sql .ctReviewActions { margin-inline-start: 0; }
+}

@@ -21,6 +21,12 @@ CREATE TABLE CHITIETHOADON(MAHD text,MAVT text,SL int,KHUYENMAI int,GIABAN int);
 function ctPack(q){
  const {sql:key,ref}=keyFor(q),n=q.n;
  if(!key)return null;
+ if (n === 18) {
+  return {
+   key, tables: ctSamples[n], origin: 'Ví dụ trong đề', ordered: true, strict: true,
+   want: { columns: ['America', 'Asia', 'Europe'], values: [['Jack', 'Xi', 'Pascal'], ['Jane', null, null]] },
+  };
+ }
  if(ref)return {seed:ref.inputSchemaSql.replace(/\bTEXT\b/gi,"VARCHAR(190)")+'\n'+ref.seedDataSql,key,want:{columns:ref.expectedOutput.columns,values:ref.expectedOutput.rows},origin:'Dữ liệu bài tương ứng'};
  const ddl=key.match(/^create table (\w+)/i)?.[1];
  const seed=n===12?'CREATE TABLE HOADON(MAHD NVARCHAR(10) PRIMARY KEY);CREATE TABLE VATTU(MAVT NVARCHAR(5) PRIMARY KEY);':n===3?'CREATE TABLE AUTHOR(AuthorID INT PRIMARY KEY);CREATE TABLE GENRE(GenreID INT PRIMARY KEY);':ddl?'':n<=12?basicSeed:n===169?"CREATE TABLE Salary(id int,name text,sex text,salary int);INSERT INTO Salary VALUES(1,'An','f',20),(2,'Ha','m',40);":n===188?"CREATE TABLE employees(id int,salary real,department_id int);INSERT INTO employees VALUES(1,100,2),(2,200,1);":ctSamples[n]?'':northSeed;
