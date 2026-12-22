@@ -428,12 +428,73 @@ html:has(#view-sql.active)::-webkit-scrollbar-thumb:hover { background: var(--mu
 #view-sql .sqlCatalogList .prob-item.active { border-inline-start-color: var(--accent); }
 #view-sql .sqlCatalogList .prob-title { display: block; color: inherit; font-size: 13px; line-height: 1.4; }
 #view-sql .sqlCatalogList .prob-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-#view-sql .labGrid .exercise > .pane-head > .sqlCatalogToggle {
-  display: inline-flex;
-  margin-inline-end: 4px;
+#view-sql .sqlModeBar {
+  position: sticky;
+  top: var(--study-header-height, 54px);
+  z-index: 6;
+  background: var(--bg);
+  padding-block: 4px;
+  margin-bottom: 8px;
 }
+#view-sql .sqlModeStart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+#view-sql .sqlModeStart :is(.seg-group, .seg-btn) { min-width: 0; }
+#view-sql .sqlModeStart .seg-group { flex-wrap: nowrap; overflow-x: auto; }
+#view-sql .sqlModeStart .seg-btn { flex: none; }
+#view-sql .sqlModeStart .sqlCatalogToggle { display: inline-flex; flex: none; }
+#view-sql .labGrid > .sql-pane { scroll-margin-top: calc(var(--study-header-height, 54px) + 56px); }
 #view-sql .sqlCatalogToggle[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); }
-#view-sql .labGrid.compactLab > aside { display: none; }
+#view-sql .sql-layout.compactLab > aside { display: none; }
 @media (max-width: 740px) {
   #view-sql .labGrid > aside:has(.sqlCatalogHead) { max-height: min(48dvh, 340px); }
 }
+
+#view-quiz :is(.course-picker, .quizFiltersPanel)[hidden] { display: none; }
+#view-quiz .practiceHead { margin-bottom: 8px; gap: 6px 10px; }
+#view-quiz .practiceHead strong { font-size: clamp(17px, 2vw, 20px); }
+#view-quiz .quizTools { margin-inline-start: 0; gap: 6px; }
+#view-quiz .quizTextSize { gap: 5px; }
+#view-quiz .quizTools [aria-expanded="true"] { background: var(--accent-soft); color: var(--accent); }
+#view-quiz .quizQuickExam { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 0 100%; }
+#view-quiz .course-picker { padding: 10px 13px; gap: 8px 10px; margin-bottom: 8px; }
+#view-quiz .quizFiltersPanel {
+  padding: 9px 12px 0;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+}
+#view-quiz .quizFiltersPanel .filter-row { margin: 8px 0; }
+#view-quiz .q-card { padding: clamp(13px, 1.8vw, 24px); }
+#view-quiz .q-head { margin-bottom: 11px; }
+#view-quiz .opt { min-height: 48px; padding-block: 8px; }
+#view-quiz .q-text { margin-bottom: 12px; }
+#view-quiz .q-foot:not(:has(button)) { display: none; }
+#view-quiz .quizGuide ol { max-height: clamp(125px, 30dvh, 320px); overflow: auto; overscroll-behavior: contain; }
+#view-flashcards .fc-toolbar { justify-content: center; gap: 8px; margin-bottom: 8px; }
+#view-flashcards .fc-stage { margin-top: 8px; }
+#view-flashcards .fc-card { min-height: clamp(185px, 34dvh, 270px); padding: clamp(14px, 3vw, 24px); }
+#view-theory .theory-head { margin-bottom: 9px; }
+#view-theory .theory-main .filter-row:empty { display: none; }
+#view-theory .theory-head h2 { margin-block: 3px 0; }
+@media (min-width: 901px) and (min-height: 620px) {
+  #view-solver #solverOut {
+    max-height: calc(100dvh - var(--study-header-height, 54px) - 44px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 4px 0 0;
+  }
+}
+@media (max-width: 650px) {
+  #view-quiz .practiceHead strong { flex: 1 0 100%; }
+  #view-quiz .quizTools .btn, #view-quiz .quizTextSize .btn { min-height: 32px; padding-inline: 7px; }
+}
+
+#view-sql .labGrid > .exercise > .pane-body { padding: clamp(12px, 1.4vw, 23px); }
+#view-sql .exercise .sqlStatementSection { font-size: 15px; line-height: 1.4; margin: 14px 0 6px; }
+#view-sql .exercise .sqlStatementSection + :is(.ct-table, .sql-table-wrap) { margin-top: 0; }

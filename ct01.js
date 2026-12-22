@@ -80,7 +80,7 @@
       const title = document.createElement('h2');
       title.textContent = q.n + '. ' + (ctVi[q.n]?.[0]||q.title);
       const meta = document.createElement('small');
-      meta.textContent = 'CT01  ·  ' + q.level + '  ·  MySQL 8.4 · Cục bộ';
+      meta.textContent = 'CT01 · ' + (q.level === 'TB' ? 'Trung bình' : q.level) + ' · MySQL 8.4' + (q.rebuilt ? ' · Đề dựng lại' : '');
       body.append(meta, title);
       const task=ctVi[q.n]?.[1];
       if(task){
@@ -125,10 +125,10 @@
       chip.textContent = q.level === 'TB' ? 'Trung bình' : q.level;
       meta.append(code, chip);
       b.replaceChildren(title, meta);
-      if (!keyFor(q).sql) {
+      if (q.rebuilt || !keyFor(q).sql) {
         const missing = document.createElement('small');
         missing.className = 'tag medium';
-        missing.textContent = 'Thiếu đề';
+        missing.textContent = q.rebuilt ? 'Đề dựng lại' : 'Thiếu đề';
         meta.append(missing);
       }
     }

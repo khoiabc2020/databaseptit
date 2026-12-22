@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const network=location.protocol==='http:' && location.host==='127.0.0.1:4317';
   const notes=new Map(), pending=new Map();
   const loaded=network?fetch('/api/notes').then(r=>r.json()).then(rows=>{
@@ -41,7 +41,14 @@
           wrap.append(table);frag.append(wrap);
         }else{
           if(i===j)i++;
-          const line=document.createElement('div');line.className='ct-line';line.textContent=lines.slice(j,i).join('\n');frag.append(line);
+          const text = lines.slice(j,i).join('\n');
+          const headings = { Input: 'Dữ liệu mẫu', Output: 'Kết quả mong đợi', 'Dữ liệu vào': 'Dữ liệu mẫu', 'Kết quả': 'Kết quả mong đợi' };
+          const label = text.trim().replace(/:\s*$/, '');
+          const heading = headings[label] || (/^(Ví dụ(?: \d+)?|Dữ liệu mẫu|Kết quả mong đợi)$/i.test(label) ? label : '');
+          const line = document.createElement(heading ? 'h3' : 'div');
+          line.className = heading ? 'sqlStatementSection' : 'ct-line';
+          line.textContent = heading || text;
+          frag.append(line);
         }
       }
       pre.replaceWith(frag);

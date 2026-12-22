@@ -383,6 +383,7 @@
   let quizList = [];
   let quizShuffledOrder = null;
   let quizOrder = 'topic';
+  let quizTools = '';
   let autoNextTimer = null;
   let answeredInFilter=null;
   let mockData = null;
@@ -622,6 +623,7 @@
   }
 
   function startMockExam(count = 40, course = null, set = null) {
+    quizTools = '';
     clearAutoNext();
     stopMockTimer();
     const pool = set ? set.theory : getUnifiedPool('all').filter(q=>!q.variant&&Number.isInteger(q.answer)&&q.answer>=0);
@@ -1007,30 +1009,34 @@
     $('#view-quiz').innerHTML = `
       <div class="practiceHead">
         <strong>${isMock?(mockData.course === null?'Thi thử':`${courseTitle(mockData.course)} · Lý thuyết 40 phút · 70%`):quizFilter.cat==='all'?'Luyện trắc nghiệm':esc(quizFilter.cat)}</strong>
-        ${isMock?'':'<button class="btn" id="topicsBtn" aria-expanded="'+topicsOpen+'">'+(topicsOpen?'Thu gọn':'Chọn chương')+'</button>'}
-        <div><button class="btn" id="smallerQ" aria-label="Giảm cỡ chữ">A−</button><output id="sizeQ"></output><button class="btn" id="largerQ" aria-label="Tăng cỡ chữ">A+</button></div>
+        ${!isMock ? `<div class="quizTools">
+          <button class="btn sm" id="topicsBtn" aria-expanded="${topicsOpen}">Chương</button>
+          <button class="btn sm" id="quizFiltersBtn" aria-expanded="${quizTools === 'filters'}" aria-controls="quizFiltersPanel">
+            Bộ lọc${quizFilter.q || quizFilter.mode !== 'all' || quizFilter.cat !== 'all' ? ' •' : ''}
+          </button>
+          <button class="btn sm" id="quizExamBtn" aria-expanded="${quizTools === 'exam'}" aria-controls="quizExamPanel">Thi thử</button>
+        </div>` : ''}
+        <div class="quizTextSize"><button class="btn sm" id="smallerQ" aria-label="Giảm cỡ chữ">A−</button><output id="sizeQ"></output><button class="btn sm" id="largerQ" aria-label="Tăng cỡ chữ">A+</button></div>
       </div>
-      ${!isMock ? `<section class="course-picker">
-        <div><strong>Thi thử theo cấu trúc CSDL</strong><p>80 phút · 30 câu lý thuyết (70%) và 8 bài MySQL (30%)</p></div>
+      ${!isMock ? `<section class="course-picker" id="quizExamPanel" ${quizTools === 'exam' ? '' : 'hidden'}>
+        <div><strong>Thi theo cấu trúc CSDL</strong><p>80 phút · 30 câu lý thuyết · 8 bài MySQL</p></div>
         <label>Chọn đề <select class="select" id="courseNumber">${Array.from({length:10}, (_,i)=>`<option value="${i}">Đề ${String(i+1).padStart(2,'0')}</option>`).join('')}</select></label>
         <button class="btn primary" id="startCourseExam">Bắt đầu thi</button>
         <button class="btn" id="startRandomCourseExam">Tạo đề ngẫu nhiên</button>
+        <div class="quizQuickExam" aria-label="Thi thử trắc nghiệm">
+          <button class="btn sm" id="mock20Btn">Thi 20 câu</button>
+          <button class="btn sm" id="mock40Btn">Thi 40 câu</button>
+          <button class="btn sm" id="mock60Btn">Thi 60 câu</button>
+        </div>
       </section>` : ''}
       ${isMock||!topicsOpen?'':topicCards(autoPool,quizBank==='all'?quizFilter.cat:'',getItemState)}
-      <div class="seg-bar">
-        <div class="seg-group">
-          <button class="seg-btn ${quizBank==='all' && quizFilter.cat==='all'?'active':''}" data-bank="all">Tất cả · ${autoPool.length||'Ôn tập'}</button>
-          <button class="seg-btn ${quizBank==='missing'?'active':''}" data-bank="missing">ERD dựng lại · ${DATA.erd143.filter(q=>q.rebuilt&&!q.variant).length}</button>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn sm ${quizBank === 'mock' ? 'primary' : ''}" id="mock20Btn">Thi 20 câu</button>
-          <button class="btn sm ${quizBank === 'mock' ? 'primary' : ''}" id="mock40Btn">Thi 40 câu</button>
-          <button class="btn sm ${quizBank === 'mock' ? 'primary' : ''}" id="mock60Btn">Thi 60 câu</button>
-        </div>
-      </div>
-
       ${!isMock ? `
-        <div class="filter-row">
+        <section class="quizFiltersPanel" id="quizFiltersPanel" ${quizTools === 'filters' ? '' : 'hidden'}>
+          <div class="seg-group">
+            <button class="seg-btn ${quizBank==='all' && quizFilter.cat==='all'?'active':''}" data-bank="all">Tất cả · ${autoPool.length}</button>
+            <button class="seg-btn ${quizBank==='missing'?'active':''}" data-bank="missing">ERD dựng lại · ${DATA.erd143.filter(q=>q.rebuilt&&!q.variant).length}</button>
+          </div>
+          <div class="filter-row">
           <input class="input" id="quizSearch" placeholder="Tìm nhanh câu hỏi hoặc đáp án..." value="${esc(quizFilter.q)}" />
           <select class="select" id="quizCat">
             <option value="all">Mọi chuyên đề</option>
@@ -1054,7 +1060,8 @@
             <option value="source" ${!quizShuffledOrder && quizOrder==='source'?'selected':''}>Thứ tự gốc</option>
           </select>
           <button class="btn sm" id="shuffleQuizBtn" title="Trộn ngẫu nhiên thứ tự câu hỏi">Trộn</button>
-        </div>
+          </div>
+        </section>
       ` : mockBanner}
 
       <div class="quiz-grid">
@@ -1113,9 +1120,24 @@
     resizeQuiz(0);
     $('#smallerQ').onclick=()=>resizeQuiz(-2);
     $('#largerQ').onclick=()=>resizeQuiz(2);
-    if(!isMock)$('#topicsBtn').onclick=()=>{
-      topicsOpen=!topicsOpen;localStorage.setItem('quizTopics',Number(topicsOpen));renderQuiz();
-    };
+    if (!isMock) {
+      const openTools = (panel, id) => {
+        quizTools = quizTools === panel ? '' : panel;
+        topicsOpen = false;
+        localStorage.setItem('quizTopics', '0');
+        renderQuiz();
+        $(id).focus({ preventScroll: true });
+      };
+      $('#topicsBtn').onclick = () => {
+        topicsOpen = !topicsOpen;
+        quizTools = '';
+        localStorage.setItem('quizTopics', Number(topicsOpen));
+        renderQuiz();
+        $('#topicsBtn').focus({ preventScroll: true });
+      };
+      $('#quizFiltersBtn').onclick = () => openTools('filters', '#quizFiltersBtn');
+      $('#quizExamBtn').onclick = () => openTools('exam', '#quizExamBtn');
+    }
     function moveQuestion(index){
       const item=quizList[index];
       if (!item) return;
@@ -1162,9 +1184,9 @@
       mockData.phase = mockData.sqlResults.some(r => r.retry) ? 'grade-error' : 'result';
       renderQuiz();
     });
-    $('#mock20Btn').onclick = () => startMockExam(20);
-    $('#mock40Btn').onclick = () => startMockExam(40);
-    $('#mock60Btn').onclick = () => startMockExam(60);
+    $('#mock20Btn')?.addEventListener('click', () => startMockExam(20));
+    $('#mock40Btn')?.addEventListener('click', () => startMockExam(40));
+    $('#mock60Btn')?.addEventListener('click', () => startMockExam(60));
     const mn = $('#mockNew40'); if (mn) mn.onclick = () => startMockExam(40);
     const me = $('#mockExit'); if (me) me.onclick = () => { stopMockTimer(); quizBank = 'all'; quizIdx = 0; renderQuiz(); };
     const sb = $('#submitMockBtn'); if (sb) sb.onclick = () => { if (confirm('Nộp bài thi ngay?')) submitMock(); };
@@ -1488,11 +1510,11 @@
     const knownCnt = Object.values(state.fcKnown).filter(Boolean).length;
 
     $('#view-flashcards').innerHTML = `
-      <div class="seg-bar">
-        <div class="seg-group">
-          <button class="seg-btn ${fcCat === 'all' ? 'active' : ''}" data-fcc="all">Tất cả <span class="cnt">${DATA.flashcards.length}</span></button>
-          ${cats.map(c => `<button class="seg-btn ${fcCat === c ? 'active' : ''}" data-fcc="${esc(c)}">${esc(c)}</button>`).join('')}
-        </div>
+      <div class="seg-bar fc-toolbar">
+        <select class="select" id="fcCategory" aria-label="Chuyên đề flashcard">
+          <option value="all" ${fcCat === 'all' ? 'selected' : ''}>Mọi chuyên đề · ${DATA.flashcards.length} thẻ</option>
+          ${cats.map(c => `<option value="${esc(c)}" ${fcCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+        </select>
         <span class="tag easy">Đã thuộc ${knownCnt}/${DATA.flashcards.length}</span>
       </div>
       ${card ? `
@@ -1517,7 +1539,10 @@
       ` : ''}
     `;
 
-    document.querySelectorAll('[data-fcc]').forEach(b => b.onclick = () => { fcCat = b.dataset.fcc; fcIdx = 0; fcFlipped = false; renderFlashcards(); });
+    $('#fcCategory').onchange = e => {
+      fcCat = e.target.value; fcIdx = 0; fcFlipped = false; renderFlashcards();
+      $('#fcCategory').focus({ preventScroll: true });
+    };
     const fc = $('#fcCard'); if (fc) fc.onclick = () => { fcFlipped = !fcFlipped; renderFlashcards(); $('#fcCard').focus({preventScroll:true}); };
     const fp = $('#fcPrev'); if (fp) fp.onclick = () => { fcIdx--; fcFlipped = false; renderFlashcards(); };
     const fn = $('#fcNext'); if (fn) fn.onclick = () => { fcIdx++; fcFlipped = false; renderFlashcards(); };
@@ -1568,7 +1593,7 @@
             <p><b>Đề bài</b></p>
             <p>Cho R(${esc(PRESETS[solverPractice].r)}) với F = {${esc(PRESETS[solverPractice].f.replaceAll('->',' → '))}}.</p>
             <p>${presetTasks[solverPractice]}</p></section>`}
-          <div id="solverOut" aria-live="polite"></div>
+          <div id="solverOut" aria-label="Kết quả FD và chuẩn hóa" aria-live="polite" tabindex="0"></div>
         </div>
       </div>
     `;
@@ -1840,11 +1865,14 @@
     const ghList = [...fresh,...existing];
     const acCnt = Object.values(state.sql.solved).filter(Boolean).length;
     const modeBar = `
-      <div class="seg-bar" style="margin-bottom:8px">
-        <div class="seg-group">
+      <div class="seg-bar sqlModeBar">
+        <div class="sqlModeStart">
+          <button class="btn sm sqlCatalogToggle" id="sqlCatalogToggle" type="button">☰ Danh sách</button>
+          <div class="seg-group">
           <button class="seg-btn ${sqlMode === 'arena' ? 'active' : ''}" id="sqlModeArena">SQLite <span class="cnt">${DATA.sqlChallenges.length}</span></button>
           <button class="seg-btn ${sqlMode === 'ptitgh' ? 'active' : ''}" id="sqlModeGh">Đề luyện SQL <span class="cnt">${ghList.length}</span></button>
           <button class="seg-btn ${sqlMode === 'ct01' ? 'active' : ''}" id="sqlModeCt">CT01 <span class="cnt">${window.CT01.length}</span></button>
+        </div>
         </div>
         ${sqlMode==='ct01'?'<span class="tag easy" id="ct-progress"></span>':sqlMode==='arena'?'<a href="https://leetcode.com/studyplan/top-sql-50/" target="_blank" rel="noopener">SQL 50 ↗</a>':''}
       </div>
@@ -1856,6 +1884,7 @@
       $('#sqlModeArena').onclick = () => { sqlMode = 'arena'; renderSqlArena(); };
       $('#sqlModeGh').onclick = () => { sqlMode = 'ptitgh'; renderSqlArena(); };
       window.renderCT01(root);
+      bindSqlCatalogToggle(root);
       return;
     }
 
@@ -1903,7 +1932,7 @@
             </div>
           </aside>
           <section class="sql-pane exercise">
-            <div class="pane-head"><strong>Đề bài</strong><button class="btn sm" id="foldNav">Ẩn danh sách</button></div>
+            <div class="pane-head"><strong>Đề bài</strong></div>
             ${cur ? `<div class="pane-body">
               <article class="gh-task">
                 <div class="labMeta">${esc(cur.body?cur.body.split('\n')[0]:cur.tags.join(' · '))}</div>
@@ -1948,9 +1977,9 @@
       }
       $('#studyImport').onclick=()=>startStudyImport(()=>{ghFilter={q:'',tag:'all',diff:'all'};activeGhIdx=0;renderSqlArena()});
       const cp = $('#ghCopyBtn');
-      $('#foldNav').onclick=e=>{e.target.textContent=$('.labGrid').classList.toggle('compactLab')?'Hiện danh sách':'Ẩn danh sách'};
       if(pack)mountJudge($('#ghDraft'),pack);
       if(cur){initStudio();unifySQL('ptitgh')}
+      bindSqlCatalogToggle($('#view-sql'));
       $('.labGrid .prob-item.active')?.scrollIntoView({block:'nearest'});
       if(cur?.body&&!pack?.key){cp.remove();$('.gh-key').remove()}
       if (cp && cur) cp.onclick = () => { navigator.clipboard?.writeText(formatStudySql(cur.sql)); cp.textContent = '✓ Đã copy'; setTimeout(() => (cp.textContent = 'Chép đáp án'), 1200); };
@@ -2004,7 +2033,7 @@
           <div class="pane-body">
             <p style="margin:0 0 12px;white-space:pre-wrap">${formatQuizAlgebra(prob.description)}</p>
             ${(prob.inputTables || []).map(t => `<div style="font-size:12px;font-weight:600;margin-top:6px">${esc(t.tableName)}</div>${renderSqlTable(t.columns.map(c => c.name), t.rows)}`).join('')}
-            <div style="font-size:12px;font-weight:600;margin-top:10px;color:var(--green)">Kết quả mong đợi</div>
+            <h3 class="sqlStatementSection">Kết quả mong đợi</h3>
             ${renderSqlTable(prob.expectedOutput.columns, prob.expectedOutput.rows)}
             <div style="display:flex;gap:6px;margin-top:10px">
               <button class="btn sm" id="toggleHintBtn">${sqlShowHint ? 'Ẩn gợi ý' : 'Gợi ý'}</button>
@@ -2053,6 +2082,7 @@
     $('#sqlRunBtn').onclick = () => runSqlQuery('run');
     $('#sqlSubmitBtn').onclick = () => runSqlQuery('submit');
     initStudio('arena');unifySQL('arena');
+    bindSqlCatalogToggle($('#view-sql'));
     const ed = $('#sqlEditor');
     ed.addEventListener('input', () => { state.sql.drafts[prob.id] = ed.value; saveState(); });
     ed.addEventListener('keydown', e => {

@@ -51,7 +51,7 @@ function mountJudge(editor,p){
  stop();delete view.dataset.state;const sql=editor.value.trim();
  if(!sql){view.textContent='Nhập SQL trước khi chạy.';return}
  view.textContent='Đang chạy…';
- w=new Worker('offline-worker.js?v=2');
+ w=new Worker('offline-worker.js?v=3');
  timer=setTimeout(()=>{stop();view.textContent='Đã dừng sau 15 giây.'},15000);
  w.onerror=e=>{stop();view.textContent=e.message||'Không kết nối được trình chấm MySQL.'};
  w.onmessage=({data:r})=>{

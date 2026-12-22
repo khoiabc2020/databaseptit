@@ -122,7 +122,7 @@
 
   function check(pack, sql, grade) {
     return new Promise(resolve => {
-      const worker = new Worker('offline-worker.js?v=2');
+      const worker = new Worker('offline-worker.js?v=3');
       let timer;
       const finish = result => {
         clearTimeout(timer);

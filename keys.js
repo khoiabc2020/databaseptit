@@ -5,8 +5,8 @@ for(const [i,j] of [[91,85],[154,149],[162,158]])answers.set(i,answers.get(j));
 const ids={20:601,21:586,22:584,23:511,24:197,25:1393,28:1204,29:626,95:570,166:512,167:1633,168:1587,170:1581,171:197,172:1280,173:570,174:1934,175:1070,176:1045,177:180,178:1204,179:585,180:1068,181:1378,182:1683,183:1148,184:1757,185:595,186:182,187:176};
 window.keyFor=q=>{
  const n=q.n;
- const ref=answers.has(n)?null:CSDL_DATA.sqlChallenges.find(c=>c.id===(ids[n]||parseInt(q.title)));
- let sql=answers.get(n)||ref?.solutionSql;
+ const ref=(q.practice||answers.has(n))?null:CSDL_DATA.sqlChallenges.find(c=>c.id===(ids[n]||parseInt(q.title)));
+ let sql=q.practice?.key||answers.get(n)||ref?.solutionSql;
  if(n===11)sql=sql.replace('SET XACT_ABORT ON; BEGIN TRANSACTION;', 'START TRANSACTION;').replace('UPDATE v SET SLTON=v.SLTON-d.SL FROM VATTU v JOIN CHITIETHOADON d ON v.MAVT=d.MAVT','UPDATE VATTU v JOIN CHITIETHOADON d ON v.MAVT=d.MAVT SET v.SLTON=v.SLTON-d.SL');
  if(n===3)sql=sql.replace(' REFERENCES AUTHOR(AuthorID)','').replace(' REFERENCES GENRE(GenreID)','').replace(');',', FOREIGN KEY(AuthorID) REFERENCES AUTHOR(AuthorID), FOREIGN KEY(GenreID) REFERENCES GENRE(GenreID));');
  if(sql)sql=sql.replace('JULIANDAY(w1.recordDate) - JULIANDAY(w2.recordDate)','DATEDIFF(w1.recordDate,w2.recordDate)');

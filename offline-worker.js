@@ -26,6 +26,22 @@ onmessage=async({data:p})=>{
  const index=a.findIndex((v,i)=>v!==b[i]);
  const ok=cols&&index===-1&&a.length===b.length;
  let reason='';
+ let extraPassed = true;
+ if (ok && p.tests?.length) {
+  for (const test of p.tests) {
+   const actual = await execute({ ...p, ...test }, p.sql);
+   const expected = test.want;
+   const gotRows = canon(actual);
+   const wantRows = canon(expected);
+   const sameColumns = actual.columns.length === expected.columns.length &&
+    (!p.strict || actual.columns.every((name, i) => name.toLowerCase() === expected.columns[i].toLowerCase()));
+   if (!sameColumns || gotRows.length !== wantRows.length || gotRows.some((row, i) => row !== wantRows[i])) {
+    extraPassed = false;
+    reason = 'Khớp mẫu hiển thị nhưng chưa khớp dữ liệu kiểm thử bổ sung.';
+    break;
+   }
+  }
+ }
  if(!cols)reason='Cột cần trả về — '+want.columns.join(', ');
  else if(!ok){
    if(p.ddl){
@@ -48,6 +64,6 @@ onmessage=async({data:p})=>{
    else if(ordered)reason='Khác mẫu từ dòng '+(index+1)+'. Kiểm tra giá trị và thứ tự sắp xếp.';
    else reason='Dòng chưa khớp — '+a[index];
  }
- postMessage({got,want,ok,cols,reason});
+ postMessage({got,want:extraPassed ? want : undefined,ok:ok && extraPassed,cols,reason});
  }catch(e){postMessage({error:e.message})}
 }

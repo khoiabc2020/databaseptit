@@ -19,6 +19,7 @@ CREATE TABLE HOADON(MAHD text,NGAY text,MAKH text,TONGTG int);INSERT INTO HOADON
 CREATE TABLE VATTU(MAVT text,TENVT text,SLTON int);INSERT INTO VATTU VALUES('VT01','Bút',100),('VT02','Vở',60);
 CREATE TABLE CHITIETHOADON(MAHD text,MAVT text,SL int,KHUYENMAI int,GIABAN int);INSERT INTO CHITIETHOADON VALUES('HD01','VT01',4,0,5000),('HD02','VT01',3,0,6000);`;
 function ctPack(q){
+ if (q.practice) return q.practice;
  const {sql:key,ref}=keyFor(q),n=q.n;
  if(!key)return null;
  if (n === 18) {

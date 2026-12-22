@@ -192,8 +192,6 @@ function initStudio(mode='ptitgh'){
  header.querySelector('strong').textContent='Trình soạn thảo';
  }
  const chip=document.createElement('span');chip.className='labMeta';chip.textContent=sqlite?'SQLite':'MySQL 8.4';header.append(chip);
- const toggle=document.createElement('button');toggle.className='btn sm';toggle.textContent='Ẩn danh sách';
- toggle.onclick=()=>toggle.textContent=grid.classList.toggle('compactLab')?'Hiện danh sách':'Ẩn danh sách';menu.append(toggle);
  const wrap=document.createElement('div');wrap.className='editArea';field.before(wrap);
  wrap.innerHTML='<div class="labStatus"><span>Tự lưu trên máy</span><span></span></div>';wrap.prepend(field);
  }else{
@@ -344,6 +342,25 @@ function mountSqlWorkspace(studio) {
  }
 }
 
+function bindSqlCatalogToggle(root) {
+ const grid = root.querySelector('.sql-layout');
+ const panel = grid.querySelector(':scope > aside');
+ const toggle = root.querySelector('#sqlCatalogToggle');
+ panel.id = 'sql-catalog-panel';
+ toggle.setAttribute('aria-controls', panel.id);
+ function reflect() {
+  const compact = sessionStorage.getItem('sql-compact') !== '0';
+  grid.classList.toggle('compactLab', compact);
+  toggle.setAttribute('aria-expanded', String(!compact));
+  toggle.title = compact ? 'Hiện danh sách bài' : 'Ẩn danh sách bài';
+ }
+ toggle.onclick = () => {
+  sessionStorage.setItem('sql-compact', grid.classList.contains('compactLab') ? '0' : '1');
+  reflect();
+ };
+ reflect();
+}
+
 function unifySQL(mode,solution){
  const grid=document.querySelector('#view-sql .labGrid');
  const [list,problem,studio]=grid.children;
@@ -363,27 +380,6 @@ function unifySQL(mode,solution){
    btn.disabled=at<0||!rows[at+offset];btn.onclick=()=>rows[at+offset].click();nav.append(btn);
   }
   menu.querySelector('strong').after(nav);
- }
- const toggle = menu.querySelector('.sqlCatalogToggle') || [...menu.children].findLast(el => el.matches('button:not(.sqlMobileJump)'));
- if (toggle) {
-  toggle.classList.add('sqlCatalogToggle');
-  list.id = 'sql-catalog-panel';
-  toggle.setAttribute('aria-controls', list.id);
-  menu.prepend(toggle);
-  const redraw = () => {
-   const compact = sessionStorage.getItem('sql-compact') !== '0';
-   grid.classList.toggle('compactLab', compact);
-   toggle.setAttribute('aria-expanded', String(!compact));
-   toggle.textContent = '☰ Danh sách';
-   toggle.title = compact ? 'Hiện danh sách bài' : 'Ẩn danh sách bài';
-  };
-  toggle.onclick = () => {
-   const opening = grid.classList.contains('compactLab');
-   sessionStorage.setItem('sql-compact', opening ? '0' : '1');
-   redraw();
-   if (opening && innerWidth <= 740) list.scrollIntoView({ block: 'nearest' });
-  };
-  redraw();
  }
  const addMobileJump=(parent,label,action)=>{
   const button=document.createElement('button');
