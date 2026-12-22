@@ -520,6 +520,29 @@
     ['bangocQA:15','sqlMcq143:14'],
     ['bangocQA:16','sqlMcq143:5'],
     ['bangocQA:17','sqlMcq143:13'],
+    // Reviewed equivalents keep the clearer prompt, including exercises that only rename attributes.
+    ['ptit250:124','ptit250:187'],
+    ['ptit250:81','ptit250:82'],
+    ['ptit250:242','ptit250:41'],
+    ['ptit250:42','ptit250:240'],
+    ['ptit250:89','ptit250:43'],
+    ['ptit250:94','ptit250:224'],
+    ['phuthuocham:9','phuthuocham:44'],
+    ['phuthuocham:72','phuthuocham:44'],
+    ['phuthuocham:17','phuthuocham:36'],
+    ['phuthuocham:80','phuthuocham:36'],
+    ['phuthuocham:52','phuthuocham:13'],
+    ['phuthuocham:57','phuthuocham:5'],
+    ['phuthuocham:60','phuthuocham:73'],
+    ['chuanhoa:36','chuanhoa:30'],
+    ['chuanhoa:20','ptit250:188'],
+    ['chuanhoa:55','ptit250:188'],
+    ['hutech356:58','hutech356:340'],
+    ['hutech356:44','ptit250:170'],
+    ['hutech356:60','hutech356:211'],
+    ['erd143:1e863c0e-3a89-47e7-8cfa-f5cb2085354d','anhxa:6'],
+    ['daisoquanhe:17','daisoquanhe:11'],
+    ['sqlMcq143:146','sqlMcq143:103'],
   ]) quizAliases.set(duplicate,retained);
 
   function uniqueQuiz(pool){
@@ -572,7 +595,7 @@
   }
 
   function migrateMergedProgress() {
-    const key = 'csdl-quiz-alias-audit-v11';
+    const key = 'csdl-quiz-alias-audit-v12';
     if (state[key]) return;
     getUnifiedPool('all'); // Resolve exact duplicates before migrating their saved state.
     const byBank = new Map();

@@ -580,6 +580,10 @@
   reviseById('phuthuocham',25,'Cho R(A, B, C, D, E) với F = {ABC → D, AB → D, D → E}. Trong vế trái của ABC → D, thuộc tính nào có thể bỏ mà vẫn suy ra D từ tập còn lại?',[
     'A', 'B', 'C', 'Không có thuộc tính nào'
   ],'Bỏ C còn AB, nên áp dụng được AB → D. Bỏ A chỉ còn BC, bỏ B chỉ còn AC. Hai tập đó đều không suy ra được D.');
+  reviseById('chuanhoa',30,'Cho R(A, B, C, D) ở 1NF với F = {A → B, B → C, C → D}. Dạng chuẩn cao nhất của R là gì?',null,
+    'A là khóa ứng viên duy nhất nên không có phụ thuộc bộ phận của thuộc tính ngoài khóa. B → C có vế trái không là siêu khóa và vế phải ngoài khóa, nên R đạt 2NF nhưng chưa đạt 3NF.');
+  reviseById('ptit250',82,'Cho Q(A, B, C, D, E, G, H) ở 1NF với F = {C → AB, D → E, B → G}. Dạng chuẩn cao nhất của Q là gì?',null,
+    'C, D, H đều không xuất hiện ở vế phải. Tập {C, D, H} suy ra mọi thuộc tính và là khóa ứng viên duy nhất. D → E cho thấy E phụ thuộc vào một phần của khóa, nên Q chưa đạt 2NF.');
   reviseById('ptit250',54,'Cho N(H, I, D, P) và F = {HI → D, D → P}. Kết luận nào đúng về H → P?',null,
     'H⁺ = {H}. Cần cả H và I để áp dụng HI → D rồi mới suy ra P. Từ riêng H không suy ra P.');
   reviseById('ptit250',188,'Cho R(A, B, C) và F = {A → B, B → C}. Thuộc tính đơn nào là khóa ứng viên của R?',[
