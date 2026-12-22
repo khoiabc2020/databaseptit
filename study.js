@@ -19,7 +19,7 @@
     if (q._bank === 'hutech356') {
       if ([26,118,294,302].includes(q.id)) return 0;
       if ([35,143,146,232,234,237,241].includes(q.id)) return 2;
-      if ([63,67,159,165,170,256,312].includes(q.id)) return 3;
+      if ([63,67,157,159,165,170,256,312].includes(q.id)) return 3;
       if ([135,148,328,330].includes(q.id)) return 4;
       if (q.id === 187) return 6;
     }

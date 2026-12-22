@@ -406,7 +406,9 @@
   let quizFilter = { cat: 'all', q: '', mode: 'all' };
   let quizIdx = 0;
   let topicsOpen=localStorage.getItem('quizTopics')==='1';
-  let quizSize=[17,19,21,23,25].includes(+localStorage.getItem('quizSize'))?+localStorage.getItem('quizSize'):19;
+  let quizFocus = localStorage.getItem('quizFocus') === '1';
+  const quizIcon = path => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  let quizSize=[17,19,21,23,25].includes(+localStorage.getItem('quizSize'))?+localStorage.getItem('quizSize'):17;
   let quizList = [];
   let quizShuffledOrder = null;
   let quizOrder = 'topic';
@@ -1006,7 +1008,7 @@
         if (st.correct === false || st.mark === 'wrong') cBad++;
       });
     }
-    const pct = progressPool.length ? Math.round(cDone / progressPool.length * 100) : 0;
+    const pct = progressPool.length ? Math.round(cDone / progressPool.length * 1000) / 10 : 0;
 
     let mockBanner = '';
     if (isMock && mockData.submitted) {
@@ -1043,6 +1045,9 @@
       const usesFdNotation = !isErd && [2, 3].includes(topicRank);
       const schema = !isErd && topicRank >= 5 && cur.question ? splitQuizSchema(cur.question) : null;
       const prompt = schema?.text || cur.question;
+      const parts = !isErd && !schema && prompt.length > 105 &&
+        prompt.match(/^([^?]+[.])\s+((?:Vì sao|Tại sao|Dạng chuẩn|Tập nào|Phương án|Điều kiện|Có thể|Hãy|Truy vấn|Câu lệnh|Kết quả|Khẳng định|Phụ thuộc|Phép |Trong các|Chọn )[^?]+\?)$/u);
+      const renderPrompt = text => usesFdNotation ? formatQuizFdText(text, true) : formatQuizAlgebra(text);
 
       return `
         <article class="q-card">
@@ -1050,17 +1055,17 @@
             <div class="q-meta">
               <span class="tag blue">${esc(cur._label)} · Câu ${cur._num || cur.id}</span>
               ${!isMock ? `<span class="tag">${esc(studySection(cur))}</span>` : ''}
-              ${cur.corrected ? '<span class="tag medium">Đã đính chính</span>' : ''}
+              ${revealed && hasAns ? `<span role="status" class="tag ${cur.answer === st.picked ? 'easy' : 'hard'}">${cur.answer === st.picked ? 'Chính xác' : st.picked === undefined ? 'Chưa trả lời' : 'Chưa đúng'} · Đáp án ${letters[cur.answer] || cur.answer + 1}</span>` : cur.corrected ? '<span class="tag medium">Đã đính chính</span>' : ''}
               ${cur.examGroup ? `<span class="tag blue">${esc(cur.examGroup)}</span>` : ''}
               ${localImgList.length ? '<span class="tag easy">Ảnh gốc offline</span>' : ''}
             </div>
             <div style="display:flex;align-items:center;gap:8px">
               ${isMock && !mockData.submitted ? `<span class="timer-badge" id="mockTimer">${fmtTime(mockData.remaining)}</span>` : ''}
-              <button class="icon-btn ${st.flag ? 'flagged' : ''}" id="qFlagBtn" title="Đánh dấu câu (F)">${st.flag ? '★' : '☆'}</button>
+              <button class="icon-btn ${st.flag ? 'flagged' : ''}" id="qFlagBtn" aria-pressed="${!!st.flag}" aria-label="Đánh dấu câu" title="Đánh dấu câu (F)">${st.flag ? '★' : '☆'}</button>
             </div>
           </div>
 
-          <div class="q-text ${isErd ? 'html-mode' : ''}" tabindex="-1">${isErd ? erdCleanContent : usesFdNotation ? formatQuizFdText(prompt, true) : formatQuizAlgebra(prompt)}</div>
+          <div class="q-text ${isErd ? 'html-mode' : ''}" tabindex="-1">${isErd ? erdCleanContent : parts ? `<span class="questionFacts">${renderPrompt(parts[1])}</span>${renderPrompt(parts[2])}` : renderPrompt(prompt)}</div>
           ${renderQuizSchema(schema, quizSchemaOpen === qid(cur))}
           ${cur.rebuilt ? '<div class="tag medium">Sơ đồ dựng lại' + (cur.variant ? ' · Biến thể câu ' + cur.variant : '') + '</div>' : ''}
           ${svgBlock}
@@ -1079,7 +1084,7 @@
                 cls += ' selected';
               }
               return `
-                <button class="${cls}" data-oi="${oi}">
+                <button class="${cls}" data-oi="${oi}" aria-pressed="${st.picked === oi}">
                   <span class="ltr">${letters[oi] || oi + 1}</span>
                   <span class="opt-txt${isErd ? ' html-mode' : ''}${/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|GRANT|REVOKE)\b/i.test(opt) ? ' sql-choice' : ''}">${isErd ? erdCleanOpt(opt) : usesFdNotation ? formatQuizFdText(opt) : formatQuizAlgebra(opt)}</span>
                 </button>
@@ -1120,15 +1125,15 @@
     const autoPool = isMock ? [] : quizBank === 'all' ? rawPool : getUnifiedPool('all');
     $('#view-quiz').innerHTML = `
       <div class="practiceHead">
-        <strong>${isMock?(mockData.course === null?'Thi thử':`${courseTitle(mockData.course)} · Lý thuyết 40 phút · 70%`):quizFilter.cat==='all'?'Luyện trắc nghiệm':esc(quizFilter.cat)}</strong>
+        <strong class="${!isMock && quizFilter.cat==='all' ? 'defaultTitle' : ''}">${isMock?(mockData.course === null?'Thi thử':`${courseTitle(mockData.course)} · Lý thuyết 40 phút · 70%`):quizFilter.cat==='all'?'Luyện trắc nghiệm':esc(quizFilter.cat)}</strong>
         ${!isMock ? `<div class="quizTools">
-          <button class="btn sm" id="topicsBtn" aria-expanded="${topicsOpen}">Chương</button>
+          <button class="btn sm" id="topicsBtn" aria-expanded="${topicsOpen}">${quizIcon("M3 5h7l2 2h9v13H3zM3 10h18")}Chương</button>
           <button class="btn sm" id="quizFiltersBtn" aria-expanded="${quizTools === 'filters'}" aria-controls="quizFiltersPanel">
-            Bộ lọc${quizFilter.q || quizFilter.mode !== 'all' || quizFilter.cat !== 'all' ? ' •' : ''}
+            ${quizIcon("M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z")}Bộ lọc${quizFilter.q || quizFilter.mode !== 'all' || quizFilter.cat !== 'all' ? ' •' : ''}
           </button>
-          <button class="btn sm" id="quizExamBtn" aria-expanded="${quizTools === 'exam'}" aria-controls="quizExamPanel">Thi thử</button>
+          <button class="btn sm" id="quizExamBtn" aria-expanded="${quizTools === 'exam'}" aria-controls="quizExamPanel">${quizIcon("M9 3h6v4H9zM9 5H5v16h14V5h-4M9 14l2 2 4-5")}Thi thử</button>
         </div>` : ''}
-        <div class="quizTextSize"><button class="btn sm" id="smallerQ" aria-label="Giảm cỡ chữ">A−</button><output id="sizeQ"></output><button class="btn sm" id="largerQ" aria-label="Tăng cỡ chữ">A+</button></div>
+        <div class="quizTextSize"><button class="btn sm" id="quizFocus" aria-pressed="${quizFocus}" title="Ẩn hoặc hiện bảng tiến độ">${quizIcon("M3 4h18v16H3zM15 4v16")}Tập trung</button><button class="btn sm" id="smallerQ" aria-label="Giảm cỡ chữ">A−</button><output id="sizeQ"></output><button class="btn sm" id="largerQ" aria-label="Tăng cỡ chữ">A+</button></div>
       </div>
       ${!isMock ? `<section class="course-picker" id="quizExamPanel" ${quizTools === 'exam' ? '' : 'hidden'}>
         <div><strong>Thi theo cấu trúc CSDL</strong><p>80 phút · 30 câu lý thuyết · 8 bài MySQL${mysqlSelfReview ? ' tự đối chiếu' : ''}</p></div>
@@ -1176,16 +1181,16 @@
         </section>
       ` : mockBanner}
 
-      <div class="quiz-grid">
+      <div class="quiz-grid${quizFocus ? ' focused' : ''}">
         <div class="quizQuestion">
           ${cur?`<nav class="quizPager" aria-label="Chuyển câu">
             <button class="btn" id="qPrev" ${quizIdx<=0?'disabled':''}>← Trước</button>
-            <button class="btn quizJumpShortcut" id="qJumpShortcut" type="button" aria-label="Chọn câu, đang ở câu ${quizIdx+1} trên ${quizList.length}">Câu ${quizIdx+1} / ${quizList.length}</button>
+            <button class="btn quizJumpShortcut" id="qJumpShortcut" type="button" aria-label="Chọn câu, đang ở câu ${quizIdx+1} trên ${quizList.length}" title="Mở danh sách câu hỏi">${quizIcon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z")}Câu ${quizIdx+1} / ${quizList.length}</button>
             <button class="btn primary" id="qNext" ${quizIdx>=quizList.length-1?'disabled':''}>Tiếp →</button>
           </nav>`:''}
           ${qCardHtml}
         </div>
-        <aside class="q-side">
+        <dialog id="questionDialog" aria-label="Danh sách câu hỏi"></dialog><aside class="q-side"><div class="progressTitle"><strong>Tiến độ</strong><b>${pct.toLocaleString('vi-VN')}%</b><button class="icon-btn" id="closeQuestions" aria-label="Đóng danh sách">×</button></div>
           <div class="side-stats">
             <div class="side-stat"><b style="color:var(--green)">${cOk}</b><span>Đúng</span></div>
             <div class="side-stat"><b style="color:var(--red)">${cBad}</b><span>Sai</span></div>
@@ -1254,7 +1259,32 @@
       $('#quizFiltersBtn').onclick = () => openTools('filters', '#quizFiltersBtn');
       $('#quizExamBtn').onclick = () => openTools('exam', '#quizExamBtn');
     }
+    const dialog = $('#questionDialog');
+    const side = $('#view-quiz .q-side');
+    const frame = $('#view-quiz .quiz-grid');
+    const centerNumber = () => {
+      const number = side.querySelector('.qnum.current');
+      if (!number) return;
+      number.setAttribute('aria-current','step');
+      const grid = number.parentElement;
+      grid.scrollTop += number.getBoundingClientRect().top - grid.getBoundingClientRect().top
+        - (grid.clientHeight - number.offsetHeight) / 2;
+    };
+    dialog.onclose = () => {
+      frame.append(side);
+      centerNumber();
+    };
+    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+    $('#closeQuestions').onclick = () => dialog.close();
+    $('#quizFocus').onclick = e => {
+      quizFocus = !quizFocus;
+      localStorage.setItem('quizFocus', quizFocus ? '1' : '0');
+      frame.classList.toggle('focused', quizFocus);
+      e.currentTarget.setAttribute('aria-pressed', String(quizFocus));
+      centerNumber();
+    };
     function moveQuestion(index){
+      if (dialog.open) dialog.close();
       const item=quizList[index];
       if (!item) return;
       if (index !== quizIdx) {
@@ -1266,14 +1296,27 @@
       const column = $('.quizQuestion');
       const header = $('.topbar');
       const top = window.scrollY + column.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 8;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      if (window.scrollY > top || column.getBoundingClientRect().top > window.innerHeight / 3) {
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+      }
       $('.quizQuestion .q-text')?.focus({ preventScroll: true });
       persist(true);
     }
     const jumpShortcut = $('#qJumpShortcut');
     if (jumpShortcut) jumpShortcut.onclick = () => {
       const target = $('#jumpNumber');
-      $('#jumpQuiz').scrollIntoView({ block: 'center' });
+      clearAutoNext();
+      if (!side.getClientRects().length) {
+        dialog.append(side);
+        dialog.showModal();
+      } else {
+        $('#jumpQuiz').scrollIntoView({block:'nearest'});
+      }
+      centerNumber();
+      if (dialog.open && matchMedia('(pointer:coarse)').matches) {
+        side.querySelector('.current')?.focus({preventScroll:true});
+        return;
+      }
       target.focus({ preventScroll: true });
       target.select();
     };
@@ -1281,12 +1324,7 @@
       e.preventDefault();
       moveQuestion($('#jumpNumber').valueAsNumber - 1);
     };
-    const currentNumber=$('.qgrid .current');
-    if(currentNumber){
-      const grid=currentNumber.parentElement;
-      currentNumber.setAttribute('aria-current','step');
-      grid.scrollTop=currentNumber.getBoundingClientRect().top-grid.getBoundingClientRect().top-grid.clientHeight/2+currentNumber.offsetHeight/2;
-    }
+    centerNumber();
     document.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => {
       clearAutoNext(); quizBank='all'; quizShuffledOrder=null; quizIdx=0;
       topicsOpen=false;localStorage.setItem('quizTopics','0');quizFilter={cat:b.dataset.topic,q:'',mode:'all'};renderQuiz();
@@ -1390,7 +1428,7 @@
   }
 
   document.addEventListener('keydown', e => {
-    if (currentView !== 'quiz') return;
+    if (currentView !== 'quiz' || $('#questionDialog')?.open || e.ctrlKey || e.metaKey || e.altKey) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     if (e.key === 'ArrowRight' && quizIdx < quizList.length - 1) { $('#qNext')?.click(); }
     else if (e.key === 'ArrowLeft' && quizIdx > 0) { $('#qPrev')?.click(); }
