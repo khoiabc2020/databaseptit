@@ -488,6 +488,8 @@
     ['sqlMcq143:209','sqlMcq143:103'],
     ['sqlMcq143:225','sqlMcq143:234'],
     ['sqlMcq143:233','sqlMcq143:202'],
+    ['hutech356:49','hutech356:48'],
+    ['hutech356:64','hutech356:48'],
     ['hutech356:216','hutech356:11'],
     ['hutech356:227','ptit250:185'],
     ['sqlMcq143:3','ptit250:185'],
@@ -620,7 +622,7 @@
   }
 
   function migrateMergedProgress() {
-    const key = 'csdl-quiz-alias-audit-v15';
+    const key = 'csdl-quiz-alias-audit-v16';
     if (state[key]) return;
     getUnifiedPool('all'); // Resolve exact duplicates before migrating their saved state.
     const byBank = new Map();

@@ -3529,4 +3529,19 @@
     'Cho R(A, B, C, D) với F = {AB → C, C → D}. Tập nào là siêu khóa nhưng không phải khóa ứng viên?',
     ['AC', 'A', 'ABC', 'C'],
     'AB suy ra C rồi D. ABC cũng xác định toàn bộ R nhưng bỏ C vẫn còn siêu khóa AB. Các lựa chọn khác đều thiếu B và không thể sinh B.');
+
+  reviseById('hutech356', 157,
+    'Bảng SACH(MaSach, TenSach, MaNXB, TenNXB) có khóa chính MaSach. Mỗi mã nhà xuất bản xác định một tên (MaNXB → TenNXB). Nhiều sách có thể cùng nhà xuất bản. Vì sao nên chuyển TenNXB sang bảng riêng NXB(MaNXB, TenNXB) dù các dòng trong SACH đã khác nhau?',
+    ['Để mỗi nhà xuất bản chỉ được liên kết với một cuốn sách.', 'Để loại bỏ những cuốn sách có cùng tên.', 'Để lưu tên nhà xuất bản một lần cho mỗi mã, tránh phải sửa nhiều dòng khi đổi tên.', 'Để tra tên nhà xuất bản từ mã sách mà không cần nối bảng.'],
+    'Hai cuốn sách có mã khác nhau vẫn có thể lặp cùng cặp MaNXB và TenNXB. Nếu chỉ sửa tên ở một dòng, cùng một mã sẽ có hai tên. Sau khi tách, chỉ cần sửa một dòng trong NXB. Các sách vẫn giữ mã tham chiếu, nên không mất liên kết và không cần xóa cuốn nào.');
+
+  reviseById('hutech356', 48,
+    'Khi chuẩn hóa một lược đồ dựa trên phụ thuộc hàm, mục tiêu nào cần đạt được khi phân rã?',
+    ['Giảm dư thừa và bất thường khi thêm, sửa, xóa dữ liệu, đồng thời bảo đảm nối không mất mát.', 'Giảm số bảng mà mọi truy vấn phải truy cập.', 'Loại bỏ mọi giá trị lặp, kể cả các khóa ngoại ở nhiều dòng.', 'Bảo đảm mỗi bảng con chỉ có một khóa ứng viên.'],
+    'Phân rã hợp lý giúp lưu mỗi thông tin ở nơi phù hợp và khôi phục đúng quan hệ ban đầu khi nối. Khóa ngoại có thể lặp ở nhiều dòng để biểu diễn liên kết một–nhiều. Số bảng phải nối có thể tăng.');
+
+  reviseById('hutech356', 63,
+    'Cho R(A, B, C) với F = {B → C}. Tách R thành R₁(A, B) và R₂(B, C). Vì sao phép tách này nối không mất mát?',
+    ['Thuộc tính chung B xác định toàn bộ R₂ vì B → C.', 'Chỉ cần R₁ và R₂ có một thuộc tính chung.', 'B xác định A theo F nên B là khóa của R₁.', 'Mỗi lược đồ con có đúng hai thuộc tính.'],
+    'Với phép tách đôi, phần giao phải xác định toàn bộ ít nhất một lược đồ con theo F⁺. Ở đây phần giao là B và B⁺ = {B, C}, đủ để xác định R₂. Mỗi giá trị B chỉ ghép với một giá trị C nên phép nối không sinh bộ giả.');
 })();
