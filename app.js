@@ -281,7 +281,7 @@
     const attributes = value => value.trim().split(/[\s,]+/).join(', ');
     const inline = value => esc(value.replace(/[-=]+>/g, ' → ')
       .replace(/([A-Z])\s*→\s*([A-Z])/g, '$1 → $2')).replace(
-        /(?:\{([A-Z](?:[\s,]+[A-Z])+)}|([RQZ])\(([A-Z](?:[\s,]+[A-Z])+)\))/g,
+        /(?:\{([A-Z](?:[\s,]+[A-Z])*)}|\b([A-Z]{1,6})\(([A-Z](?:[\s,]+[A-Z])*)\))/g,
         (_, set, relation, columns) => set
           ? `<span class="quizFormula">{${attributes(set)}}</span>`
           : `<span class="quizFormula">${relation}(${attributes(columns)})</span>`);
@@ -293,7 +293,7 @@
     if (!rules.length || !rules.every(rule => /^[A-Z]+(?:[-=]+>|→)[A-Z]+$/.test(rule))) return inline(source);
 
     const prefix = source.slice(0, assignment.index).trimEnd();
-    const suffix = source.slice(assignment.index + assignment[0].length).replace(/^\.\s*/, '');
+    const suffix = source.slice(assignment.index + assignment[0].length).replace(/^\s*[.,]?\s*/, '');
     return inline(prefix) + `<div class="quizFdRules" aria-label="Tập phụ thuộc hàm">
       <span>${assignment[1]} = {</span>
       ${rules.map((rule, index) => `<span>${inline(rule)}${index === rules.length - 1 ? '' : ','}</span>`).join('')}

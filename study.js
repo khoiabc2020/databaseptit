@@ -53,6 +53,7 @@
       ['Tính bao đóng', /bao đóng|closure|[⁺]/i],
       ['Suy diễn và tương đương', /suy ra|suy diễn|suy được|tương đương|thuộc F|phụ thuộc hàm nào/i],
       ['Phủ tối thiểu và thuộc tính thừa', /phủ|dư thừa|thuộc tính thừa|tối thiểu/i],
+      ['Khóa ứng viên và siêu khóa', /tìm (?:các |tất cả )?kh[oó][aá]|kh[oó][aá] (?:ứng viên|của R|của B)|siêu khóa|candidate key|superkey/i],
     ],
     [
       ['Khóa ứng viên và siêu khóa', /kh[oó][aá]|superkey|candidate key/i],

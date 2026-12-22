@@ -549,6 +549,37 @@
     });
   }
 
+  // Keep option positions so saved attempts still refer to the same choice.
+  const fdEdits = [
+    [27, 'Cho D(H, K, I, Y, Z) với C = {HK → IZ, K → Y, Y → H}. Phụ thuộc hàm nào không suy ra được từ C?', ['HY → IZ', 'KZ → HI', 'HK → YH', 'K → H'],
+      'Từ HY chỉ có H và Y nên không áp dụng được HK → IZ. Từ K suy ra Y rồi H, sau đó suy ra I và Z. Vì vậy ba phương án có K ở vế trái đều suy ra được.'],
+    [41, 'Cho TT(Q, I, C, E, B) với F = {Q → EB, E → IC, QC → I}. Bao đóng của {I, E, B} theo F là tập nào?', ['{B, C, E, I}', '{B, C, E, Q}', '{C, E, I, Q}', '{B, E, I}'],
+      'Bắt đầu với I, E, B. Dùng E → IC để thêm C. Không có phụ thuộc nào sinh Q nên bao đóng dừng ở {B, C, E, I}.'],
+    [42, 'Cho TT(Q, K, J, U, H) với F = {Q → UH, U → KJ, QJ → K}. Bao đóng của {Q, U} theo F là tập nào?', ['{H, J, K, Q, U}', '{H, J, K, U}', '{H, K, Q, U}', '{J, K, Q, U}'],
+      'Từ Q thêm H, từ U thêm K và J. Cùng với Q và U ban đầu, ta có đủ năm thuộc tính.'],
+    [43, 'Cho TT(V, S, J, A, E, D, N) với F = {VS → DN, E → VSJ, JD → AN, ANJ → D, VNS → E}. Bao đóng của {V, S} theo F là tập nào?', ['{A, D, E, J, N, S, V}', '{D, E, J, N, S, V}', '{A, E, J, N, S, V}', '{A, D, E, J, N, V}'],
+      'VS → DN thêm D và N. VNS → E thêm E. E → VSJ thêm J, rồi JD → AN thêm A. Bao đóng chứa đủ bảy thuộc tính.'],
+    [55, 'Cho lược đồ B(Z, Q, A, N, C) với F = {ZQ → ANC, Z → C}. Tập thuộc tính nào là khóa ứng viên của B?', ['{Z}', '{Q}', '{Q C}', '{Z Q}'],
+      'Z và Q không xuất hiện ở vế phải của phụ thuộc nào nên mọi khóa phải chứa cả hai. {Z, Q} suy ra A, N, C, nên bao đóng chứa đủ năm thuộc tính. Đây là khóa ứng viên duy nhất.'],
+    [79, 'Cho Q(A, B, C, D) với F = {AB → CD, B → C, C → D}. Có thể bỏ phụ thuộc hàm nào mà vẫn suy ra được toàn bộ F?', ['AB → CD', 'B → C', 'C → D', 'Không thể bỏ phụ thuộc nào'],
+      'Tạm bỏ AB → CD. Từ AB áp dụng B → C rồi C → D nên vẫn suy ra được C và D. Hai phụ thuộc còn lại không suy ra được từ phần còn lại nếu bỏ từng phụ thuộc ấy.'],
+    [86, 'Cho R(A, B, C, D) với F = {A → BC, B → D, AB → D}. Có thể bỏ phụ thuộc hàm nào mà vẫn suy ra được toàn bộ F?', ['A → BC', 'B → D', 'AB → D', 'Không thể bỏ phụ thuộc nào'],
+      'AB chứa B, vì vậy B → D đủ để suy ra AB → D.'],
+    [224, 'Cho R(T, V, X, P, K) với F = {TV → X, XP → K, X → T, K → P}. Bao đóng của {T, V, K} theo F là tập nào?', ['{K, P, T, V}', '{K, P, T, V, X}', '{K, T, V, X}', '{K, T, V}'],
+      'Từ T và V thêm X theo TV → X. Từ K thêm P theo K → P. Cùng với tập ban đầu, bao đóng chứa đủ năm thuộc tính.'],
+    [225, 'Cho R(I, A, N, G, X) với F = {IA → NGX, I → X}. Tập thuộc tính nào là khóa ứng viên của R?', ['{I}', '{A X}', '{I A}', '{I X}'],
+      'Không phụ thuộc nào sinh I hoặc A. Tập {I, A} chứa cả hai và suy ra N, G, X, nên là khóa ứng viên duy nhất.'],
+    [231, 'Cho R(A, B, C) với F = {A → BC, A → C, B → C}. Có thể bỏ phụ thuộc hàm nào mà vẫn suy ra được toàn bộ F?', ['A → BC', 'A → C', 'B → C', 'Không thể bỏ phụ thuộc nào'],
+      'Tách vế phải của A → BC cho ta A → C. Nếu bỏ A → BC thì không còn phụ thuộc nào sinh B từ A. Nếu bỏ B → C thì B chỉ suy ra được chính nó.'],
+    [240, 'Cho R(B, F, D, H, I) với T = {B → HI, H → FD, BD → F}. Bao đóng của {B, H} theo T là tập nào?', ['{D, F, H, I}', '{B, D, F, H}', '{B, D, F, H, I}', '{B, F, H, I}'],
+      'Từ B thêm I theo B → HI. Từ H thêm F và D theo H → FD. Bao đóng chứa đủ năm thuộc tính.'],
+    [242, 'Cho R(C, A, M, I, Z) với T = {C → IZ, I → AM, CM → A}. Bao đóng của {A, I, Z} theo T là tập nào?', ['{A, C, I, M}', '{A, I, M, Z}', '{A, C, I, Z}', '{C, I, M, Z}'],
+      'I → AM thêm M. Không có phụ thuộc nào sinh C, nên bao đóng là {A, I, M, Z}.'],
+  ];
+  for (const [id, prompt, choices, note] of fdEdits) reviseById('ptit250', id, prompt, choices, note);
+  reviseById('phuthuocham',25,'Cho R(A, B, C, D, E) với F = {ABC → D, AB → D, D → E}. Trong vế trái của ABC → D, thuộc tính nào có thể bỏ mà vẫn suy ra D từ tập còn lại?',[
+    'A', 'B', 'C', 'Không có thuộc tính nào'
+  ],'Bỏ C còn AB, nên áp dụng được AB → D. Bỏ A chỉ còn BC, bỏ B chỉ còn AC. Hai tập đó đều không suy ra được D.');
   reviseById('ptit250',54,'Cho N(H, I, D, P) và F = {HI → D, D → P}. Kết luận nào đúng về H → P?',null,
     'H⁺ = {H}. Cần cả H và I để áp dụng HI → D rồi mới suy ra P. Từ riêng H không suy ra P.');
   reviseById('ptit250',188,'Cho R(A, B, C) và F = {A → B, B → C}. Thuộc tính đơn nào là khóa ứng viên của R?',[

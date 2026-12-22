@@ -46,7 +46,7 @@ window.explainFD=q=>{
    const valid=checks.filter(check=>check.fits);
    if(steps.length>=2&&valid.length===1&&valid[0].i===q.answer)return {kind:'inference',steps,checks};
  }
- const r=s.match(/[RQZ]=?[({]([A-Z,]+)[)}]/)?.[1].replaceAll(',','');
+ const r=s.match(/[BRQZ]=?[({]([A-Z,]+)[)}]/)?.[1].replaceAll(',','');
  if(!r||r.length>9||!has(r,f.replace(/[^A-Z]/g,''))||!/chuẩn|kh[oó][áa]|BCNF/i.test(s)||/phânrã|khôngphải|tối thiểu/i.test(s))return;
  const all=[''];
  for(const c of r)all.push(...all.map(a=>a+c));
@@ -54,7 +54,7 @@ window.explainFD=q=>{
  for(const a of all.sort((a,b)=>a.length-b.length)){
    if(keys.some(k=>has(a,k)))continue;
    const z=close(a);
-   if(has(z,r))keys.push(a);
+   if(has(z,r))keys.push(uniq(a));
    else for(const b of z)if(!a.includes(b))bc.push([a,b]);
  }
  const prime=uniq(keys.join(''));
