@@ -709,9 +709,15 @@
     const attempt = mockData;
     if (!['sql', 'grade-error'].includes(attempt?.phase)) return;
     stopMockTimer();
+    const problems = courseSql(attempt);
+    if (mysqlSelfReview) {
+      attempt.sqlResults = problems.map(() => ({ retry: false }));
+      attempt.phase = 'result';
+      renderQuiz();
+      return;
+    }
     attempt.phase = 'grading';
     renderQuiz();
-    const problems = courseSql(attempt);
     if (!attempt.sqlResults) attempt.sqlResults = Array(problems.length).fill(null);
     // Keep requests sequential so a mock does not exhaust the local database pool.
     for (let i = 0; i < problems.length; i++) {
@@ -738,6 +744,25 @@
     }
     if (attempt.phase === 'result' || attempt.phase === 'grade-error') {
       const theory = attempt.questions.filter((q, i) => attempt.answers[i] === q.answer).length;
+      if (mysqlSelfReview) {
+        root.innerHTML = `<div class="q-card">
+          <h2>${title} · Kết quả lý thuyết ${theory}/30</h2>
+          <p>MySQL · Mở từng bài để đối chiếu bài làm với lời giải mẫu.</p>
+          <ol>${sql.map(q => `<li><details>
+            <summary>${esc(q.title)}</summary>
+            <h3>Bài làm của bạn</h3>
+            <pre>${esc(attempt.sqlDrafts[q.id]?.trim() || 'Chưa làm')}</pre>
+            <h3>Lời giải mẫu</h3>
+            <pre>${esc(q.pack.key ? formatStudySql(q.pack.key) : 'Chưa có lời giải mẫu.')}</pre>
+          </details></li>`).join('')}</ol>
+          <div class="seg-group">
+            <button class="btn" id="reviewCourseTheory">Xem lại lý thuyết</button>
+            <button class="btn" id="exitCourse">Về danh sách đề</button>
+          </div></div>`;
+        $('#reviewCourseTheory').onclick = () => { attempt.phase = 'review'; quizIdx = 0; renderQuiz(); };
+        $('#exitCourse').onclick = () => { quizBank = 'all'; quizIdx = 0; renderQuiz(); };
+        return;
+      }
       const correct = attempt.sqlResults.filter(r => r.ok).length;
       const failed = attempt.phase === 'grade-error';
       const grade = (7 * theory / 30 + 3 * correct / 8).toFixed(2);
@@ -776,9 +801,9 @@
           <h2>${esc(current.title)}</h2>${ptitView(current.body, esc)}
         </article></div></section>
         <section class="sql-pane course-work">
-          <div class="pane-head"><strong>Bài làm</strong><div class="courseEditorActions"><button class="btn sm courseJumpProblem" type="button">↑ Đề bài</button><button class="btn" id="runCourseSql">Chạy thử</button></div></div>
+          <div class="pane-head"><strong>Bài làm</strong><div class="courseEditorActions"><button class="btn sm courseJumpProblem" type="button">↑ Đề bài</button>${mysqlSelfReview ? '' : '<button class="btn" id="runCourseSql">Chạy thử</button>'}</div></div>
           <textarea id="courseSqlEditor" class="sql-editor" spellcheck="false" wrap="off" aria-label="Bài làm SQL" placeholder="Viết câu lệnh SQL…"></textarea>
-          <div class="course-editor-status">Ctrl + Enter để chạy thử</div>
+          <div class="course-editor-status">${mysqlSelfReview ? 'Xem lời giải sau khi nộp phần SQL' : 'Ctrl + Enter để chạy thử'}</div>
           <div class="pane-body" id="courseSqlOutput" aria-live="polite"></div>
         </section>
       </div>`;
@@ -803,7 +828,7 @@
       renderQuiz();
     });
     const run = $('#runCourseSql'), output = $('#courseSqlOutput');
-    run.onclick = async () => {
+    if (run) run.onclick = async () => {
       if (!editor.value.trim()) { output.textContent = 'Nhập SQL trước khi chạy.'; return; }
       run.disabled = true;
       output.textContent = 'Đang chạy…';
@@ -815,7 +840,7 @@
         renderJudgeResult(output, response.got, 'Kết quả của bạn', current.pack.ddl);
       }
     };
-    editor.onkeydown = e => { if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); run.click(); } };
+    if (run) editor.onkeydown = e => { if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); run.click(); } };
     $('#submitCourseSql').onclick = () => { if (confirm('Nộp phần SQL ngay?')) submitCourseSql(); };
   }
 
@@ -1049,7 +1074,7 @@
         <div class="quizTextSize"><button class="btn sm" id="smallerQ" aria-label="Giảm cỡ chữ">A−</button><output id="sizeQ"></output><button class="btn sm" id="largerQ" aria-label="Tăng cỡ chữ">A+</button></div>
       </div>
       ${!isMock ? `<section class="course-picker" id="quizExamPanel" ${quizTools === 'exam' ? '' : 'hidden'}>
-        <div><strong>Thi theo cấu trúc CSDL</strong><p>80 phút · 30 câu lý thuyết · 8 bài MySQL</p></div>
+        <div><strong>Thi theo cấu trúc CSDL</strong><p>80 phút · 30 câu lý thuyết · 8 bài MySQL${mysqlSelfReview ? ' tự đối chiếu' : ''}</p></div>
         <label>Chọn đề <select class="select" id="courseNumber">${Array.from({length:10}, (_,i)=>`<option value="${i}">Đề ${String(i+1).padStart(2,'0')}</option>`).join('')}</select></label>
         <button class="btn primary" id="startCourseExam">Bắt đầu thi</button>
         <button class="btn" id="startRandomCourseExam">Tạo đề ngẫu nhiên</button>

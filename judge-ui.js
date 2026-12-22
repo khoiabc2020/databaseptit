@@ -36,6 +36,7 @@ function renderJudgeResult(target,result,title,ddl){
 }
 
 
+const mysqlSelfReview = document.documentElement.dataset.mysql === 'self-review';
 let disposeJudge = null;
 function unmountJudge() {
  disposeJudge?.();
@@ -44,6 +45,11 @@ function unmountJudge() {
 function mountJudge(editor,p){
  unmountJudge();
  const node=document.createElement('div');node.className='judge';(editor.closest('.editArea')||editor).after(node);
+ if (mysqlSelfReview) {
+  node.textContent = 'MySQL 8.4 · Tự đối chiếu với lời giải.';
+  disposeJudge = () => node.remove();
+  return;
+ }
  if(!p){
   node.textContent='Bài này chưa có đủ đề hoặc đáp án để chạy và chấm.';
   disposeJudge=()=>node.remove();
