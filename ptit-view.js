@@ -1,27 +1,55 @@
-function compactSelectList(sql) {
+function layOutStudySql(sql) {
+ // Keep multiline literals and comments exactly as the formatter emitted them.
+ const tokens = /--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|'(?:''|\\[\s\S]|[^'\\])*'|"(?:\"\"|\\[\s\S]|[^"\\])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[(?:\]\]|[^\]])*\]/g;
+ if ([...sql.matchAll(tokens)].some(([token]) => token.includes('\n'))) return sql;
+
  const lines = sql.split('\n');
- const start = /^(SELECT[ \t]+(?:DISTINCT[ \t]+)?)(.*)$/i.exec(lines[0]);
- const end = lines.findIndex(line => /^FROM\b/i.test(line));
- if (!start || end < 2) return sql;
- const items = [start[2], ...lines.slice(1, end)].map(line => line.trim());
- const column = /^(?:[\w$]+\.)?[\w$]+(?: AS [\w$]+)?$/i;
- if (!items.every((item, index) => index === items.length - 1 ? column.test(item) :
-     item.endsWith(',') && column.test(item.slice(0, -1)))) return sql;
- const projection = start[1] + items.join(' ');
- if (projection.length > 88) return sql;
- return [projection, ...lines.slice(end)].join('\n');
+ const output = [];
+ for (let i = 0; i < lines.length; i++) {
+  const line = lines[i];
+  const clause = /^( *)(SELECT(?: DISTINCT| ALL)?|FROM|WHERE|HAVING|GROUP BY|ORDER BY|LIMIT|OFFSET)$/.exec(line);
+  if (!clause) {
+   output.push(line);
+   continue;
+  }
+  const [, indent, keyword] = clause;
+  const nestedIndent = indent + '  ';
+  const matchesIndent = value => value?.startsWith(nestedIndent) && !/\s/.test(value[nestedIndent.length] || ' ');
+  const items = [];
+  const isList = /^(?:SELECT|GROUP BY|ORDER BY)/.test(keyword);
+  let j = i + 1;
+  while (matchesIndent(lines[j])) {
+   const part = lines[j].trim();
+   if (/^(?:\(|--|#|\/\*)/.test(part)) break;
+   items.push(part);
+   j++;
+   if (!isList || !part.endsWith(',')) break;
+  }
+  const lineWithItems = line + ' ' + items.join(' ');
+  const complete = items.length && !items.at(-1).endsWith(',') &&
+      (isList ? !matchesIndent(lines[j]) : true);
+  if (complete && lineWithItems.length <= 88) {
+   output.push(lineWithItems);
+   i = j - 1;
+  } else {
+   output.push(line);
+  }
+ }
+ return output.join('\n');
 }
 
 function formatStudySql(sql, language = 'mysql') {
  if (!sql || !window.sqlFormatter) return sql || '';
- const indentStyle = /^\s*(?:CREATE|ALTER|DROP)\b/i.test(sql) ? 'standard' : 'tabularLeft';
- const options = {language, keywordCase:'upper', indentStyle, tabWidth:2, linesBetweenQueries:1};
+ const options = {
+  language, keywordCase: 'upper', functionCase: 'upper', indentStyle: 'standard',
+  tabWidth: 2, linesBetweenQueries: 1
+ };
  try {
-  return compactSelectList(window.sqlFormatter.format(sql, options));
+  return layOutStudySql(window.sqlFormatter.format(sql, options));
  } catch {
-  if (language === 'sqlite') return sql;
+  if (language === 'sqlite' || language === 'transactsql') return sql;
   try {
-   return compactSelectList(window.sqlFormatter.format(sql, {...options, language:'transactsql'}));
+   return layOutStudySql(window.sqlFormatter.format(sql, { ...options, language: 'transactsql' }));
   } catch {
    return sql;
   }
