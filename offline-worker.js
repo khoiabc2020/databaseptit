@@ -1,7 +1,11 @@
 async function execute(p,sql){
  const r=await fetch('/api/mysql',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sql,seed:p.seed,tables:p.tables,ddl:p.ddl,target:p.target,procedure:p.procedure})});
- const data=await r.json();
- if(!r.ok)throw Error(data.error||'Không chạy được MySQL');
+ const data=await r.json().catch(()=>null);
+ if (!r.ok || !data) {
+   const error = Error(data?.error || 'Không chạy được MySQL.');
+   error.retryable = !data || r.status === 429 || r.status >= 500;
+   throw error;
+ }
  return data;
 }
 onmessage=async({data:p})=>{
@@ -65,5 +69,5 @@ onmessage=async({data:p})=>{
    else reason='Dòng chưa khớp — '+a[index];
  }
  postMessage({got,want:extraPassed ? want : undefined,ok:ok && extraPassed,cols,reason});
- }catch(e){postMessage({error:e.message})}
+ }catch(e){postMessage({error:e.message,retryable:e.retryable===true||e instanceof TypeError})}
 }

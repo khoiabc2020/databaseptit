@@ -57,7 +57,7 @@
       selected = q.n;
       localStorage.setItem('ct-current',q.n);
       const note=ctTools.get(q), editor=el('editor'), status=el('saved');
-      el('work').querySelector('.judge')?.remove();mountJudge(editor,ctPack(q));
+      mountJudge(editor,ctPack(q));
       editor.value=note.draft;initStudio('ct01');editor.dispatchEvent(new Event('studio-refresh'));unifySQL('ct01',keyFor(q).sql); status.textContent='';
       el('copy').textContent='Chép nháp';
       el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(editor.value);el('copy').textContent='Đã sao chép'}catch{editor.select()}};

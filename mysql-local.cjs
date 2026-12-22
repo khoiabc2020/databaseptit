@@ -73,6 +73,7 @@ function readHostedRows(db, sql) {
   let columns = [], values = [], bytes = 0, count = 0;
   const query = db.connection.query({ sql, rowsAsArray: true });
   query.on('fields', fields => {
+   if (!fields) return;
    columns = fields.map(field => field.name);
    values = [];
   });

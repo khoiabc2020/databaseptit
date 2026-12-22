@@ -122,16 +122,16 @@
 
   function check(pack, sql, grade) {
     return new Promise(resolve => {
-      const worker = new Worker('offline-worker.js?v=3');
+      const worker = new Worker('offline-worker.js?v=4');
       let timer;
       const finish = result => {
         clearTimeout(timer);
         worker.terminate();
         resolve(result);
       };
-      timer = setTimeout(() => finish({ error: 'MySQL quá thời gian xử lý.' }), 15000);
+      timer = setTimeout(() => finish({ error: 'MySQL quá thời gian xử lý.', retryable: true }), 15000);
       worker.onmessage = e => finish(e.data);
-      worker.onerror = () => finish({ error: 'Không kết nối được trình chấm MySQL.' });
+      worker.onerror = () => finish({ error: 'Không kết nối được trình chấm MySQL.', retryable: true });
       worker.postMessage({ ...pack, sql, grade });
     });
   }

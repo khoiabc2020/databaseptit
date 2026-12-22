@@ -120,6 +120,7 @@
     if(currentView==='solver'&&view!=='solver'&&$('#fdR')){
       solverState={r:$('#fdR').value,f:$('#fdF').value,x:$('#fdX').value,parts:$('#fdParts').value};
     }
+    if (currentView === 'sql' && view !== 'sql') unmountJudge();
     currentView = view;
     document.querySelectorAll('.nav-tab').forEach(b => {
       const active = b.dataset.nav === view;
@@ -719,7 +720,7 @@
       if (!draft) { attempt.sqlResults[i] = { ok: false, reason: 'Chưa làm' }; continue; }
       const result = await courseExam.check(q.pack, draft, true);
       const reason = result.error || result.reason || '';
-      const retry = !!result.error && /không kết nối|quá thời gian|không chạy được|ECONNREFUSED|Failed to fetch|JSON|Access denied|Nhiều bài/i.test(reason);
+      const retry = Boolean(result.retryable);
       attempt.sqlResults[i] = { ok: result.ok === true, retry, reason };
     }
     attempt.phase = attempt.sqlResults.some(r => r.retry) ? 'grade-error' : 'result';
@@ -1884,6 +1885,7 @@
   }
 
   function renderSqlArena() {
+    unmountJudge();
     const existing=[...studySaved().map(cleanPTIT), ...DATA.ptitGithubSql];
     const normalizeTitle=x=>x.toLowerCase().normalize('NFC').replace(/^(sql|demo)[- ]?\d+\s*/,'').replace(/\s+/g,' ').trim();
     const known=new Set([...existing,...CT01,...DATA.sqlChallenges].map(x=>normalizeTitle(x.title)));

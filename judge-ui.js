@@ -36,22 +36,50 @@ function renderJudgeResult(target,result,title,ddl){
 }
 
 
+let disposeJudge = null;
+function unmountJudge() {
+ disposeJudge?.();
+ disposeJudge = null;
+}
 function mountJudge(editor,p){
+ unmountJudge();
  const node=document.createElement('div');node.className='judge';(editor.closest('.editArea')||editor).after(node);
- if(!p){node.textContent='Bài này chưa có đủ đề hoặc đáp án để chạy và chấm.';return}
+ if(!p){
+  node.textContent='Bài này chưa có đủ đề hoặc đáp án để chạy và chấm.';
+  disposeJudge=()=>node.remove();
+  return;
+ }
  node.innerHTML='<div><button class="btn primary">Chạy SQL</button> <button class="btn">Chấm bài</button></div><small></small><details><summary>Xem dữ liệu kiểm thử</summary><pre></pre></details><section aria-live="polite"><strong>Kết quả</strong><p>Chạy truy vấn để xem dữ liệu hoặc chấm bài để đối chiếu với mẫu.</p></section>';
- node.querySelector('small').textContent='MySQL 8.4 · ngoại tuyến · '+p.origin+(p.ddl?' · Đối chiếu cột, khóa và biểu thức CHECK':'');
+ const engine = location.host === '127.0.0.1:4317' ? 'MySQL 8.4 · cục bộ' : 'MySQL 8.4 · máy chủ';
+ node.querySelector('small').textContent=engine+' · '+p.origin+(p.ddl?' · Đối chiếu cột, khóa và biểu thức CHECK':'');
  if(editor.id==='ghDraft'&&!p.simulated)node.querySelector('details').hidden=true;
  node.querySelector('pre').textContent=p.seed||JSON.stringify(p.tables,null,2)||'Tạo bảng trong CSDL trống';
  const view=node.querySelector('section');
  let w,timer;
- const stop=()=>{w?.terminate();clearTimeout(timer)};
- editor.addEventListener('input',()=>{stop();view.replaceChildren();delete view.dataset.state});
+ const buttons = [...node.querySelectorAll('button')];
+ const controller = new AbortController();
+ const stop = () => {
+  w?.terminate();
+  w = null;
+  clearTimeout(timer);
+  buttons.forEach(button => { button.disabled = false; });
+ };
+ disposeJudge = () => {
+  stop();
+  controller.abort();
+  editor.onkeydown = null;
+  buttons.forEach(button => button.remove());
+  node.remove();
+ };
+ editor.addEventListener('input',()=>{stop();view.replaceChildren();delete view.dataset.state},
+  { signal: controller.signal });
  function go(grade){
+ if (w) return;
  stop();delete view.dataset.state;const sql=editor.value.trim();
  if(!sql){view.textContent='Nhập SQL trước khi chạy.';return}
  view.textContent='Đang chạy…';
- w=new Worker('offline-worker.js?v=3');
+ buttons.forEach(button => { button.disabled = true; });
+ w=new Worker('offline-worker.js?v=4');
  timer=setTimeout(()=>{stop();view.textContent='Đã dừng sau 15 giây.'},15000);
  w.onerror=e=>{stop();view.textContent=e.message||'Không kết nối được trình chấm MySQL.'};
  w.onmessage=({data:r})=>{
@@ -72,6 +100,6 @@ function mountJudge(editor,p){
  };
  w.postMessage({...p,sql,grade})
  }
- node.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(i===1));
+ buttons.forEach((b,i)=>b.onclick=()=>go(i===1));
  editor.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();go(e.shiftKey)}};
 }

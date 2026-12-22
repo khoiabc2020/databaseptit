@@ -41,7 +41,43 @@ const types = {
   '.woff2': 'font/woff2',
   '.wasm': 'application/wasm',
 };
+const judgeSlots = hosted ? 2 : 4;
+const maxWaiting = 8;
+const waiting = [];
 let active = 0;
+
+function takeJudgeSlot(res) {
+  if (res.destroyed) return Promise.resolve(false);
+  if (active < judgeSlots) {
+    active++;
+    return Promise.resolve(true);
+  }
+  if (waiting.length >= maxWaiting) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const grant = () => {
+      clearTimeout(timer);
+      res.off('close', cancel);
+      resolve(true);
+    };
+    const cancel = () => {
+      const index = waiting.indexOf(grant);
+      if (index < 0) return;
+      waiting.splice(index, 1);
+      clearTimeout(timer);
+      res.off('close', cancel);
+      resolve(false);
+    };
+    const timer = setTimeout(cancel, 2500);
+    waiting.push(grant);
+    res.once('close', cancel);
+  });
+}
+
+function releaseJudgeSlot() {
+  const next = waiting.shift();
+  if (next) next();
+  else active--;
+}
 
 function openLocalNotes() {
   const { DatabaseSync } = require('node:sqlite');
@@ -91,8 +127,15 @@ http.createServer({ requestTimeout: 15000 }, async (req, res) => {
       const packet = await jsonBody(req, 500000);
       if (!packet) return send(413, {});
       if (typeof packet.sql !== 'string' || !packet.sql.trim() || packet.sql.length > 60000) return send(400, {});
-      if (active >= (hosted ? 2 : 4)) return send(429, { error: 'Đang chạy nhiều bài, vui lòng thử lại.' });
-      active++;
+      const slot = await takeJudgeSlot(res);
+      if (res.destroyed) {
+        if (slot) releaseJudgeSlot();
+        return;
+      }
+      if (!slot) {
+        res.setHeader('Retry-After', '3');
+        return send(429, { error: 'Bộ chấm đang bận. Bài làm vẫn được lưu, vui lòng thử lại sau vài giây.' });
+      }
       try {
         return send(200, await require('./mysql-local.cjs')(packet));
       } catch (error) {
@@ -102,7 +145,7 @@ http.createServer({ requestTimeout: 15000 }, async (req, res) => {
         }
         return send(400, { error: error.sqlMessage || error.message });
       } finally {
-        active--;
+        releaseJudgeSlot();
       }
     }
     if (route === '/api/notes') {
