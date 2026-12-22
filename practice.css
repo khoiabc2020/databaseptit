@@ -214,27 +214,10 @@
 .judge-table tbody tr:nth-child(even) { background: var(--surface-2); }
 .judge-table .judge-null { color: var(--muted); font-style: italic; }
 
-.gh-filters { display: grid; gap: 6px; padding: 10px; border-bottom: 1px solid var(--line); }
-.gh-filters > label, .gh-levels legend { font-size: 12px; font-weight: 650; color: var(--muted); }
-.gh-filters .input, .gh-filters .select { min-width: 0; width: 100%; }
-.gh-levels { display: flex; flex-wrap: wrap; gap: 5px; border: 0; margin: 2px 0 0; padding: 0; min-width: 0; }
-.gh-levels legend { margin-bottom: 5px; padding: 0; }
-.gh-levels .easy, .gh-filters + .pane-body .tag.easy { color: var(--green); background: var(--green-bg); }
-.gh-levels .medium, .gh-filters + .pane-body .tag.medium { color: var(--amber); background: var(--amber-bg); }
-.gh-levels .hard, .gh-filters + .pane-body .tag.hard { color: var(--red); background: var(--red-bg); }
-.gh-level[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 700; }
-.gh-filter-status { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
-.gh-filters + .pane-body .prob-item {
-  display: block; width: 100%; text-align: left; border: 1px solid transparent; background: var(--surface);
-  font: inherit; color: var(--ink); 
-}
-.gh-filters + .pane-body .prob-item:is(:hover,.active) { color: var(--accent); background: var(--accent-soft); }
-.gh-filters + .pane-body .prob-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
 .gh-code { font-size: 11px; font-variant-numeric: tabular-nums; }
 .gh-join { color: var(--accent); background: var(--accent-soft); }
 .gh-empty { padding: 10px; color: var(--muted); font-size: 14px; }
 
-.gh-estimate { color: var(--muted); font-size: 11px; }
 
 @media (min-width: 1101px) {
   #view-sql .labGrid:has(.sqlSplitHandle) {
@@ -342,7 +325,7 @@ html:has(#view-sql.active)::-webkit-scrollbar-thumb:hover { background: var(--mu
   .topbar .nav-tab.active::after { left:5px; right:5px; }
 }
 
-#view-quiz .algebra-index {
+:is(#view-quiz, #view-sql) .algebra-index {
   font-size: 0.78em;
   white-space: normal;
 }
@@ -411,4 +394,46 @@ html:has(#view-sql.active)::-webkit-scrollbar-thumb:hover { background: var(--mu
 }
 @media (max-width: 740px) {
   #view-sql .ctReviewActions { margin-inline-start: 0; }
+}
+
+#view-sql .sqlCatalogHead {
+  display: grid;
+  gap: 8px;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+#view-sql .sqlCatalogTitle { display: flex; align-items: center; gap: 8px; }
+#view-sql .sqlCatalogTitle strong { font-size: 14px; }
+#view-sql .sqlCatalogTitle output { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-sql .sqlCatalogTitle :is(.btn,.tag) { margin-inline-start: auto; }
+#view-sql .sqlCatalogHead input { min-width: 0; width: 100%; }
+#view-sql .sqlCatalogFilters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+#view-sql .sqlCatalogFilters .select { width: 100%; min-width: 0; padding: 5px 8px; font-size: 12px; min-height: 32px; }
+#view-sql .sqlCatalogReset { justify-self: end; color: var(--accent); }
+#view-sql .sqlCatalogList { padding: 6px 8px; }
+#view-sql .sqlCatalogList .prob-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 3px;
+  padding: 9px 10px;
+  text-align: start;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface);
+}
+#view-sql .sqlCatalogList .prob-item:is(:hover,.active) { color: var(--accent); background: var(--accent-soft); }
+#view-sql .sqlCatalogList .prob-item.active { border-inline-start-color: var(--accent); }
+#view-sql .sqlCatalogList .prob-title { display: block; color: inherit; font-size: 13px; line-height: 1.4; }
+#view-sql .sqlCatalogList .prob-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+#view-sql .labGrid .exercise > .pane-head > .sqlCatalogToggle {
+  display: inline-flex;
+  margin-inline-end: 4px;
+}
+#view-sql .sqlCatalogToggle[aria-expanded="true"] { color: var(--accent); background: var(--accent-soft); }
+#view-sql .labGrid.compactLab > aside { display: none; }
+@media (max-width: 740px) {
+  #view-sql .labGrid > aside:has(.sqlCatalogHead) { max-height: min(48dvh, 340px); }
 }

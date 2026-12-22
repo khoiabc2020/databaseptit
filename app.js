@@ -1878,24 +1878,16 @@
         ${modeBar}
         <div class="sql-layout labGrid">
           <aside class="sql-pane">
-            <div class="pane-head"><strong style="font-size:13px">Bài SQL (${ghFiltered.length})</strong><button class="btn sm primary" id="studyImport">Nhập đề</button></div>
-            <div class="gh-filters">
-              <input class="input" id="ghSearch" aria-label="Tìm bài SQL" placeholder="Tìm mã bài, tên đề hoặc từ khóa…" value="${esc(ghFilter.q)}" />
-              <label for="ghTag">Dạng bài</label>
-              <select class="select" id="ghTag">
-                ${ghTypes.map(([key,label])=>`<option value="${esc(key)}" ${key===ghFilter.tag?'selected':''}>${esc(label)}</option>`).join('')}
-              </select>
-              <fieldset class="gh-levels">
-                <legend>Mức độ</legend>
-                ${[['all','Tất cả'],...Object.entries(ghDifficultyLabels)].map(([key,label])=>`
-                  <button type="button" class="btn sm gh-level ${key}" data-gh-diff="${key}" aria-pressed="${ghFilter.diff===key}">${label}</button>
-                `).join('')}
-              </fieldset>
-              ${ghFiltered.some(entry=>!entry.declared&&entry.difficulty!=='unknown')?'<small class="gh-estimate">* Mức độ ước tính từ truy vấn mẫu</small>':''}
-              ${ghFilter.q || ghFilter.tag !== 'all' || ghFilter.diff !== 'all'
-                ? `<div class="gh-filter-status"><span>${ghFiltered.length}/${ghList.length} bài</span><button type="button" class="btn ghost sm" id="ghReset">Xóa lọc</button></div>` : ''}
-            </div>
-            <div class="pane-body">
+            ${sqlCatalogHeader({
+              searchId: 'ghSearch', query: ghFilter.q, count: ghFiltered.length + '/' + ghList.length,
+              filters: [
+                { id: 'ghDiff', label: 'Độ khó', value: ghFilter.diff, options: [['all','Mọi độ khó'], ...Object.entries(ghDifficultyLabels)] },
+                { id: 'ghTag', label: 'Dạng bài', value: ghFilter.tag, options: ghTypes },
+              ],
+              resetId: 'ghReset', filtered: Boolean(ghFilter.q || ghFilter.tag !== 'all' || ghFilter.diff !== 'all'),
+              action: '<button class="btn sm" id="studyImport">Nhập đề</button>',
+            })}
+            <div class="pane-body sqlCatalogList">
               ${ghFiltered.map(({item,type,joins,difficulty,declared,chips}, idx) => `
                 <button type="button" class="prob-item ${idx === activeGhIdx ? 'active' : ''}" data-ghi="${idx}" ${idx===activeGhIdx?'aria-current="true"':''}>
                   <span class="prob-title">${esc(item.title)}</span>
@@ -1932,12 +1924,12 @@
       $('#sqlModeCt').onclick = () => { sqlMode = 'ct01'; renderSqlArena(); };
       $('#ghSearch').addEventListener('input', e => { ghFilter.q = e.target.value; activeGhIdx = 0; const p = e.target.selectionStart; renderSqlArena(); const i = $('#ghSearch'); i.focus(); i.setSelectionRange(p, p); });
       $('#ghTag').onchange = e => { ghFilter.tag = e.target.value; activeGhIdx = 0; renderSqlArena(); };
-      document.querySelectorAll('[data-gh-diff]').forEach(button => button.onclick = () => {
-        ghFilter.diff = button.dataset.ghDiff;
+      $('#ghDiff').onchange = e => {
+        ghFilter.diff = e.target.value;
         activeGhIdx = 0;
         renderSqlArena();
-        $('[data-gh-diff="'+ghFilter.diff+'"]').focus({preventScroll:true});
-      });
+        $('#ghDiff').focus({preventScroll:true});
+      };
       $('#ghReset')?.addEventListener('click', () => {
         ghFilter={q:'',tag:'all',diff:'all'};activeGhIdx=0;renderSqlArena();
         $('#ghSearch').focus({preventScroll:true});
@@ -1988,27 +1980,29 @@
       ${modeBar}
       <div class="sql-layout">
         <aside class="sql-pane">
-          <div class="pane-head"><strong style="font-size:13px">Bài SQL (${filtered.length})</strong><span class="tag easy">${acCnt}/${DATA.sqlChallenges.length} AC</span></div>
-          <div style="padding:8px;border-bottom:1px solid var(--line);display:grid;gap:6px">
-            <input class="input" id="sqlSearch" placeholder="Tìm bài..." value="${esc(sqlFilter.q)}" />
-            <div style="display:flex;gap:5px">
-              <select class="select" id="sqlDiff" style="flex:1;padding:5px"><option value="all">Mọi mức</option><option value="Easy" ${sqlFilter.diff === 'Easy' ? 'selected' : ''}>Easy</option><option value="Medium" ${sqlFilter.diff === 'Medium' ? 'selected' : ''}>Medium</option><option value="Hard" ${sqlFilter.diff === 'Hard' ? 'selected' : ''}>Hard</option></select>
-              <select class="select" id="sqlDomain" style="flex:1.4;padding:5px"><option value="all">Mọi chủ đề</option>${domains.map(d => `<option value="${esc(d)}" ${sqlFilter.domain === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
-            </div>
-          </div>
-          <div class="pane-body">
+          ${sqlCatalogHeader({
+            searchId: 'sqlSearch', query: sqlFilter.q, count: filtered.length + '/' + DATA.sqlChallenges.length,
+            filters: [
+              { id: 'sqlDiff', label: 'Độ khó', value: sqlFilter.diff, options: [['all','Mọi độ khó'], ['Easy','Dễ'], ['Medium','Trung bình'], ['Hard','Khó']] },
+              { id: 'sqlDomain', label: 'Chủ đề', value: sqlFilter.domain, options: [['all','Mọi chủ đề'], ...domains.map(domain => [domain, domain])] },
+              { id: 'sqlStatus', label: 'Tiến độ', value: sqlFilter.status, options: [['all','Mọi trạng thái'], ['todo','Chưa giải'], ['ac','Đã giải']] },
+            ],
+            resetId: 'sqlResetFilters', filtered: Boolean(sqlFilter.q || sqlFilter.diff !== 'all' || sqlFilter.domain !== 'all' || sqlFilter.status !== 'all'),
+            action: '<span class="tag easy">' + acCnt + ' đã giải</span>',
+          })}
+          <div class="pane-body sqlCatalogList">
             ${filtered.map(c => `
-              <div class="prob-item ${c.id === prob.id ? 'active' : ''}" data-prob="${c.id}">
+              <button type="button" class="prob-item ${c.id === prob.id ? 'active' : ''}" data-prob="${c.id}" aria-current="${c.id === prob.id}">
                 <div class="prob-title">${state.sql.solved[c.id] ? '✓ ' : ''}${esc(c.title)}</div>
-                <div class="prob-meta"><span class="tag ${c.difficulty.toLowerCase()}">${c.difficulty}</span></div>
-              </div>
-            `).join('')}
+                <div class="prob-meta"><span class="gh-code">${c.id}</span><span class="tag ${c.difficulty.toLowerCase()}">${{Easy:'Dễ',Medium:'Trung bình',Hard:'Khó'}[c.difficulty] || esc(c.difficulty)}</span></div>
+              </button>
+            `).join('') || '<p class="gh-empty">Không có bài phù hợp với bộ lọc.</p>'}
           </div>
         </aside>
         <section class="sql-pane">
           <div class="pane-head"><strong style="font-size:13px">${esc(prob.title)}</strong><span class="tag ${prob.difficulty.toLowerCase()}">${prob.difficulty}</span></div>
           <div class="pane-body">
-            <p style="margin:0 0 12px;white-space:pre-wrap">${esc(prob.description)}</p>
+            <p style="margin:0 0 12px;white-space:pre-wrap">${formatQuizAlgebra(prob.description)}</p>
             ${(prob.inputTables || []).map(t => `<div style="font-size:12px;font-weight:600;margin-top:6px">${esc(t.tableName)}</div>${renderSqlTable(t.columns.map(c => c.name), t.rows)}`).join('')}
             <div style="font-size:12px;font-weight:600;margin-top:10px;color:var(--green)">Kết quả mong đợi</div>
             ${renderSqlTable(prob.expectedOutput.columns, prob.expectedOutput.rows)}
@@ -2016,7 +2010,7 @@
               <button class="btn sm" id="toggleHintBtn">${sqlShowHint ? 'Ẩn gợi ý' : 'Gợi ý'}</button>
               <button class="btn sm" id="toggleSolBtn">${sqlShowSol ? 'Ẩn đáp án' : 'Đáp án mẫu'}</button>
             </div>
-            ${sqlShowHint ? `<div class="note-box">${(prob.hints || []).map(h => esc(h)).join('<br>')}</div>` : ''}
+            ${sqlShowHint ? `<div class="note-box">${(prob.hints || []).map(formatQuizAlgebra).join('<br>')}</div>` : ''}
             ${sqlShowSol ? `<pre class="arenaFormattedSql" style="background:var(--code-bg);color:var(--code-ink);padding:10px;border-radius:8px;overflow-x:auto;font-size:12px;margin-top:8px"><code>${esc(formatStudySql(prob.solutionSql,'sqlite'))}</code></pre><button class="btn sm" id="loadSolBtn">Nạp vào editor</button>` : ''}
           </div>
         </section>
@@ -2041,6 +2035,12 @@
     $('#sqlSearch').addEventListener('input', e => { sqlFilter.q = e.target.value; const p = e.target.selectionStart; renderSqlArena(); const i = $('#sqlSearch'); i.focus(); i.setSelectionRange(p, p); });
     $('#sqlDiff').onchange = e => { sqlFilter.diff = e.target.value; renderSqlArena(); };
     $('#sqlDomain').onchange = e => { sqlFilter.domain = e.target.value; renderSqlArena(); };
+    $('#sqlStatus').onchange = e => { sqlFilter.status = e.target.value; renderSqlArena(); };
+    $('#sqlResetFilters').onclick = () => {
+      sqlFilter = { q: '', diff: 'all', domain: 'all', status: 'all' };
+      renderSqlArena();
+      $('#sqlSearch').focus({preventScroll:true});
+    };
     document.querySelectorAll('[data-prob]').forEach(el => el.onclick = () => { activeSqlId = +el.dataset.prob; sqlLastOutput = null; sqlShowHint = false; sqlShowSol = false; renderSqlArena(); });
     $('#toggleHintBtn').onclick = () => { sqlShowHint = !sqlShowHint; renderSqlArena(); };
     $('#toggleSolBtn').onclick = () => { sqlShowSol = !sqlShowSol; renderSqlArena(); };

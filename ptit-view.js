@@ -294,6 +294,23 @@ document.addEventListener('scroll',event=>{
  sqlScrollTimers.set(pane,setTimeout(()=>pane.classList.remove('sqlScrolling'),650));
 },true);
 
+function sqlCatalogHeader({ searchId, query = '', count = '', countId = '', filters, resetId, filtered = false, action = '' }) {
+ const escape = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
+ const dropdowns = filters.map(({ id, label, value, options }) =>
+  '<select class="select" id="' + id + '" aria-label="' + escape(label) + '">' +
+  options.map(([key, text]) => '<option value="' + escape(key) + '"' +
+   (key === value ? ' selected' : '') + '>' + escape(text) + '</option>').join('') +
+  '</select>'
+ ).join('');
+ return '<div class="sqlCatalogHead"><div class="sqlCatalogTitle"><strong>Chọn bài</strong>' +
+  '<output' + (countId ? ' id="' + countId + '"' : '') + '>' + escape(count) + '</output>' + action + '</div>' +
+  '<input class="input" type="search" id="' + searchId + '" aria-label="Tìm bài SQL" placeholder="Tìm mã hoặc tên bài…" value="' + escape(query) + '">' +
+  '<div class="sqlCatalogFilters">' + dropdowns +
+  '<button class="btn sm sqlCatalogReset" type="button" id="' + resetId + '"' +
+   (filtered ? '' : ' hidden') + '>Xóa lọc</button></div></div>';
+}
+
 function mountSqlWorkspace(studio) {
  const editor = studio.querySelector('.editArea');
  if (!editor) return;
@@ -347,11 +364,26 @@ function unifySQL(mode,solution){
   }
   menu.querySelector('strong').after(nav);
  }
- const hide=[...menu.children].findLast(el=>el.matches('button:not(.sqlMobileJump)'));
- if(hide){
-  const redraw=()=>{const compact=sessionStorage.getItem('sql-compact')==='1'&&innerWidth>740;
-   grid.classList.toggle('compactLab',compact);hide.textContent=compact?'Hiện danh sách':'Ẩn danh sách'};
-  hide.onclick=()=>{sessionStorage.setItem('sql-compact',grid.classList.contains('compactLab')?'0':'1');redraw()};redraw()
+ const toggle = menu.querySelector('.sqlCatalogToggle') || [...menu.children].findLast(el => el.matches('button:not(.sqlMobileJump)'));
+ if (toggle) {
+  toggle.classList.add('sqlCatalogToggle');
+  list.id = 'sql-catalog-panel';
+  toggle.setAttribute('aria-controls', list.id);
+  menu.prepend(toggle);
+  const redraw = () => {
+   const compact = sessionStorage.getItem('sql-compact') !== '0';
+   grid.classList.toggle('compactLab', compact);
+   toggle.setAttribute('aria-expanded', String(!compact));
+   toggle.textContent = '☰ Danh sách';
+   toggle.title = compact ? 'Hiện danh sách bài' : 'Ẩn danh sách bài';
+  };
+  toggle.onclick = () => {
+   const opening = grid.classList.contains('compactLab');
+   sessionStorage.setItem('sql-compact', opening ? '0' : '1');
+   redraw();
+   if (opening && innerWidth <= 740) list.scrollIntoView({ block: 'nearest' });
+  };
+  redraw();
  }
  const addMobileJump=(parent,label,action)=>{
   const button=document.createElement('button');

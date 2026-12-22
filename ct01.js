@@ -9,16 +9,16 @@
     root.insertAdjacentHTML('beforeend', `
       <div class="sql-layout ct-layout">
         <aside class="sql-pane">
-          <div class="pane-head">
-            <input class="input" id="ct-search" type="search" placeholder="Số bài hoặc tên đề" aria-label="Tìm bài CT01">
-            <select class="input" id="ct-level" aria-label="Độ khó">
-              <option value="">Mọi mức độ</option><option>Dễ</option><option value="TB">Trung bình</option><option>Khó</option>
-            </select>
-            <select class="input" id="ct-order" aria-label="Thứ tự đề"><option value="original">Số đề</option><option value="easy">Dễ đến khó</option><option value="hard">Khó đến dễ</option></select>
-            <select class="input" id="ct-status" aria-label="Tiến độ"><option value="">Mọi trạng thái</option><option value="todo">Chưa ôn</option><option value="marked">Cần ôn lại</option><option value="done">Đã ôn</option></select>
-            <span id="ct-count"></span>
-          </div>
-          <div class="pane-body" id="ct-list"></div>
+          ${sqlCatalogHeader({
+            searchId: 'ct-search', query, count: rows.length + '/' + rows.length, countId: 'ct-count',
+            filters: [
+              { id: 'ct-level', label: 'Độ khó', value: level, options: [['','Mọi độ khó'], ['Dễ','Dễ'], ['TB','Trung bình'], ['Khó','Khó']] },
+              { id: 'ct-order', label: 'Thứ tự đề', value: order, options: [['original','Theo số đề'], ['easy','Dễ đến khó'], ['hard','Khó đến dễ']] },
+              { id: 'ct-status', label: 'Tiến độ', value: statusFilter, options: [['','Mọi trạng thái'], ['todo','Chưa ôn'], ['marked','Cần ôn lại'], ['done','Đã ôn']] },
+            ],
+            resetId: 'ct-reset',
+          })}
+          <div class="pane-body sqlCatalogList" id="ct-list"></div>
         </aside>
         <section class="sql-pane">
           <div class="pane-head">
@@ -99,9 +99,12 @@
       }
       ctTools.tables(body);
       body.scrollTop = 0;
-      list.querySelector('.active')?.classList.remove('active');
+      const previous = list.querySelector('.active');
+      previous?.classList.remove('active');
+      previous?.removeAttribute('aria-current');
       const btn = list.children[i];
       btn.classList.add('active');
+      btn.setAttribute('aria-current','true');
       if (btn.offsetTop < list.scrollTop || btn.offsetTop + btn.offsetHeight > list.scrollTop + list.clientHeight)
         list.scrollTop = btn.offsetTop - list.clientHeight / 3;
       el('prev').onclick = () => show(i - 1);
@@ -109,13 +112,24 @@
     }
     function label(b,q){
       const st=ctTools.get(q);
-      b.textContent=(st.done?'✓ ':'')+(st.marked?'★ ':'')+q.n+'. '+(ctVi[q.n]?.[0]||q.title);
-      const chip=document.createElement('small');chip.textContent=q.level;chip.className='tag '+({'Dễ':'easy','TB':'medium','Khó':'hard'}[q.level]);b.append(chip);
+      const title = document.createElement('span');
+      title.className = 'prob-title';
+      title.textContent = (st.done?'✓ ':'') + (st.marked?'★ ':'') + (ctVi[q.n]?.[0] || q.title);
+      const meta = document.createElement('span');
+      meta.className = 'prob-meta';
+      const code = document.createElement('span');
+      code.className = 'gh-code';
+      code.textContent = 'CT01 · ' + q.n;
+      const chip = document.createElement('span');
+      chip.className = 'tag ' + ({'Dễ':'easy','TB':'medium','Khó':'hard'}[q.level]);
+      chip.textContent = q.level === 'TB' ? 'Trung bình' : q.level;
+      meta.append(code, chip);
+      b.replaceChildren(title, meta);
       if (!keyFor(q).sql) {
         const missing = document.createElement('small');
         missing.className = 'tag medium';
         missing.textContent = 'Thiếu đề';
-        b.append(missing);
+        meta.append(missing);
       }
     }
     function update() {statusFilter=el('status').value;
@@ -128,7 +142,8 @@
         const rank={'Dễ':1,'TB':2,'Khó':3};
         filtered.sort((a,b)=>(rank[a.level]-rank[b.level])*(order==='easy'?1:-1)||a.n-b.n);
       }
-      el('count').textContent = filtered.length + '/' + rows.length + ' đề';
+      el('count').textContent = filtered.length + '/' + rows.length;
+      el('reset').hidden = !query && !level && !statusFilter && order === 'original';
       list.replaceChildren();
       filtered.forEach((q, i) => {
         const b = document.createElement('button');
@@ -139,6 +154,14 @@
       });
       show(filtered.length ? Math.max(0, filtered.findIndex(q => q.n === selected)) : -1);
     }
+    el('reset').onclick = () => {
+      search.value = '';
+      filter.value = '';
+      el('status').value = '';
+      order = el('order').value = 'original';
+      update();
+      search.focus({preventScroll:true});
+    };
     search.oninput = filter.onchange = el('status').onchange = update;
     ctTools.loaded.then(()=>{if(list.isConnected)update()});
   };

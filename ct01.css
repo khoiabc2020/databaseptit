@@ -1,4 +1,4 @@
-﻿.sql-layout.ct-layout {grid-template-columns:minmax(260px,28%) minmax(0,1fr)}
+.sql-layout.ct-layout {grid-template-columns:minmax(260px,28%) minmax(0,1fr)}
 #ct-search {width:100%}
 #ct-list {position:relative}
 #ct-list button {display:block;width:100%;text-align:left;color:inherit;background:transparent;border:0;line-height:1.5}
@@ -129,3 +129,7 @@ body.zooming{overflow:hidden}
 .eerCompare>div+div{border-color:#119678}.eerCompare p{margin:.4em 0}
 @media(max-width:720px){.readTools{top:52px;gap:4px}.readTools select,.readTools button{padding:7px 5px;font-size:13px}.eerCompare{grid-template-columns:1fr}.eerMap{padding:9px;margin-left:-1em}.eerParent{width:85%}.eerPair>div{font-size:.75em}.theory-layout .theory-main{padding:12px}.theory-layout .prose h3{font-size:1.2em}}
 @media print{.readTools,.readbox,#lectureReader,.lessonIndex{display:none}.theory-layout .theory-main .prose{font-size:12pt}.lessonFig,.eerMap,tr{break-inside:avoid}}
+#ct-body .ct-explanation { margin-block: 22px; }
+#ct-body .ct-explanation h3 { margin: 0 0 10px; font-size: 17px; }
+#ct-body .ct-explanation :is(th,td) { white-space: normal; vertical-align: top; }
+#ct-body .ct-explanation th[scope="row"] { background: transparent; color: var(--ink); }
