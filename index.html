@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M7 9 Q16 3 25 9 V23 Q16 29 7 23Z M7 9 Q16 15 25 9 M7 16 Q16 22 25 16' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi CSDL — Trắc nghiệm · Lý thuyết · SQL</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="ct01.css?v=11" />
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="brand" data-nav="quiz" aria-label="Về trang trắc nghiệm">
+      <span class="brand-mark">CSDL</span>
+      <span class="brand-sub">Ôn tập cơ sở dữ liệu</span>
+    </button>
+    <nav class="nav-tabs" id="navTabs" aria-label="Điều hướng chính">
+      <button class="nav-tab active" data-nav="quiz">Trắc nghiệm</button>
+      <button class="nav-tab" data-nav="theory">Lý thuyết</button>
+      <button class="nav-tab" data-nav="flashcards">Flashcard</button>
+      <button class="nav-tab" data-nav="solver">FD / Chuẩn hóa</button>
+      <button class="nav-tab" data-nav="sql">SQL Arena</button>
+    </nav>
+    <div class="top-right">
+      <span class="top-stat" id="topStat" title="Số câu tự chấm đã đúng"></span>
+      <button class="btn sm" id="copyLocation">Chép link</button><button class="icon-btn" id="themeBtn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng hoặc tối">☾</button>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <section id="view-quiz" class="view active"></section>
+    <section id="view-theory" class="view"></section>
+    <section id="view-flashcards" class="view"></section>
+    <section id="view-solver" class="view"></section>
+    <section id="view-sql" class="view"></section>
+  </main>
+
+  <div class="modal" id="imgModal">
+    <button class="modal-close" id="imgModalClose" aria-label="Đóng">×</button>
+    <img id="imgModalSrc" alt="Phóng to sơ đồ" />
+  </div>
+
+  <!-- 100% offline: inline SQLite WASM + bundled datasets -->
+  <script src="vendor/sql-wasm-inline.js"></script>
+  <script src="data/bundle.js?v=6"></script>
+  <script src="fd_solver.js?v=6"></script>
+  <script src="data/ct01.js"></script>
+  <script src="notes.js"></script>
+  <script src="review.js"></script>
+  <script src="keys.js"></script>
+  <script src="data/ct-vi.js"></script><script src="ct01.js?v=3"></script>
+  <script src="study.js?v=4"></script>
+  <script src="practice.js"></script>
+  <script src="data/catalog.js"></script><script src="data/prompts.js"></script>
+  <script src="data/ptit-local.js"></script><script src="import-study.js"></script><script src="vendor/katex.min.js"></script><script src="lesson-tables.js"></script><script src="lessons.js"></script><script src="lesson-additions.js?v=8"></script><script src="er-visual.js"></script><script src="reading-mode.js?v=8"></script><link rel="stylesheet" href="judge.css"><script src="data/ct-samples.js"></script><script src="data/ptit-keys.js"></script><script src="data/ptit-dml.js"></script><script src="data/lab-trials.js"></script><script src="offline.js"></script><script src="judge-ui.js?v=2"></script><script src="schema-view.js"></script><link rel="stylesheet" href="practice.css?v=19"><script src="vendor/sql-formatter-15.10.1.min.js"></script><script src="ptit-view.js?v=9"></script><script src="quiz-guide.js"></script><script src="guide-topics.js"></script><script src="guide-fd.js?v=2"></script><script src="quiz-review.js?v=3"></script><script src="theory-practice.js"></script><script src="quiz-cleanup.js?v=28"></script><script src="course-exam.js?v=6"></script><script src="data/course-theory-v1.js?v=2"></script><script src="app.js?v=57"></script>
+</body>
+</html>

@@ -1,0 +1,1942 @@
+[
+  {
+    "id": 1,
+    "origNum": "SQL P1 · Câu 1",
+    "question": "SQL là từ viết tắt của:",
+    "options": [
+      "Strong Question Language",
+      "Structured Question Language",
+      "Structured Query Language"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 2,
+    "origNum": "SQL P1 · Câu 2",
+    "question": "Câu lệnh SQL nào được dùng để trích xuất dữ liệu từ database",
+    "options": [
+      "Get",
+      "Open",
+      "Extract",
+      "Select"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 3,
+    "origNum": "SQL P1 · Câu 3",
+    "question": "Câu lệnh SQL nào được dùng để cập nhật dữ liệu từ database",
+    "options": [
+      "Update",
+      "Save as",
+      "Modify",
+      "Save"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 4,
+    "origNum": "SQL P1 · Câu 4",
+    "question": "Câu lệnh SQL nào được dùng để xóa dữ liệu từ database",
+    "options": [
+      "Truncate",
+      "Delete",
+      "Remove"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 5,
+    "origNum": "SQL P1 · Câu 5",
+    "question": "Câu lệnh SQL nào được dùng để chèn thêm dữ liệu vào database:",
+    "options": [
+      "Add recrd",
+      "Add into",
+      "Insert",
+      "Add new"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 6,
+    "origNum": "SQL P1 · Câu 6",
+    "question": "Trong SQL, làm thế nào để chọn cột dữ liệu có tên FirstName từ bảng Persons:",
+    "options": [
+      "Extract FirstName FROM Persons",
+      "Select FirstName FROM Persons",
+      "Slect Persons.FirstName"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 7,
+    "origNum": "SQL P1 · Câu 7",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các cột dữ liệu trong bảng Persons:",
+    "options": [
+      "Select [all] FROM Persons",
+      "Select All Persons",
+      "Select *.Persons",
+      "Select * FROM Persons"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 8,
+    "origNum": "SQL P1 · Câu 8",
+    "question": "Trong SQL làm thế nào để chọn tất cả các bản ghi từ bảng Persons với giá trị trong cột FirstName là Peter:",
+    "options": [
+      "Select [all] FROM Persons WHERE FirstName=’Peter’",
+      "Select * FROM Persons WHERE FirstName LIKE’Peter’",
+      "Select [all] FROM Persons WHERE FirstName LIKE’Peter’",
+      "Select * FROM Persons WHERE FirstName=’Peter’"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 9,
+    "origNum": "SQL P1 · Câu 9",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng Persons với giá trị trong cột FirstName bắt đầu bằng giá trị a:",
+    "options": [
+      "Select * From Persons WHERE FirstName='%a%'",
+      "Select * From Persons WHERE FirstNameLIKE %",
+      "Select * From Persons WHERE FirstName=’a’",
+      "Select * From Persons WHERE FirstName='a%'"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 10,
+    "origNum": "SQL P1 · Câu 10",
+    "question": "Mệnh đề OR sẽ hiển thị bản ghi nếu bất kỳ điều kiện nào dưới đây là đúng. Và mệnh đề AND sẽ hiển thị bản ghi nếu tất cả điều kiện dưới đây là đúng:",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 11,
+    "origNum": "SQL P1 · Câu 11",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng Persons với giá trị trong cột FirsName là Perter và LastName là Jackson:",
+    "options": [
+      "SELEC * FROM Persons WHERE FirstName LIKE ‘Peter” AND LastName LIKE ‘Jackson’",
+      "SELEC * FROM Persons WHERE FirstName=’Peter’ AND LastName=’Jackson’",
+      "SELECT FirstName=’Peter’, LastName=’Jackson’ FROM Persons"
+    ],
+    "answer": 1,
+    "note": "PDF gốc viết thiếu chữ T ('SELEC *'); cú pháp SQL chuẩn là SELECT * FROM Persons WHERE FirstName='Peter' AND LastName='Jackson'.",
+    "category": "SQL P1"
+  },
+  {
+    "id": 12,
+    "origNum": "SQL P1 · Câu 12",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng Persons với giá trị trong cột FirstName được sắp xếp theo thứ tự bảng chữ cái nằm giữa (và bao gồm) Hansen và Pettersen:",
+    "options": [
+      "SELECT LastName>’Hansen’ AND LastName<’Pettersen’ FROM Persons",
+      "SELECT * FROM Persons WHERE LastName BETWEEN ‘Hansen” AND ‘Pettersen’",
+      "SELECT * FROM Persons WHERE LastName>’Hansen’ AND LastName<’Pettersen’"
+    ],
+    "answer": 1,
+    "note": "PDF gốc gõ lẫn dấu nháy cong; cú pháp chuẩn là WHERE LastName BETWEEN 'Hansen' AND 'Pettersen'.",
+    "category": "SQL P1"
+  },
+  {
+    "id": 13,
+    "origNum": "SQL P1 · Câu 13",
+    "question": "Cú pháp SQL nào được dùng để trả về những giá trị khác nhau:",
+    "options": [
+      "SELECT UNIQUE",
+      "SELECT INDENTITY",
+      "SELECT DIFFERNT",
+      "SELECT DISTINCT"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 14,
+    "origNum": "SQL P1 · Câu 14",
+    "question": "Từ khóa SQL nào được sử dụng để sắp xếp danh sách kết quả:",
+    "options": [
+      "SORT BY",
+      "ORDER",
+      "ORDER BY",
+      "SORT"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 15,
+    "origNum": "SQL P1 · Câu 15",
+    "question": "Trong SQL, làm thế nào để trả về tất cả các dữ liệu bản ghi từ bảng Persons theo thứ tự sắp xếp giảm dần trong cột FirstName:",
+    "options": [
+      "SELECT * FROM Persons SORT BY ‘FirstName’ DESC",
+      "SELECT * FROM Persons ORDER BY FirstName DESC",
+      "SELECT * FROM Persons ORDER FirstName DESC",
+      "SELECT * FROM Persons SORT ‘FirstName’ DESC"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 16,
+    "origNum": "SQL P1 · Câu 16",
+    "question": "Trong SQL, làm thế nào để chèn thêm bản ghi mới vào bảng Persons:",
+    "options": [
+      "INSERT INTO Persons VALUES (‘Jimmy’, ‘Jackson’)",
+      "INSERT (‘Jimmy’, ‘Jackson’) INTO Persons",
+      "INSERT VALUES (‘Jimmy’, ‘Jackson’) INTO Persons"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 17,
+    "origNum": "SQL P1 · Câu 17",
+    "question": "Trong SQL, làm thế nào để chèn Olsen vào cột LastName trong bảng Persons:",
+    "options": [
+      "INSERT INTO Persons (LastName) VALUES (‘Olsen’)",
+      "INSERT (‘Olsen’) INTO Persons (LastName)",
+      "INSERT INTO Persons (‘Olsen’) INTO LastName"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 18,
+    "origNum": "SQL P1 · Câu 18",
+    "question": "Làm thế nào để chuyển hóa Hansen thành Nilsen trong cột LastName của bảng Persons:",
+    "options": [
+      "UPDATE Persons SET LastName='Hansen' INTO LastName='Nilsen'",
+      "UPDATE Persons SET LastName='Nilsen' WHERE LastName='Hansen'",
+      "MODIFY Persons SET LastName='Hansen' INTO LastName='Nilsen'",
+      "MODIFY Persons SET LastName='Nilsen' WHERE LastName='Hansen'"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 19,
+    "origNum": "SQL P1 · Câu 19",
+    "question": "Trong SQL, làm thế nào để xóa bản ghi Peter trong cột FirstName của bảng Persons:",
+    "options": [
+      "DELETE FROM Persons WHERE FirstName = ‘Peter’",
+      "DELETE ROW FirstName= ‘Peter’ FROM Persons",
+      "DELETE FirstName= ‘Peter’ FROM Persons"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 20,
+    "origNum": "SQL P1 · Câu 20",
+    "question": "Trong SQL, làm thế nào để trả về số lượng các bản ghi trong bảng Persons:",
+    "options": [
+      "SELECT COLUMNS () FROM Persons",
+      "SELECT COUNT (*) FROM Persons",
+      "SELECT COLUMNS (*) FROM Persons",
+      "SELECT COUNT () FROM Persons"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 21,
+    "origNum": "SQL P1 · Câu 21",
+    "question": "Kết quả của mệnh đề SELECT có thể chứa các dòng dữ liệu trùng nhau:",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 22,
+    "origNum": "SQL P1 · Câu 22",
+    "question": "Đôi khi, cú pháp “select count(*)” sẽ trả về giá trị ít hơn so với “select count(value)”",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 23,
+    "origNum": "SQL P1 · Câu 23",
+    "question": "Kiểu khóa nào sau đây sẽ ngăn chặn bất kỳ người dùng nào truy cập vào bảng dữ liệu:",
+    "options": [
+      "EXPLICIT",
+      "IMPLICIT",
+      "EXCLUSIVE",
+      "SHARED"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 24,
+    "origNum": "SQL P1 · Câu 24",
+    "question": "Câu lệnh SQL nào sau đây được dùng để xóa các dòng dữ liệu khỏi bảng:",
+    "options": [
+      "DROP",
+      "REMOVE ROW",
+      "DELETE",
+      "DELETE ROW"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 25,
+    "origNum": "SQL P1 · Câu 25",
+    "question": "Cách duy nhất để liên kết 2 bảng dữ liệu với nhau là sử dụng cú pháp chuẩn ANSI:",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 26,
+    "origNum": "SQL P1 · Câu 26",
+    "question": "Giá trị NULL được coi là rỗng hoặc bằng 0:",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 27,
+    "origNum": "SQL P1 · Câu 27",
+    "question": "Left outer join là 1 dạng của outer join. 1 dạng khác là:",
+    "options": [
+      "Right",
+      "Right outer",
+      "Full outer",
+      "Tất cả đáp án trên"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 28,
+    "origNum": "SQL P1 · Câu 28",
+    "question": "Câu lệnh SQL nào được sử dụng để lấy dữ liệu từ cơ sở dữ liệu?",
+    "options": [
+      "GET",
+      "OPEN",
+      "SELECT",
+      "EXTRACT"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 29,
+    "origNum": "SQL P1 · Câu 29",
+    "question": "Câu lệnh SQL nào được sử dụng để cập nhật dữ liệu trong cơ sở dữ liệu?",
+    "options": [
+      "MODIFY",
+      "SAVE AS",
+      "SAVE",
+      "UPDATE"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 30,
+    "origNum": "SQL P1 · Câu 30",
+    "question": "Câu lệnh SQL nào được sử dụng để xóa dữ liệu khỏi cơ sở dữ liệu?",
+    "options": [
+      "REMOVE",
+      "DELETE",
+      "COLLAPSE",
+      "DROP"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 31,
+    "origNum": "SQL P1 · Câu 31",
+    "question": "Câu lệnh SQL nào được sử dụng để thêm dữ liệu mới vào cơ sở dữ liệu?",
+    "options": [
+      "ADD RECORD",
+      "ADD NEW",
+      "INSERT INTO",
+      "INSERT NEW"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 32,
+    "origNum": "SQL P1 · Câu 32",
+    "question": "Trong SQL, làm thế nào để chọn một cột có tên \"FirstName\" từ bảng \"Persons\"?",
+    "options": [
+      "EXTRACT FirstName FROM Persons",
+      "SELECT FirstName FROM Persons",
+      "SELECT Persons.FirstName"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 33,
+    "origNum": "SQL P1 · Câu 33",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các cột từ bảng \"Persons\"?",
+    "options": [
+      "SELECT [all] FROM Persons",
+      "SELECT * FROM Persons",
+      "SELECT *.Persons",
+      "SELECT Persons"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 34,
+    "origNum": "SQL P1 · Câu 34",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng \"Persons\" trong đó giá trị của cột \"FirstName\" là \"Peter\"?",
+    "options": [
+      "SELECT [all] FROM Persons WHERE FirstName='Peter'",
+      "SELECT [all] FROM Persons WHERE FirstName LIKE 'Peter'",
+      "SELECT * FROM Persons WHERE FirstName<>'Peter'",
+      "SELECT * FROM Persons WHERE FirstName='Peter'"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 35,
+    "origNum": "SQL P1 · Câu 35",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng \"Persons\" trong đó giá trị của cột \"FirstName\" bắt đầu bằng \"a\"?",
+    "options": [
+      "SELECT * FROM Persons WHERE FirstName LIKE '%a'",
+      "SELECT * FROM Persons WHERE FirstName LIKE 'a%'",
+      "SELECT * FROM Persons WHERE FirstName='%a%'",
+      "SELECT * FROM Persons WHERE FirstName='a'"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 36,
+    "origNum": "SQL P1 · Câu 36",
+    "question": "Toán tử OR hiển thị bản ghi nếu dữ liệu lấy ra chỉ cần thỏa mãn một trong các điều kiện được liệt kê. Toán tử AND hiển thị bản ghi nếu dữ liệu lấy ra thỏa mãn tất các điều kiện được liệt kê.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 37,
+    "origNum": "SQL P1 · Câu 37",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng \"Persons\" trong đó giá trị của cột \"FirstName\" là \"Peter\" và \"LastName\" là \"Jackson\"?",
+    "options": [
+      "SELECT * FROM Persons WHERE FirstName='Peter' AND LastName='Jackson'",
+      "SELECT * FROM Persons WHERE FirstName<>'Peter' AND LastName<>'Jackson'",
+      "SELECT FirstName='Peter', LastName='Jackson' FROM Persons"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 38,
+    "origNum": "SQL P1 · Câu 38",
+    "question": "Trong SQL, làm thế nào để chọn tất cả các bản ghi từ bảng \"Persons\" trong đó \"LastName\" được xếp theo thứ tự abc và nằm trong khoảng \"Hansen\" và \"Pettersen\" (bao gồm cả 2 giá trị này)?",
+    "options": [
+      "SELECT * FROM Persons WHERE LastName>'Hansen' AND LastName<'Pettersen'",
+      "SELECT LastName>'Hansen' AND LastName<'Pettersen' FROM Persons",
+      "SELECT * FROM Persons WHERE LastName BETWEEN 'Hansen' AND 'Pettersen'"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 39,
+    "origNum": "SQL P1 · Câu 39",
+    "question": "Câu lệnh SQL nào được sử dụng để trả về các giá trị duy nhất trong bảng?",
+    "options": [
+      "SELECT UNIQUE",
+      "SELECT DISTINCT",
+      "SELECT DIFFERENT"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 40,
+    "origNum": "SQL P1 · Câu 40",
+    "question": "Lệnh SQL nào được sử dụng để sắp xếp tập kết quả?",
+    "options": [
+      "SORT BY",
+      "SORT",
+      "ORDER",
+      "ORDER BY"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 41,
+    "origNum": "SQL P1 · Câu 41",
+    "question": "Trong SQL, làm thế nào có thể trả về tất cả các bản ghi từ bảng \"Persons\" được sắp xếp giảm dần theo \"FirstName\"?",
+    "options": [
+      "SELECT * FROM Persons SORT BY 'FirstName' DESC",
+      "SELECT * FROM Persons ORDER BY FirstName DESC",
+      "SELECT * FROM Persons SORT 'FirstName' DESC",
+      "SELECT * FROM Persons ORDER FirstName DESC"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 42,
+    "origNum": "SQL P1 · Câu 42",
+    "question": "Trong SQL, làm thế nào để chèn một bản ghi mới vào bảng \"Persons\"?",
+    "options": [
+      "INSERT INTO Persons VALUES ('Jimmy', 'Jackson')",
+      "INSERT VALUES ('Jimmy', 'Jackson') INTO Persons",
+      "INSERT ('Jimmy', 'Jackson') INTO Persons"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 43,
+    "origNum": "SQL P1 · Câu 43",
+    "question": "Trong SQL, làm thế nào để chèn vào \"LastName\" bản ghi có giá trị \"Olsen\" trong bảng \"Persons\"?",
+    "options": [
+      "INSERT ('Olsen') INTO Persons (LastName)",
+      "INSERT INTO Persons ('Olsen') INTO LastName",
+      "INSERT INTO Persons (LastName) VALUES ('Olsen')"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 44,
+    "origNum": "SQL P1 · Câu 44",
+    "question": "Làm thế nào để thay đổi \"Hansen\" thành \"Nilsen\" ở cột \"LastName\" trong bảng \"Persons\"?",
+    "options": [
+      "MODIFY Persons SET LastName='Nilsen' WHERE LastName='Hansen'",
+      "UPDATE Persons SET LastName='Nilsen' WHERE LastName='Hansen'",
+      "MODIFY Persons SET LastName='Hansen' INTO LastName='Nilsen",
+      "UPDATE Persons SET LastName='Hansen' INTO LastName='Nilsen'"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 45,
+    "origNum": "SQL P1 · Câu 45",
+    "question": "Trong SQL, làm thế nào để xóa bản ghi \"Peter\" từ cột \"FirstName\" trong bảng \"Persons\"?",
+    "options": [
+      "DELETE FirstName='Peter' FROM Persons",
+      "DELETE ROW FirstName='Peter' FROM Persons",
+      "DELETE FROM Persons WHERE FirstName = 'Peter'"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 46,
+    "origNum": "SQL P1 · Câu 46",
+    "question": "Trong SQL, làm thế nào để trả về số lượng bản ghi trong bảng \"Persons\"?",
+    "options": [
+      "SELECT COLUMNS(*) FROM Persons",
+      "SELECT COUNT(*) FROM Persons",
+      "SELECT LEN(*) FROM Persons",
+      "SELECT NO(*) FROM Persons"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 47,
+    "origNum": "SQL P1 · Câu 47",
+    "question": "Đâu là loại JOIN phổ biến nhất?",
+    "options": [
+      "INNER JOIN",
+      "INSIDE JOIN",
+      "JOINED TABLE",
+      "JOINED"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 48,
+    "origNum": "SQL P1 · Câu 48",
+    "question": "Toán tử nào được sử dụng để lấy dữ liệu trong một khoảng?",
+    "options": [
+      "RANGE",
+      "BETWEEN",
+      "WITHIN"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 49,
+    "origNum": "SQL P1 · Câu 49",
+    "question": "Ràng buộc NOT NULL không chấp nhận một cột có giá trị null.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P1"
+  },
+  {
+    "id": 50,
+    "origNum": "SQL P1 · Câu 50",
+    "question": "1 bảng dữ liệu employees như hình dưới. Giá trị trả về của câu lệnh select count(*)from employees sẽ như thế nào?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "Câu trả lời khác"
+    ],
+    "answer": 2,
+    "note": "Câu này trong PDF gốc có nhắc bảng employees minh họa (đếm tổng dòng COUNT(*)).",
+    "category": "SQL P1"
+  },
+  {
+    "id": 101,
+    "origNum": "SQL P2 · Câu 1",
+    "question": "Mệnh đề nào được sử dụng để tìm kiếm giá trị theo mẫu nhất định?",
+    "options": [
+      "LIKE",
+      "GET",
+      "FROM"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 102,
+    "origNum": "SQL P2 · Câu 2",
+    "question": "Câu lệnh SQL nào được sử dụng để tạo bảng trong cơ sở dữ liệu?",
+    "options": [
+      "CREATE DB",
+      "CREATE TABLE",
+      "CREATE DATABASE TAB",
+      "CREATE DATABASE TABLE"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 103,
+    "origNum": "SQL P2 · Câu 3",
+    "question": "Trong SQL, mệnh đề ALTER TABLE dùng để làm gì?",
+    "options": [
+      "Dùng để thêm, xoá và sửa đổi các cột trong một bảng đã có.",
+      "Dùng để chèn dữ liệu vào bảng trong cơ sở dữ liệu.",
+      "Dùng để xóa bảng trong cơ sở dữ liệu.",
+      "Dùng để xóa dữ liệu khỏi bảng trong cơ sở dữ liệu."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 104,
+    "origNum": "SQL P2 · Câu 4",
+    "question": "Mệnh đề HAVING chỉ có thể được sử dụng với...",
+    "options": [
+      "Câu lệnh INSERT",
+      "Câu lệnh JOIN",
+      "Câu lệnh DELETE",
+      "Câu lệnh SELECT"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 105,
+    "origNum": "SQL P2 · Câu 5",
+    "question": "Khẳng định nào sau đây là đúng?",
+    "options": [
+      "TRUNCATE TABLE phải được sử dụng cùng với mệnh đề WHERE.",
+      "TRUNCATE TABLE có chức năng tương tự như lệnh DELETE nhưng không có mệnh đề WHERE và đều được sử dụng để xóa các bản ghi từ một bảng đang tồn tại trong SQL.",
+      "TRUNCATE TABLE xóa bảng khỏi cơ sở dữ liệu"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 106,
+    "origNum": "SQL P2 · Câu 6",
+    "question": "Câu lệnh SQL nào sau đây là đúng?",
+    "options": [
+      "SELECT * FROM Sales WHERE Date BETWEEN '10/12/2005' AND '01/01/2006'",
+      "SELECT FROM Sales WHERE Date BETWEEN '10/12/2005' AND '01/01/2006'",
+      "SELECT FROM Sales WHERE Date BETWEEN ('10/12/2005', '01/01/2006')"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 107,
+    "origNum": "SQL P2 · Câu 7",
+    "question": "Câu lệnh CREATE TABLE dùng để làm gì?",
+    "options": [
+      "Tạo một bảng cơ sở dữ liệu mới",
+      "Tạo một thủ tục lưu trữ",
+      "Tạo chế độ xem cơ sở dữ liệu"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 108,
+    "origNum": "SQL P2 · Câu 8",
+    "question": "RDBMS là viết tắt của...?",
+    "options": [
+      "Real Database Management System",
+      "Relational Database Management System",
+      "Read Database Master System"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 109,
+    "origNum": "SQL P2 · Câu 9",
+    "question": "Hàm nào dưới đây là hàm tập hợp trong SQL?",
+    "options": [
+      "AVG",
+      "LEN",
+      "JOIN",
+      "LEFT"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 110,
+    "origNum": "SQL P2 · Câu 10",
+    "question": "Lệnh SQL nào sau đây lấy ra chuỗi 'Success'?",
+    "options": [
+      "SELECT ' Success '",
+      "SELECT 'Success'",
+      "SELECT LEFT('Success is all I need.', 15)"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 111,
+    "origNum": "SQL P2 · Câu 11",
+    "question": "Câu lệnh SQL sau đây làm gì: SELECT Khachhang, COUNT(Dondathang) FROM Sales GROUP BY Khachhang HAVING COUNT(Dondathang) >5 SELECT Khachhang, COUNT(Dondathang) FROM Sales GROUP BY Khachhang HAVING COUNT(Dondathang) >5",
+    "options": [
+      "Chọn tất cả khách hàng từ bảng Sales đã thực hiện hơn 5 đơn hàng.",
+      "Chọn tất cả khách hàng từ bảng Sales.",
+      "Chọn tổng số đơn đặt hàng từ bảng Sales, nếu số này lớn hơn 5"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 112,
+    "origNum": "SQL P2 · Câu 12",
+    "question": "Câu lệnh SQL nào sau đây sẽ chọn tất cả các bản ghi với tất cả các cột của chúng từ một bảng có tên là Sales",
+    "options": [
+      "DELETE FROM Sales",
+      "SELECT * FROM SALES WHERE OrderID < 1",
+      "SELECT * FROM Sales"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 113,
+    "origNum": "SQL P2 · Câu 13",
+    "question": "Yếu tố nào đứng sau câu lệnh SELECT trong SQL?",
+    "options": [
+      "Tên bảng trong cơ sở dữ liệu sẽ lấy ra các bản ghi.",
+      "Danh sách các cột được chọn hoặc ký hiệu *.",
+      "Mệnh đề JOIN."
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 114,
+    "origNum": "SQL P2 · Câu 14",
+    "question": "Index trong SQL là gì?",
+    "options": [
+      "Là một thuộc tính bảng cơ sở dữ liệu, giúp tăng tốc tìm kiếm dữ liệu trong một bảng.",
+      "Là một phương pháp để join 2 hay nhiều bảng với nhau.",
+      "Chức năng tương tự như Alias"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 115,
+    "origNum": "SQL P2 · Câu 15",
+    "question": "Nếu không chỉ định ASC hoặc DESC sau mệnh đề ORDER BY thì từ khóa nào được sử dụng theo mặc định?",
+    "options": [
+      "ASC",
+      "DESC",
+      "DOWN",
+      "Không có giá trị mặc định."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 116,
+    "origNum": "SQL P2 · Câu 16",
+    "question": "Có thể sử dụng cả mệnh đề SQL HAVING và WHERE trong cùng một câu lệnh SQL không?",
+    "options": [
+      "Có thể",
+      "Không thể"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 117,
+    "origNum": "SQL P2 · Câu 17",
+    "question": "Đâu là khẳng định đúng khi nói về AS trong SQL?",
+    "options": [
+      "Mệnh đề AS chỉ được sử dụng với mệnh đề JOIN.",
+      "Mệnh đề AS khai báo một điều kiện tìm kiếm.",
+      "Mệnh đề AS được sử dụng để thay đổi tên một cột trong tập kết quả hoặc để gán tên cho một cột dẫn xuất."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 118,
+    "origNum": "SQL P2 · Câu 18",
+    "question": "Đâu không phải là một từ khóa hoặc mệnh đề trong SQL?",
+    "options": [
+      "INSERT",
+      "SELECT",
+      "INVERT",
+      "UPDATE"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 119,
+    "origNum": "SQL P2 · Câu 19",
+    "question": "Hàm ABS trong SQL được sử dụng để làm gì?",
+    "options": [
+      "Trả về giá trị tuyệt đối của biểu thức số.",
+      "Trả về giá trị tối thiểu của biểu thức số.",
+      "Trả về giá trị tối đa của một biểu thức số.",
+      "Trả về giá trị trung bình của một biểu thức số."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 120,
+    "origNum": "SQL P2 · Câu 20",
+    "question": "LIKE được sử dụng cùng với lệnh nào?",
+    "options": [
+      "Mệnh đề WHERE",
+      "Mệnh đề GROUP BY",
+      "Mệnh đề JOIN",
+      "Mệnh đề ORDER BY"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 121,
+    "origNum": "SQL P2 · Câu 21",
+    "question": "BETWEEN trong SQL được sử dụng để...?",
+    "options": [
+      "Chỉ định một cột làm khóa chính.",
+      "Chỉ định các bảng sẽ sử dụng.",
+      "Chỉ định một phạm vi để kiểm tra."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 122,
+    "origNum": "SQL P2 · Câu 22",
+    "question": "Lệnh SQL nào sau đây viết đúng cú pháp?",
+    "options": [
+      "SELECT * FROM Table1 WHERE Column1 => 10",
+      "SELECT * FROM Table1 WHERE Column1 = = 10",
+      "SELECT * FROM Table1 WHERE Column1 >= 10"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 123,
+    "origNum": "SQL P2 · Câu 23",
+    "question": "Yếu tố nào nằm sau mệnh đề WHERE trong SQL?",
+    "options": [
+      "Tên bảng đang sử dụng để lấy bản ghi.",
+      "Điều kiện cần đáp ứng cho các hàng được trả về.",
+      "Danh sách các cột được chọn"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 124,
+    "origNum": "SQL P2 · Câu 24",
+    "question": "Câu lệnh SQL nào sau đây xóa tất cả các bản ghi trong bảng Sales?",
+    "options": [
+      "DELETE FROM Sales",
+      "DELETE Sales",
+      "DELETE * FROM Sales",
+      "DELETE ALL Sales"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 125,
+    "origNum": "SQL P2 · Câu 25",
+    "question": "Lệnh INSERT được sử dụng để làm gì?",
+    "options": [
+      "Để lấy dữ liệu.",
+      "Để chèn dữ liệu.",
+      "Để sửa đổi dữ liệu."
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 126,
+    "origNum": "SQL P2 · Câu 26",
+    "question": "Thứ tự đúng của toán tử \">\" và \"=\" là gì khi muốn chỉ định điều kiện tìm kiếm lớn hơn hoặc bằng nhau?",
+    "options": [
+      ">=",
+      "=>",
+      "Cả 2 đáp án đều đúng",
+      "Cả 2 đáp án đều sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 127,
+    "origNum": "SQL P2 · Câu 27",
+    "question": "Lệnh UNION được sử dụng để kết hợp các kết quả từ nhiều truy vấn vào một tập kết quả.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 128,
+    "origNum": "SQL P2 · Câu 28",
+    "question": "Trong các hàm dưới đây, đâu là hàm tập hợp trong SQL?",
+    "options": [
+      "CURDATE()",
+      "COUNT",
+      "AVERAGE",
+      "MAXIMUM"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 129,
+    "origNum": "SQL P2 · Câu 29",
+    "question": "Lệnh GROUP BY không thể sử dụng với các hàm tập hợp",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 130,
+    "origNum": "SQL P2 · Câu 30",
+    "question": "Câu lệnh nào sau đây sẽ thực thi thành công?",
+    "options": [
+      "SELECT customer FROM customer_name;",
+      "SELECT FROM customers customer name;",
+      "SELECT customer_name FROM customers ORDER BY zone WHERE cat_id = 12;",
+      "SELECT customer_name FROM customers WHERE cat_id = 12 ORDER BY cat_id;"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 131,
+    "origNum": "SQL P2 · Câu 31",
+    "question": "Mệnh đề ORDER được sử dụng để sắp xếp các bản ghi theo thứ tự tăng dần hoặc giảm dần",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 132,
+    "origNum": "SQL P2 · Câu 32",
+    "question": "Câu lệnh SQL nào sau đây sẽ phát sinh lỗi khi thực thi?",
+    "options": [
+      "CREATE DATABASE students",
+      "CREATE DATABASE students;",
+      "create database if not exists students",
+      "IF NOT EXISTS CREATE DATABASE STUDENTS;"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 133,
+    "origNum": "SQL P2 · Câu 33",
+    "question": "DML có nghĩa là gì?",
+    "options": [
+      "Different Mode Level",
+      "Data Manipulation language",
+      "Data Mode Lane",
+      "Data Model Language"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 134,
+    "origNum": "SQL P2 · Câu 34",
+    "question": "SQL đạt chuẩn quốc tế nào?",
+    "options": [
+      "Chỉ đạt chuẩn ISO (International Organization for Standardization)",
+      "Chỉ đạt chuẩn ANSI (American National Standards Institute)",
+      "Đạt cả chuẩn ISO và ANSI"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 135,
+    "origNum": "SQL P2 · Câu 35",
+    "question": "VIEW trong SQL có nghĩa là gì?",
+    "options": [
+      "Là một sơ đồ cơ sở dữ liệu.",
+      "Là một bảng ảo trong cơ sở dữ liệu có nội dung được định nghĩa thông qua một câu lệnh SQL nào đó.",
+      "Là một thủ tục được lưu trữ đặc biệt thực hiện khi sự kiện nào đó xảy ra."
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 136,
+    "origNum": "SQL P2 · Câu 36",
+    "question": "Từ khóa SQL nào được sử dụng để chỉ truy xuất các giá trị duy nhất?",
+    "options": [
+      "DISTINCTIVE",
+      "UNIQUE",
+      "DISTINCT",
+      "DIFFERENT"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 137,
+    "origNum": "SQL P2 · Câu 37",
+    "question": "Câu lệnh SQL nào sau đây có cú pháp đúng?",
+    "options": [
+      "SELECT Username, Password WHERE Username = 'user1'",
+      "SELECT Username AND Password FROM Users",
+      "SELECT Username, Password FROM Users"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 138,
+    "origNum": "SQL P2 · Câu 38",
+    "question": "Câu lệnh SQL nào chèn dữ liệu vào bảng Projects?",
+    "options": [
+      "SAVE INTO Projects (ProjectName, ProjectDescription) VALUES ('Content Development', 'Website content development project')",
+      "INSERT Projects VALUES ('Content Development', 'Website content development project')",
+      "INSERT Projects ('Content Development', 'Website content development project')",
+      "INSERT INTO Projects (ProjectName, ProjectDescription) VALUES ('Content Development', 'Website content development project')"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 139,
+    "origNum": "SQL P2 · Câu 39",
+    "question": "Câu lệnh SQL nào sau đây có cú pháp đúng?",
+    "options": [
+      "SELECT * FROM Table1 WHERE Column1 = = 10",
+      "SELECT * FROM Table1 WHERE Column1 => 10",
+      "SELECT * FROM Table1 WHERE Column1 >= 10"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 140,
+    "origNum": "SQL P2 · Câu 40",
+    "question": "Câu lệnh SQL nào sau đây có cú pháp đúng?",
+    "options": [
+      "SELECT CustomerName, COUNT(CustomerName) FROM Orders ORDER BY CustomerName",
+      "SELECT CustomerName, COUNT(CustomerName) FROM Orders GROUP BY CustomerName",
+      "SELECT CustomerName, COUNT(CustomerName) FROM Orders"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 141,
+    "origNum": "SQL P2 · Câu 41",
+    "question": "Câu lệnh SQL nào chọn tất cả các hàng từ bảng Products và sắp xếp kết quả theo cột ProductID?",
+    "options": [
+      "SELECT * FROM Products ORDERED BY ProductID",
+      "SELECT * FROM Products ORDER BY ProductID",
+      "SELECT * FROM Products WHERE ProductID > 200",
+      "SELECT ProductID FROM Products"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 142,
+    "origNum": "SQL P2 · Câu 42",
+    "question": "Mệnh đề SQL nào sau đây được sử dụng để chọn dữ liệu từ 2 bảng trở lên?",
+    "options": [
+      "WHERE",
+      "JOIN",
+      "HAVING"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 143,
+    "origNum": "SQL P2 · Câu 43",
+    "question": "Đâu là từ khóa xác định kiểu sắp xếp của tập kết quả được truy xuất trong mệnh đề ORDER BY?",
+    "options": [
+      "HIGH và LOW",
+      "ASC và DESC",
+      "UP và DOWN"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 144,
+    "origNum": "SQL P2 · Câu 44",
+    "question": "Câu lệnh SQL nào chọn tất cả các hàng từ bảng có tên là Contest, với cột ContestDate có giá trị lớn hơn hoặc bằng ngày 25 tháng 3 năm 2019?",
+    "options": [
+      "SELECT * FROM Contest WHERE ContestDate >= '03/25/2019'",
+      "SELECT * FROM Contest WHERE ContestDate < '03/25/2019'",
+      "SELECT * FROM Contest HAVING ContestDate >= '03/25/2019'"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 145,
+    "origNum": "SQL P2 · Câu 45",
+    "question": "TRANSACTION trong SQL có các thuộc tính thường được viết tắt là ACID nghĩa là gì?",
+    "options": [
+      "Access. Consistency. Isolation. Data.",
+      "Access. Constraint. Index. Data.",
+      "Atomicity. Consistency. Isolation. Durability."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 146,
+    "origNum": "SQL P2 · Câu 46",
+    "question": "Phát biểu ALTER có thể:",
+    "options": [
+      "dùng để đổi tên của một cột",
+      "dùng để đổi nội dung của một dòng",
+      "thực hiện cả hai nhiệm vụ trên",
+      "không thể thực hiện nhiệm vụ nào trong hai nhiệm vụ trên"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P2"
+  },
+  {
+    "id": 201,
+    "origNum": "SQL P4 · Câu 1",
+    "question": "Hãy chọn phương án ứng với cú pháp câu lệnh xoá dữ liệu trong các phương án dưới đây:",
+    "options": [
+      "DROP",
+      "DELETE WHERE <điều kiện>",
+      "DROP WHERE <điều kiện>",
+      "DELETE"
+    ],
+    "answer": 1,
+    "note": "Theo đáp án PDF gốc là B. Lưu ý khi viết SQL thực tế phải có FROM <tên_bảng>: DELETE FROM <bảng> WHERE <điều kiện>.",
+    "category": "SQL P4"
+  },
+  {
+    "id": 202,
+    "origNum": "SQL P4 · Câu 2",
+    "question": "Trong Cú pháp câu lệnh ràng buộc Forein Key, từ khoá On Update có nghĩa gì? Hãy chọn phương án đung trong các phương án dưới đây:",
+    "options": [
+      "Là ràng buộc được phép cập nhật khoá Forein Key",
+      "Là ràng buộc được phép cập nhật khoá Primary Key",
+      "Là ràng buộc được phép cập nhật Check Key",
+      "Là ràng buộc được phép xóa khoá Forein Key"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 203,
+    "origNum": "SQL P4 · Câu 3",
+    "question": "Cho bảng Khoa gồm (makhoa char (10), tenkhoa char (30), dienthoai char (11)). Để tạo bảng GiangVien gồm (magv int, hotengv char (30), luong decimal (5,2), makhoa char (10)) trong đó magv là khóa chính, makhoa là khóa phụ ta thực hiện lệnh nào dưới đây:",
+    "options": [
+      "Create table GiangVien (magv int not null primary key, hotengv char (30), luong decimal (5,2), makhoa char (10), constraint fk_makhoa foreign key (makhoa) references Khoa(makhoa))",
+      "Create table GiangVien (magv int not null primary key, hotengv char (30), luong decimal (5,2), makhoa char (10), constraint fk_makhoa khoaphu (makhoa) references Khoa(makhoa))",
+      "Create table GiangVien (magv int not null primary key, hotengv char (30), luong decimal (5,2), makhoa char (10), constraint fk_makhoa primary key(makhoa) references Khoa(makhoa))",
+      "Create table GiangVien (magv int not null primary key, hotengv char (30), luong decimal (5,2), makhoa char (10), constraint fk_makhoa foreign key(makhoa) references Giangvien (makhoa))"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 204,
+    "origNum": "SQL P4 · Câu 4",
+    "question": "Hãy chọn phương án ứng với câu lệnh được sử dụng để tạo Database trong SQL:",
+    "options": [
+      "Create database tên_database",
+      "Update database tên_database",
+      "Create table tên_database",
+      "Create data tên_database"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 205,
+    "origNum": "SQL P4 · Câu 5",
+    "question": "Hãy chọn phương án ứng với cú pháp được sử dụng để tạo ràng buộc Check:",
+    "options": [
+      "CONSTRAINT tên ràng buộc CHK (điều kiện)",
+      "CONSTRAINT thuộc tính CHECK (điều kiện)",
+      "CONSTRAINT tên ràng buộc CHECK (điều kiện)",
+      "CHECK tên ràng buộc CONSTRAINT (điều kiện)"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 206,
+    "origNum": "SQL P4 · Câu 6",
+    "question": "Hãy chọn phương án ứng với ý nghĩa của nhóm lệnh BEGIN TRAN KHỐI LỆNH COMMIT.",
+    "options": [
+      "Đê thực hiện mở transaction bằng lệnh BEGIN TRAN và kết thúc bằng lệnh COMMIT – sau lệnh này những cập nhật dữ liệu sẽ được xác nhận vào trong database, transaction được đóng lại và các khóa (lock) trên các bảng được cập nhật được thả ra ta thực hiện lệnh",
+      "Không có lệnh này trong SQL SERVER",
+      "Đê thực hiện mở transaction bằng lệnh COMMIT và kết thúc bằng lệnh BEGIN – sau lệnh này những cập nhật dữ liệu sẽ được xác nhận vào trong database, transaction được đóng lại và các khóa (lock) trên các bảng được cập nhật được thả ra ta thực hiện lệnh",
+      "Đê thực hiện đóng transaction bằng lệnh BEGIN TRAN và mở bằng lệnh COMMIT – sau lệnh này những cập nhật dữ liệu sẽ được xác nhận vào trong database, transaction được đóng lại và các khóa (lock) trên các bảng được cập nhật được thả ra ta thực hiện lệnh"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 207,
+    "origNum": "SQL P4 · Câu 7",
+    "question": "Hãy chọn phương án ứng với cú pháp được sử dụng để xóa bảng trong các phương án sau:",
+    "options": [
+      "ALTER TABLE",
+      "DROP TABLE",
+      "DROP COLUMN",
+      "DELETE TABLE"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 208,
+    "origNum": "SQL P4 · Câu 8",
+    "question": "Để hiển thị bảng theo thứ tự tăng dần của cột ‘‘Ten’’, trong câu lệnh select ta sử mệnh đề nào trong các mệnh đề sau:",
+    "options": [
+      "Having ten asc",
+      "Group by ten asc",
+      "Order by ten desc",
+      "Order by ten asc"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 209,
+    "origNum": "SQL P4 · Câu 9",
+    "question": "Hãy chọn phương án ứng với tác dụng của câu lệnh ALTER TABLE trong các phương án sau:",
+    "options": [
+      "Xóa một bảng trong một cơ sở dữ liệu",
+      "Tất cả đáp án đều đúng",
+      "Thêm, sửa, xóa các cột trong bảng hiện tại",
+      "Tạo ra một bảng trong một cơ sở dữ liệu"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 210,
+    "origNum": "SQL P4 · Câu 10",
+    "question": "Select company, orderNumber From Order Select company, orderNumber From Order ORDER BY company Hãy chọn phương án ứng với tác dụng của câu lệnh Select dưới đây",
+    "options": [
+      "Lấy số đơn hàng của một công ty company, sắp xếp theo tên công ty",
+      "Lấy số đơn hàng của mỗi công ty, sắp xếp theo số công ty",
+      "Lấy số đơn hàng của mỗi công ty, sắp xếp theo tên công ty",
+      "Lấy số đơn hàng của mỗi công ty"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 211,
+    "origNum": "SQL P4 · Câu 11",
+    "question": "Trong toán tử Like, kí tự [ ] biểu thị điều gì? Hãy chọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Kí tự đơn bất kì trong giới hạn",
+      "Bắt buộc chỉ được 1 kí tự",
+      "Thể hiện nhiều kí tự trong xâu",
+      "Kí tự không nằm trong các giới hạn"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 212,
+    "origNum": "SQL P4 · Câu 12",
+    "question": "Trong toán tử Like, kí tự % biểu thị điều gì? Hãy chọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Kí tự đơn bất kì trong giới hạn",
+      "Thể hiện nhiều kí tự trong xâu",
+      "Kí tự không nằm trong các giới hạn",
+      "Bắt buộc chỉ được 1 kí tự"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 213,
+    "origNum": "SQL P4 · Câu 13",
+    "question": "Hãy chọn câu lệnh Select thực hiện đứng trong các câu lệnh Select dưới đây:",
+    "options": [
+      "SELECT * FROM t1 ORDER BY id DESC;",
+      "SELECT * FROM t1 WHERE BY id;",
+      "SELECT * WHERE t1 ORDER BY id ASC;",
+      "SELECT % FROM t1 WHERE BY id;"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 214,
+    "origNum": "SQL P4 · Câu 14",
+    "question": "Cơ sở dữ liệu ‘‘QuanLyTuyenSinh’’có bảng: DiemKhoiA(SoBaoDanh Nvarchar(50), DiemToan Float, DiemLy Float, DiemHoa Float, DiemUuTien Float, TongDiem Float, KetQua Nvarchar(50)). Hãy chọn phương án ứng với Câu lệnh đếm tổng số thí sinh có kết quả ‘‘đỗ’’ trong các phương án dưới đây",
+    "options": [
+      "Select count(KetQua) From QuanLyTuyenSinh Where KetQua = ‘Đỗ’",
+      "Select count(KetQua) From QuanLyTuyenSinh Order KetQua = ‘Đỗ’",
+      "Select count(KetQua) From QuanLyTuyenSinh Having KetQua = ‘Đỗ’",
+      "Select count(KetQua) From QuanLyTuyenSinh Where KetQua = ‘TRƯỢT’"
+    ],
+    "answer": 0,
+    "note": "PDF gốc ghi nhầm tên CSDL 'QuanLyTuyenSinh' thay vì tên bảng 'DiemKhoiA' trong mệnh đề FROM (câu A vẫn là đáp án theo PDF).",
+    "category": "SQL P4"
+  },
+  {
+    "id": 215,
+    "origNum": "SQL P4 · Câu 15",
+    "question": "Trong câu lệnh Select, sau từ khoá ‘‘Having ’’ là gì? Hãy chọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Biểu thức điều kiện của lệnh select",
+      "Biểu thức điều kiện của nhóm",
+      "Ràng buộc cột trong nhóm",
+      "Ràng buộc bản ghi trong bảng"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 216,
+    "origNum": "SQL P4 · Câu 16",
+    "question": "Hãy chọn phương án đúng ứng với kết quả của câu lệnh dưới đây: Select Right(N‘Hà Nội’,3)",
+    "options": [
+      "Câu lệnh lỗi không chạy được",
+      "Hiển thị ra màn hình chuỗi: NHà",
+      "Hiển thị ra màn hình chuỗi: Hà",
+      "Hiển thị ra màn hình chuỗi: Nội"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 217,
+    "origNum": "SQL P4 · Câu 17",
+    "question": "DELETE TRIGGER dùng để:",
+    "options": [
+      "Kiểm tra sự không tồn tại dữ liệu bên các bảng con. Tùy theo yêu cầu mà hệ thống sẽ thông báo hoặc tự động xóa dữ liệu bên trong các bảng con khi dữ liệu bảng cha bị mất",
+      "Kiểm tra sự tồn tại dữ liệu bên các bảng con. Tùy theo yêu cầu mà hệ thống sẽ thông báo hoặc tự động xóa dữ liệu bên trong các bảng con khi dữ liệu bảng cha bị mất",
+      "Tạo sự tồn tại dữ liệu bên các bảng con. Tùy theo yêu cầu mà hệ thống sẽ thông báo hoặc tự động xóa dữ liệu bên trong các bảng con khi dữ liệu bảng cha bị mất",
+      "Kiểm tra sự tồn tại dữ liệu bên các bảng ch*Tùy theo yêu cầu mà hệ thống sẽ thông báo hoặc tự động xóa dữ liệu bên trong các bảng con khi dữ liệu bảng cha bị mất"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 218,
+    "origNum": "SQL P4 · Câu 18",
+    "question": "CREATE TRIGGER tên_trigger ON ten_bảng CREATE TRIGGER tên_trigger ON ten_bảng FOR {[INSERT][,][UPDATE][,][DELETE]} AS [IF UPDATE(tên_cột) [AND UPDATE(tên_cột)|OR UPDATE(tên_cột)] ...] Lệnh sau dùng để làm gì?",
+    "options": [
+      "Tạo nhiều trigger để kiểm ra các ràng buộc toàn vẹn trên CSDL",
+      "Cập nhật một trigger để kiểm ra các ràng buộc toàn vẹn trên CSDL",
+      "Tạo một trigger để tạo các ràng buộc toàn vẹn mới trên CSDL",
+      "Tạo một trigger để kiểm ra các ràng buộc toàn vẹn trên CSDL"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 219,
+    "origNum": "SQL P4 · Câu 19",
+    "question": "Trong lệnh Create trigger, sau mệnh đề ON là gì?",
+    "options": [
+      "Là một kết nối của các bảng mà trigger cần tạo sẽ tác động đến",
+      "Là tên của bảng mà trigger cần tạo sẽ tác động đến",
+      "Là tên của cơ sở dữ liệu mà trigger cần tạo sẽ tác động đến",
+      "Là tên của bảng mà trigger cần tạo sẽ không tác động đến"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 220,
+    "origNum": "SQL P4 · Câu 20",
+    "question": "Để xóa trigger ta sử dụng cấu trúc:",
+    "options": [
+      "DROP TRIGGER table_name.trigger_name",
+      "DEL TRIGGER table_name.trigger_name",
+      "DELETE TRIGGER table_name.trigger_name",
+      "DRO TRIGGER table_name.trigger_name"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 221,
+    "origNum": "SQL P4 · Câu 21",
+    "question": "Để vô hóa trigger bằng lệnh DISABLE TRIGGER có cấu trúc như sau:",
+    "options": [
+      "DISABLE TRIGGER tên_trigger IN { tên_đối_tượng | DATABASE | SERVER }",
+      "DISABLE TRIGGER tên_trigger ON { tên_đối_tượng | DATABASE | SERVER }",
+      "DEL TRIGGER tên_trigger ON { tên_đối_tượng | DATABASE | SERVER }",
+      "DRO TRIGGER tên_trigger ON { tên_đối_tượng | DATABASE | SERVER }"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 222,
+    "origNum": "SQL P4 · Câu 22",
+    "question": "Sau khi tạo Trigger, bảng Deleted được tạo:",
+    "options": [
+      "Được Tạo Bởi Sau Khi Chạy Trigger Bởi Lệnh Exec",
+      "Tự Động Sau Khi Biên Dịch Trigger Vừa Tạo",
+      "Bởi Lệnh create Delete",
+      "Bởi Lệnh Create Trigger"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 223,
+    "origNum": "SQL P4 · Câu 23",
+    "question": "Để gán giá trị cho biến ta thực hiện lệnh:",
+    "options": [
+      "Set @ biến = giá trị Hoặc Select @ biến = tên_cột From tên_bảng",
+      "Se @ biến = giá trị Hoặc Select @ biến = tên_cột From tên_bảng",
+      "Gán @ biến = giá trị Hoặc Select @ biến = tên_cột From tên_bảng",
+      "Set @ biến = giá trị Hoặc Sel @ biến = tên_cột From tên_bảng"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 224,
+    "origNum": "SQL P4 · Câu 24",
+    "question": "Để lệnh Print để kết hợp với chuỗi ta thực hiện:",
+    "options": [
+      "Cast‘Giá trị của @A ‘ & print(@A as char(4))",
+      "Pirnt ‘Giá trị của A ‘ & cast(@A as char(4))",
+      "Pirnt ‘Giá trị của @A ‘ & cast(A as char(4))",
+      "Print ‘Giá trị của @A ‘ & cast(@A as char(4))"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 225,
+    "origNum": "SQL P4 · Câu 25",
+    "question": "Lệnh DROP PROCEDURE tên_thủ_tục dùng để:",
+    "options": [
+      "Sửa một thủ tục theo điều kiện nào đó",
+      "Thêm mới một thủ tục",
+      "Cập nhật đi một thủ tục",
+      "Xóa đi một thủ tục đã có"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 226,
+    "origNum": "SQL P4 · Câu 26",
+    "question": "Khi khai báo thủ tục lưu trữ tên thủ thủ tục phải tuân theo:",
+    "options": [
+      "Qui tắc định danh và không được vượt quá 128 ký tự.",
+      "Qui tắc định danh và không được vượt quá 255 ký tự.",
+      "Qui tắc định danh và lớn hơn 128 ký tự.",
+      "Qui tắc đặt tên biến và không được vượt quá 128 ký tự."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 227,
+    "origNum": "SQL P4 · Câu 27",
+    "question": "An toàn dữ liệu trong SQL Server là gì? Đâu là phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Ngăn chặn các truy nhập trái phép, sai quy định từ trong ra ngoài hoặc từ ngoài vào",
+      "Dễ dàng cho công việc bảo trì dữ liệu.",
+      "Thống nhất các tiêu chuẩn, thủ tục và các biện pháp bảo vệ, an toàn dữ liệu",
+      "Tính nhất quán và toàn vẹn dữ liệu."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 228,
+    "origNum": "SQL P4 · Câu 28",
+    "question": "Trong SQL ta có 3 thành phần: Column Name, Data Type, Allow Nulls để tạo cấu trúc bảng. Cho biết phương án nào dưới đây là tác dụng của Allow Nulls?",
+    "options": [
+      "Người dùng không được để trống tất cả các cột trong bảng.",
+      "Không bắt buộc người dùng nhập dữ liệu.",
+      "Ràng buộc người dùng bắt buộc nhập dữ liệu cho cột tương ứng hoặc không.",
+      "Bắt buộc người dùng nhập dữ liệu."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 229,
+    "origNum": "SQL P4 · Câu 29",
+    "question": "Tạo cấu trúc bảng trong SQL, nếu tại Data Type của cột tương ứng người dùng chọn kiểu ‘‘Datetime’’ thì dữ liệu của cột đó nhận giá trị dạng thế nào trong các phương án dưới đây?",
+    "options": [
+      "Thời gian (mm/dd/yyyy).",
+      "Thời gian(dd/mm/yyyy).",
+      "Thời gian (mm/dd/yyyy:hh:mm:ss).",
+      "Thời gian (hh:mm:ss)."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 230,
+    "origNum": "SQL P4 · Câu 30",
+    "question": "Trong SQL ta có 3 thành phần: Column Name, Data Type, Allow Nulls để tạo cấu trúc bảng. Cho biết phương án nào dưới đây là tác dụng của Data Type?",
+    "options": [
+      "Chọn kiểu dữ liệu cho cột tương ứng.",
+      "Chọn kiểu cột tương ứng.",
+      "Tạo mới kiểu cột tương ứng.",
+      "Tạo mới kiểu dữ liệu cho cột tương ứng."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 231,
+    "origNum": "SQL P4 · Câu 31",
+    "question": "Cho biết phương án nào sau đây là cấu trúc lời gọi Store Procedure?",
+    "options": [
+      "exec [ ]",
+      "exec",
+      "exec []",
+      "exec [ ]"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 232,
+    "origNum": "SQL P4 · Câu 32",
+    "question": "Inner Join là kiểu liên kết gì trong các phương án sau?",
+    "options": [
+      "Liên kết phải.",
+      "Liên kết trái.",
+      "Liên kết bằng.",
+      "Liên kết đầy đủ."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 233,
+    "origNum": "SQL P4 · Câu 33",
+    "question": "Trong Cú pháp câu lệnh ràng buộc Forein Key, từ khoá On Update có nghĩa là gì trong các phương án sau?",
+    "options": [
+      "Là áp dụng câu lệnh cho thao tác cập nhật dữ liệu.",
+      "Là ràng buộc được phép cập nhật khoá Forein Key.",
+      "Là không được cập nhật dữ liệu.",
+      "Là bắt buộc phải cập nhật dữ liệu cho bảng."
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 234,
+    "origNum": "SQL P4 · Câu 34",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh xoá thủ tục?",
+    "options": [
+      "drop store procedure",
+      "drop procedure",
+      "delete store procedure",
+      "delete procedure"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 235,
+    "origNum": "SQL P4 · Câu 35",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh khai báo tham số?",
+    "options": [
+      "@",
+      "@",
+      "declare @ < kiểu dữ liệu>",
+      "var @"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 236,
+    "origNum": "SQL P4 · Câu 36",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh thêm một cột vào bảng trong SQL?",
+    "options": [
+      "add [ràng buộc]",
+      "insert table [ràng buộc]",
+      "alter table Add [ràng buộc]",
+      "add table [ràng buộc]"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 237,
+    "origNum": "SQL P4 · Câu 37",
+    "question": "Trong khai báo thủ tục, thân thủ tục chính bắt đầu sau từ khoá nào trong các phương án sau?",
+    "options": [
+      "create procedure",
+      "begin",
+      "create",
+      "as"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 238,
+    "origNum": "SQL P4 · Câu 38",
+    "question": "Khi tạo cấu trúc bảng trong SQL, nếu tại Data Type của cột tương ứng người dùng chọn kiểu ‘‘Nchar(n)’’ thì dữ liệu của cột đó nhận giá trị ở dạng nào trong các phương án sau?",
+    "options": [
+      "Chuỗi với độ dài chính xác hỗ trợ Unicode.",
+      "Chuỗi với độ dài chính xác.",
+      "Chuỗi với độ dài cố định hỗ trợ Unicode.",
+      "Chuỗi với độ dài cố định."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 239,
+    "origNum": "SQL P4 · Câu 39",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh khai báo biến?",
+    "options": [
+      "var",
+      "declare @",
+      "var @",
+      "@"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 240,
+    "origNum": "SQL P4 · Câu 40",
+    "question": "Tạo cấu trúc bảng trong SQL, nếu tại mục Data Type của cột tương ứng người dùng chọn kiểu ‘‘Nvarchar(50)’’ thì dữ liệu của cột đó nhận giá trị ở dạng nào trong các phương án sau?",
+    "options": [
+      "Chuỗi với độ dài chính xác .Vntime.",
+      "Chuỗi với độ dài cố định.",
+      "Chuỗi với độ dài chính xác hỗ trợ Unicode.",
+      "Chuỗi với độ dài cố định hỗ trợ Unicode."
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 241,
+    "origNum": "SQL P4 · Câu 41",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh sửa thủ tục?",
+    "options": [
+      "alter table",
+      "alter store procedure []",
+      "alter procedure []",
+      "alter procedure []"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 242,
+    "origNum": "SQL P4 · Câu 42",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh tạo cấu trúc bảng trong SQL?",
+    "options": [
+      "creat into Table ( []",
+      "insert into Table ( [",
+      "creat New Table ( []",
+      "creat Table ( []"
+    ],
+    "answer": 3,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 243,
+    "origNum": "SQL P4 · Câu 43",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh ràng buộc Check?",
+    "options": [
+      "CONSTRAINT tên ràng buộc CHECK (điều kiện)",
+      "CONSTRAINT CHECK (điều kiện)",
+      "CHECK (điều kiện)",
+      "CONSTRAINT điều kiện CHECK (ràng buộc)"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 244,
+    "origNum": "SQL P4 · Câu 44",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh nhập dữ liệu trong SQL?",
+    "options": [
+      "INSERT INTO",
+      "INSERT INTO VALUES ()",
+      "INSERT INTO",
+      "INSERT VALUES"
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 245,
+    "origNum": "SQL P4 · Câu 45",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh sửa cấu trúc bảng trong SQL?",
+    "options": [
+      "alter into Table ( []",
+      "alter Table ( []",
+      "alter New Table ( []",
+      "update into Table ( ["
+    ],
+    "answer": 1,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 246,
+    "origNum": "SQL P4 · Câu 46",
+    "question": "Cho biết phương án nào sau đây là cú pháp câu lệnh cập nhật (hoặc sửa) dữ liệu?",
+    "options": [
+      "UPDATE SET () FROM WHERE",
+      "UPDATE SET = FROM WHERE",
+      "UPDATE = FROM WHERE",
+      "UPDATE INTO SET = FROM WHERE"
+    ],
+    "answer": 2,
+    "note": "",
+    "category": "SQL P4"
+  },
+  {
+    "id": 247,
+    "origNum": "SQL P4 · Câu 47",
+    "question": "Cho biết phương án nào sau đây là cấu trúc khai báo một store procedure?",
+    "options": [
+      "create procedure [] as",
+      "create procedure ([]) as",
+      "create procedure [] as",
+      "create store procedure [] as"
+    ],
+    "answer": 0,
+    "note": "",
+    "category": "SQL P4"
+  }
+]
