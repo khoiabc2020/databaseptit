@@ -20,9 +20,10 @@ window.showKey=q=>{
  d.querySelector('h3').textContent=sql?'Lời giải tham khảo · '+engine:'Thiếu nội dung đề';
  const hints={13:'Đếm theo cặp khách hàng và sản phẩm. Xếp hạng riêng cho từng khách, giữ toàn bộ sản phẩm đồng hạng 1 rồi nối lấy tên.',35:'Đề bỏ ngỏ trường hợp đúng 20 đơn. Ở đây xếp vào nhóm thường.',49:'Giả định ngưỡng phân loại theo bài 35.',84:'Dùng freight theo số liệu đầu ra mẫu.'};
  d.querySelector('p').textContent=sql?(hints[q.n]||ref?.hints?.[0]||'')+' '+(ref?'Dùng dữ liệu mẫu của bài tương ứng. ':'')+'Chưa chấm trên hệ thống CT01.':'Bản lưu chỉ có phần Output và sơ đồ chung. Mở đề gốc để kiểm tra.';
- d.querySelector('pre').textContent=(sql||'').replace(/ (FROM|WHERE|GROUP BY|HAVING|ORDER BY|UNION ALL|LEFT JOIN|(?<!LEFT )JOIN|CONSTRAINT|VALUES) /g,'\n$1 ').replace(/; /g,';\n');
+ const formatted = formatStudySql(sql);
+ d.querySelector('pre').textContent=formatted;
  const copy=d.lastElementChild;copy.hidden=!sql;
- copy.onclick=async()=>{try{await navigator.clipboard.writeText(sql);copy.textContent='Đã sao chép'}catch{copy.textContent='Hãy chọn và chép mã phía trên'}};
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(formatted);copy.textContent='Đã sao chép'}catch{copy.textContent='Hãy chọn và chép mã phía trên'}};
  d.onclose=()=>d.remove();document.body.append(d);d.showModal();
 };
 })();

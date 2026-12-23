@@ -1,3 +1,41 @@
+function compactStudyExpressions(sql) {
+ // Protect strings, identifiers and comments while measuring each expression.
+ const lex = /--[^\r\n]*|#[^\r\n]*|\/\*[\s\S]*?\*\/|'(?:''|\\[\s\S]|[^'\\])*'|"(?:""|\\[\s\S]|[^"\\])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[(?:\]\]|[^\]])*\]|\s+|[A-Za-z_][\w$]*|./g;
+ const tokens = [...sql.matchAll(lex)];
+ const groups = [];
+ const edits = [];
+ for (let i = 0; i < tokens.length; i++) {
+  const [token] = tokens[i];
+  if (token === '(') {
+   groups.push({ i, safe: true });
+   continue;
+  }
+  if (/^(?:--|#|\/\*)/.test(token) || /^(?:SELECT|VALUES|WITH|UNION|INTERSECT|EXCEPT)$/i.test(token) ||
+      (!/^\s+$/.test(token) && token.includes('\n'))) {
+   for (const group of groups) group.safe = false;
+  }
+  if (token !== ')' || !groups.length) continue;
+  const group = groups.pop();
+  const open = tokens[group.i].index;
+  const end = tokens[i].index + 1;
+  const head = sql.slice(sql.lastIndexOf('\n', open) + 1, open);
+  if (!group.safe || !/[\w$]$/.test(head) || !sql.slice(open, end).includes('\n')) continue;
+  const compact = tokens.slice(group.i, i + 1).map(([part], index, parts) => {
+   if (!/^\s+$/.test(part)) return part;
+   return parts[index - 1]?.[0] === '(' || parts[index + 1]?.[0] === ')' ? '' : ' ';
+  }).join('');
+  const tail = /^[^\n]*/.exec(sql.slice(end))[0];
+  if (head.length + compact.length + tail.length > 96) continue;
+  while (edits.length && edits.at(-1).start > open) edits.pop();
+  edits.push({ start: open, end, compact });
+ }
+ for (let i = edits.length - 1; i >= 0; i--) {
+  const { start, end, compact } = edits[i];
+  sql = sql.slice(0, start) + compact + sql.slice(end);
+ }
+ return sql;
+}
+
 function layOutStudySql(sql) {
  // Keep multiline literals and comments exactly as the formatter emitted them.
  const tokens = /--[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/|'(?:''|\\[\s\S]|[^'\\])*'|"(?:\"\"|\\[\s\S]|[^"\\])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[(?:\]\]|[^\]])*\]/g;
@@ -45,11 +83,11 @@ function formatStudySql(sql, language = 'mysql') {
   tabWidth: 2, linesBetweenQueries: 1
  };
  try {
-  return layOutStudySql(window.sqlFormatter.format(sql, options));
+  return layOutStudySql(compactStudyExpressions(window.sqlFormatter.format(sql, options)));
  } catch {
   if (language === 'sqlite' || language === 'transactsql') return sql;
   try {
-   return layOutStudySql(window.sqlFormatter.format(sql, { ...options, language: 'transactsql' }));
+   return layOutStudySql(compactStudyExpressions(window.sqlFormatter.format(sql, { ...options, language: 'transactsql' })));
   } catch {
    return sql;
   }
